@@ -11,6 +11,7 @@
         ['label' => 'Candidates', 'route' => 'candidates.index', 'match' => 'candidates.*', 'can' => 'candidates.view'],
         ['label' => 'Applications', 'route' => 'applications.index', 'match' => 'applications.index|applications.show', 'can' => 'applications.view'],
         ['label' => 'Pipeline', 'route' => 'applications.board', 'match' => 'applications.board', 'can' => 'applications.view'],
+        ['label' => 'Interviews', 'route' => 'interviews.calendar', 'match' => 'interviews.calendar', 'can' => 'candidates.view'],
         ['label' => 'Job Posts', 'route' => 'jobs.index', 'match' => 'jobs.*', 'can' => 'jobs.view'],
         ['label' => 'Job Offers', 'route' => 'job-offers.index', 'match' => 'job-offers.*', 'can' => 'offers.view'],
         ['label' => 'Analytics', 'route' => 'admin.analytics', 'match' => 'admin.analytics', 'can' => 'analytics.view'],

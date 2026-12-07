@@ -33,6 +33,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('projects', ProjectController::class);
     Route::resource('candidates', CandidateController::class);
 
+    Route::get('interviews/calendar', [InterviewController::class, 'calendar'])->name('interviews.calendar');
     Route::post('candidates/{candidate}/interviews', [InterviewController::class, 'store'])->name('interviews.store');
     Route::put('interviews/{interview}', [InterviewController::class, 'update'])->name('interviews.update');
     Route::delete('interviews/{interview}', [InterviewController::class, 'destroy'])->name('interviews.destroy');

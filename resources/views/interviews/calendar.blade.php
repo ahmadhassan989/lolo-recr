@@ -1,0 +1,108 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Interviews</h2>
+    </x-slot>
+
+    @php
+        $typeStyles = [
+            'hr' => 'bg-sky-100 text-sky-800 border-sky-200',
+            'technical' => 'bg-violet-100 text-violet-800 border-violet-200',
+            'final' => 'bg-amber-100 text-amber-800 border-amber-200',
+        ];
+        $weeks = [];
+        $cursor = $start->copy();
+        while ($cursor->lte($end)) {
+            $week = [];
+            for ($i = 0; $i < 7; $i++) {
+                $week[] = $cursor->copy();
+                $cursor->addDay();
+            }
+            $weeks[] = $week;
+        }
+    @endphp
+
+    <div class="py-6">
+        <div class="max-w-[1400px] mx-auto space-y-5 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <a href="{{ route('interviews.calendar', ['month' => $month->copy()->subMonth()->format('Y-m')] + $filters) }}" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">&larr;</a>
+                    <h3 class="text-lg font-bold text-slate-800 w-44 text-center">{{ $month->format('F Y') }}</h3>
+                    <a href="{{ route('interviews.calendar', ['month' => $month->copy()->addMonth()->format('Y-m')] + $filters) }}" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">&rarr;</a>
+                    @if (($filters['month'] ?? '') !== now()->format('Y-m'))
+                        <a href="{{ route('interviews.calendar') }}" class="text-sm font-semibold text-slate-500 hover:text-slate-800">Today</a>
+                    @endif
+                </div>
+                <form method="GET" class="flex items-center gap-2">
+                    <input type="hidden" name="month" value="{{ $month->format('Y-m') }}">
+                    <select name="project_id" class="rounded border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:ring-slate-500" onchange="this.form.submit()">
+                        <option value="">All projects</option>
+                        @foreach ($projectOptions as $projectOption)
+                            <option value="{{ $projectOption->id }}" @selected(($filters['project_id'] ?? '') == $projectOption->id)>{{ $projectOption->title }}</option>
+                        @endforeach
+                    </select>
+                </form>
+            </div>
+
+            <div class="grid gap-4 lg:grid-cols-[1fr_280px]">
+                <div class="rounded-xl bg-white shadow overflow-hidden">
+                    <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-xs font-bold uppercase tracking-wide text-slate-500">
+                        @foreach (['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as $day)
+                            <div class="px-2 py-2.5">{{ $day }}</div>
+                        @endforeach
+                    </div>
+                    @foreach ($weeks as $week)
+                        <div class="grid grid-cols-7 border-b border-slate-100 last:border-b-0">
+                            @foreach ($week as $day)
+                                @php
+                                    $key = $day->toDateString();
+                                    $dayInterviews = $interviews[$key] ?? collect();
+                                @endphp
+                                <div class="min-h-[110px] border-l border-slate-100 first:border-l-0 p-1.5 {{ $day->month !== $month->month ? 'bg-slate-50/60' : '' }} {{ $day->isToday() ? 'bg-sky-50/70' : '' }}">
+                                    <span class="mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-sky-600 text-white' : ($day->month !== $month->month ? 'text-slate-400' : 'text-slate-600') }}">{{ $day->day }}</span>
+                                    <div class="space-y-1">
+                                        @foreach ($dayInterviews as $interview)
+                                            <a href="{{ route('candidates.show', $interview->candidate) }}" class="block rounded border px-1.5 py-1 text-[11px] leading-tight {{ $typeStyles[$interview->type] ?? 'bg-slate-100 text-slate-700 border-slate-200' }} {{ $interview->result === 'failed' ? 'opacity-50 line-through' : '' }}" title="{{ $interview->candidate->first_name }} {{ $interview->candidate->last_name }} · {{ ucfirst($interview->type) }}{{ $interview->interviewer ? ' · '.$interview->interviewer : '' }}">
+                                                <span class="font-bold">{{ $interview->interview_date->format('H:i') }}</span>
+                                                {{ $interview->candidate->first_name }} {{ Str::limit($interview->candidate->last_name, 8) }}
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
+
+                <aside class="space-y-3">
+                    <div class="rounded-xl bg-white p-5 shadow">
+                        <h4 class="text-sm font-bold text-slate-800 mb-3">Upcoming</h4>
+                        <div class="space-y-3">
+                            @forelse ($upcoming as $interview)
+                                <a href="{{ route('candidates.show', $interview->candidate) }}" class="flex gap-3 rounded-lg border border-slate-100 p-3 hover:border-slate-300 transition">
+                                    <div class="text-center shrink-0">
+                                        <div class="text-lg font-bold text-slate-800 leading-none">{{ $interview->interview_date->format('j') }}</div>
+                                        <div class="text-[10px] font-bold uppercase text-slate-400">{{ $interview->interview_date->format('M') }}</div>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="truncate text-sm font-semibold text-slate-800">{{ $interview->candidate->first_name }} {{ $interview->candidate->last_name }}</p>
+                                        <p class="text-xs text-slate-500">{{ $interview->interview_date->format('H:i') }} · {{ ucfirst($interview->type) }}{{ $interview->interviewer ? ' · '.$interview->interviewer : '' }}</p>
+                                    </div>
+                                </a>
+                            @empty
+                                <p class="text-sm text-slate-400">No upcoming interviews.</p>
+                            @endforelse
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-white p-5 shadow">
+                        <h4 class="text-sm font-bold text-slate-800 mb-3">Legend</h4>
+                        <div class="space-y-2 text-xs text-slate-600">
+                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['hr'] }}"></span>HR interview</div>
+                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['technical'] }}"></span>Technical</div>
+                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['final'] }}"></span>Final round</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

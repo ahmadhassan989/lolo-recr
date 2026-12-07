@@ -4,13 +4,70 @@ namespace App\Http\Controllers;
 
 use App\Models\Candidate;
 use App\Models\Interview;
+use App\Models\Project;
 use App\Notifications\InterviewScheduled;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class InterviewController extends Controller
 {
+    /**
+     * Display a monthly calendar of scheduled interviews.
+     */
+    public function calendar(Request $request): View
+    {
+        $this->authorize('candidates.view');
+
+        $user = $request->user();
+        $projectIds = $user->accessibleProjectIds();
+
+        try {
+            $month = $request->filled('month')
+                ? Carbon::createFromFormat('Y-m', $request->string('month'))->startOfMonth()
+                : now()->startOfMonth();
+        } catch (\Throwable) {
+            $month = now()->startOfMonth();
+        }
+
+        $start = $month->copy()->startOfWeek(Carbon::MONDAY);
+        $end = $month->copy()->endOfMonth()->endOfWeek(Carbon::MONDAY);
+
+        $scoped = Interview::query()
+            ->with(['candidate', 'project'])
+            ->when($projectIds, fn ($query) => $query->whereIn('project_id', $projectIds->all()))
+            ->when($request->filled('project_id'), fn ($query) => $query->where('project_id', $request->integer('project_id')));
+
+        $interviews = (clone $scoped)
+            ->whereBetween('interview_date', [$start, $end->copy()->endOfDay()])
+            ->orderBy('interview_date')
+            ->get()
+            ->groupBy(fn ($interview) => $interview->interview_date->toDateString());
+
+        $upcoming = (clone $scoped)
+            ->where('interview_date', '>=', now())
+            ->orderBy('interview_date')
+            ->limit(6)
+            ->get();
+
+        $projectOptions = Project::query()
+            ->orderBy('title')
+            ->when($projectIds, fn ($query) => $query->whereIn('id', $projectIds->all()))
+            ->get(['id', 'title']);
+
+        return view('interviews.calendar', [
+            'interviews' => $interviews,
+            'upcoming' => $upcoming,
+            'month' => $month,
+            'start' => $start,
+            'end' => $end,
+            'projectOptions' => $projectOptions,
+            'filters' => $request->only(['project_id', 'month']),
+        ]);
+    }
+
     /**
      * Store a newly created interview for the candidate.
      */
