@@ -15,6 +15,7 @@
         </a>
         <nav class="header-nav">
             <a href="{{ route('home') }}">Open Positions</a>
+            <a href="{{ route('careers.track') }}">Track Application</a>
             @auth
                 <a href="{{ route('profile.edit') }}">Profile</a>
                 <form method="POST" action="{{ route('logout') }}" class="logout-form">

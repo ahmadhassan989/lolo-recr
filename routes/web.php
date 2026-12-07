@@ -22,10 +22,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [CareersController::class, 'index'])->name('home');
 Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
+Route::get('/careers/thanks', [CareersController::class, 'thankYou'])->name('careers.thanks');
+Route::get('/careers/track', [CareersController::class, 'trackForm'])->name('careers.track');
+Route::post('/careers/track', [CareersController::class, 'trackStatus'])->middleware('throttle:8,1')->name('careers.track.submit');
 Route::get('/careers/{job}', [CareersController::class, 'show'])->name('careers.show');
 Route::get('/careers/{job}/apply', [CareersController::class, 'applyForm'])->name('careers.apply');
 Route::post('/careers/{job}/apply', [CareersController::class, 'submitApplication'])->name('careers.submit');
-Route::get('/careers/thanks', [CareersController::class, 'thankYou'])->name('careers.thanks');
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('/dashboard', '/admin/dashboard')->name('dashboard');

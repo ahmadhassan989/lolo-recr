@@ -141,6 +141,41 @@ class CareersController extends Controller
         return view('public.careers.thanks');
     }
 
+    /**
+     * Show the application tracking form.
+     */
+    public function trackForm(): View
+    {
+        return view('public.careers.track', ['application' => null, 'lookupFailed' => false]);
+    }
+
+    /**
+     * Look up an application by email + reference number.
+     */
+    public function trackStatus(Request $request): View
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'email'],
+            'reference' => ['required', 'string', 'max:20'],
+        ]);
+
+        $reference = ltrim(trim($validated['reference']), '#0');
+        $application = null;
+
+        if (ctype_digit($reference)) {
+            $application = Application::query()
+                ->with(['job', 'candidate'])
+                ->whereKey((int) $reference)
+                ->whereHas('candidate', fn ($query) => $query->where('email', strtolower(trim($validated['email']))))
+                ->first();
+        }
+
+        return view('public.careers.track', [
+            'application' => $application,
+            'lookupFailed' => $application === null,
+        ]);
+    }
+
     protected function ensureJobIsPublic(Job $job): void
     {
         abort_if($job->status !== 'open', 404);
