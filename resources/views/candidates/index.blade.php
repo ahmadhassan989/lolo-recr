@@ -111,14 +111,7 @@
                                 <td class="px-6 py-4 text-gray-600">{{ $candidate->email }}</td>
                                 <td class="px-6 py-4 text-gray-600">{{ $candidate->experience_years }} yrs</td>
                                 <td class="px-6 py-4">
-                                    <span class="inline-flex rounded-full px-2 py-1 text-xs font-semibold
-                                        @class([
-                                            'bg-green-100 text-green-700' => $candidate->status === 'active',
-                                            'bg-amber-100 text-amber-700' => $candidate->status === 'archived',
-                                            'bg-rose-100 text-rose-700' => $candidate->status === 'blacklisted',
-                                        ])">
-                                        {{ ucfirst($candidate->status) }}
-                                    </span>
+                                    <x-status-badge :status="$candidate->status" />
                                 </td>
                                 <td class="px-6 py-4 text-gray-600">
                                     @if ($candidate->rating)

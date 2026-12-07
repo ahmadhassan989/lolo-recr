@@ -86,9 +86,7 @@
                                         @endcan
                                     </td>
                                     <td class="px-6 py-4">
-                                        <span class="inline-flex rounded-full px-2 py-1 text-xs font-semibold bg-slate-100 text-slate-700">
-                                            {{ ucfirst($application->status) }}
-                                        </span>
+                                        <x-status-badge :status="$application->status" />
                                     </td>
                                     <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->format('M d, Y') }}</td>
                                     <td class="px-6 py-4 text-right">

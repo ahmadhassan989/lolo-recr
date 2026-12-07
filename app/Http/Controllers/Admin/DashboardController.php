@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Application;
 use App\Models\Candidate;
+use App\Models\Interview;
+use App\Models\JobOffer;
 use App\Models\Project;
-use Illuminate\Support\Collection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -31,8 +34,63 @@ class DashboardController extends Controller
             'hired' => $this->hiredCount($projectIds, $dateFrom, $dateTo),
         ];
 
+        $funnel = Application::query()
+            ->selectRaw('status, COUNT(*) as total')
+            ->when($projectIds, fn ($query) => $query->whereIn('project_id', $projectIds->all()))
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $stale = Application::query()
+            ->with(['candidate', 'job', 'project'])
+            ->whereNotIn('status', ['hired', 'rejected'])
+            ->where('updated_at', '<', now()->subDays(7))
+            ->when($projectIds, fn ($query) => $query->whereIn('project_id', $projectIds->all()))
+            ->orderBy('updated_at')
+            ->limit(6)
+            ->get();
+
+        $upcoming = Interview::query()
+            ->with(['candidate', 'project'])
+            ->whereBetween('interview_date', [now()->startOfDay(), now()->addDays(7)->endOfDay()])
+            ->when($projectIds, fn ($query) => $query->whereIn('project_id', $projectIds->all()))
+            ->orderBy('interview_date')
+            ->limit(6)
+            ->get();
+
+        $pendingOffers = JobOffer::query()
+            ->with(['candidate', 'project'])
+            ->where('status', 'pending')
+            ->when($projectIds, fn ($query) => $query->whereIn('project_id', $projectIds->all()))
+            ->latest()
+            ->limit(6)
+            ->get();
+
+        $monthExpr = DB::connection()->getDriverName() === 'sqlite'
+            ? "strftime('%Y-%m', created_at)"
+            : 'DATE_FORMAT(created_at, "%Y-%m")';
+
+        $monthly = Application::query()
+            ->selectRaw($monthExpr.' as ym, COUNT(*) as total')
+            ->where('created_at', '>=', now()->subMonths(11)->startOfMonth())
+            ->when($projectIds, fn ($query) => $query->whereIn('project_id', $projectIds->all()))
+            ->groupBy('ym')
+            ->orderBy('ym')
+            ->pluck('total', 'ym');
+
+        $chart = collect(range(0, 11))->map(function ($i) use ($monthly) {
+            $key = now()->subMonths(11 - $i)->format('Y-m');
+
+            return ['label' => now()->subMonths(11 - $i)->format('M'), 'total' => (int) ($monthly[$key] ?? 0)];
+        });
+
         return view('admin.dashboard', [
             'stats' => $stats,
+            'funnel' => $funnel,
+            'stale' => $stale,
+            'upcoming' => $upcoming,
+            'pendingOffers' => $pendingOffers,
+            'chart' => $chart,
+            'chartMax' => max(1, $chart->max('total')),
             'filters' => [
                 'from' => $request->input('from'),
                 'to' => $request->input('to'),
@@ -56,9 +114,9 @@ class DashboardController extends Controller
         return Candidate::whereHas('applications', function ($query) use ($projectIds) {
             $query->whereIn('project_id', $projectIds->all());
         })
-        ->when($dateFrom, fn ($query) => $query->whereDate('created_at', '>=', $dateFrom))
-        ->when($dateTo, fn ($query) => $query->whereDate('created_at', '<=', $dateTo))
-        ->count();
+            ->when($dateFrom, fn ($query) => $query->whereDate('created_at', '>=', $dateFrom))
+            ->when($dateTo, fn ($query) => $query->whereDate('created_at', '<=', $dateTo))
+            ->count();
     }
 
     protected function openProjectCount(?Collection $projectIds): int

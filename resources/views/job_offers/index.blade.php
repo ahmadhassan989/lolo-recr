@@ -70,15 +70,7 @@
                                     {{ $offer->salary ? number_format($offer->salary, 2) : '—' }} {{ $offer->currency }}
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="inline-flex rounded-full px-2 py-1 text-xs font-semibold capitalize
-                                        @class([
-                                            'bg-amber-100 text-amber-700' => $offer->status === 'pending',
-                                            'bg-green-100 text-green-700' => $offer->status === 'accepted',
-                                            'bg-rose-100 text-rose-700' => $offer->status === 'declined',
-                                            'bg-gray-200 text-gray-700' => $offer->status === 'expired',
-                                        ])">
-                                        {{ $offer->status }}
-                                    </span>
+                                    <x-status-badge :status="$offer->status" class="capitalize" />
                                 </td>
                                 <td class="px-6 py-4 text-gray-600">{{ $offer->creator->name ?? '—' }}</td>
                                 <td class="px-6 py-4 text-right">

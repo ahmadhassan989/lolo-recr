@@ -4,14 +4,7 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ $candidate->first_name }} {{ $candidate->last_name }}
             </h2>
-            <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold
-                @class([
-                    'bg-green-100 text-green-700' => $candidate->status === 'active',
-                    'bg-amber-100 text-amber-700' => $candidate->status === 'archived',
-                    'bg-rose-100 text-rose-700' => $candidate->status === 'blacklisted',
-                ])">
-                {{ ucfirst($candidate->status) }}
-            </span>
+            <x-status-badge :status="$candidate->status" class="px-3" />
         </div>
     </x-slot>
 

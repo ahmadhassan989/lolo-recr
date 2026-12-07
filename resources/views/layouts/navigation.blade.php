@@ -15,6 +15,7 @@
         ['label' => 'Job Posts', 'route' => 'jobs.index', 'match' => 'jobs.*', 'can' => 'jobs.view'],
         ['label' => 'Job Offers', 'route' => 'job-offers.index', 'match' => 'job-offers.*', 'can' => 'offers.view'],
         ['label' => 'Analytics', 'route' => 'admin.analytics', 'match' => 'admin.analytics', 'can' => 'analytics.view'],
+        ['label' => 'Reports', 'route' => 'admin.reports.recruiters', 'match' => 'admin.reports.*', 'can' => 'analytics.view'],
     ];
 
     $adminItems = [

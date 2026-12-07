@@ -7,6 +7,8 @@
 
     <div class="py-6">
         <div class="max-w-7xl mx-auto space-y-8 sm:px-6 lg:px-8">
+            @include('admin.partials._report_buttons')
+
             <form method="GET" class="flex flex-wrap items-end gap-4 rounded-xl bg-white p-4 shadow">
                 <div>
                     <label class="block text-xs font-semibold uppercase text-gray-600 mb-1" for="from">From</label>

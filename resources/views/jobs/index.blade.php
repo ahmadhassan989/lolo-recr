@@ -86,14 +86,7 @@
                                     {{ optional($job->deadline)->format('M d, Y') ?? '—' }}
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="inline-flex rounded-full px-2 py-1 text-xs font-semibold capitalize
-                                        @class([
-                                            'bg-green-100 text-green-700' => $job->status === 'open',
-                                            'bg-amber-100 text-amber-700' => $job->status === 'draft',
-                                            'bg-gray-200 text-gray-700' => $job->status === 'closed',
-                                        ])">
-                                        {{ $job->status }}
-                                    </span>
+                                    <x-status-badge :status="$job->status" class="capitalize" />
                                 </td>
                                 <td class="px-6 py-4 text-right space-x-3">
                                     <a href="{{ route('jobs.show', $job) }}" class="text-slate-700 hover:text-slate-900">View</a>

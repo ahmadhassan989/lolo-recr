@@ -52,6 +52,34 @@ class AdminReportsTest extends TestCase
         $this->assertSame(1, $response->viewData('stats')['candidates']);
     }
 
+    public function test_dashboard_shows_funnel_needs_action_and_chart(): void
+    {
+        $project = Project::factory()->create(['status' => 'open']);
+        $staleApp = Application::factory()->create([
+            'project_id' => $project->id, 'status' => 'interview',
+            'updated_at' => now()->subDays(10),
+        ]);
+        $freshApp = Application::factory()->create(['project_id' => $project->id, 'status' => 'applied']);
+        $candidate = Candidate::factory()->create();
+        $candidate->interviews()->create([
+            'project_id' => $project->id, 'interview_date' => now()->addDays(2),
+            'interviewer' => 'HR', 'type' => 'technical', 'result' => 'pending',
+        ]);
+        \App\Models\JobOffer::create([
+            'candidate_id' => $candidate->id, 'project_id' => $project->id,
+            'position_title' => 'Dev', 'currency' => 'BRL', 'status' => 'pending',
+        ]);
+
+        $response = $this->actingAs($this->admin)->get(route('admin.dashboard'));
+        $response->assertOk();
+        $this->assertSame(1, $response->viewData('funnel')['interview']);
+        $this->assertTrue(collect($response->viewData('stale'))->contains('id', $staleApp->id));
+        $this->assertFalse(collect($response->viewData('stale'))->contains('id', $freshApp->id));
+        $this->assertCount(1, $response->viewData('upcoming'));
+        $this->assertCount(1, $response->viewData('pendingOffers'));
+        $this->assertCount(12, $response->viewData('chart'));
+    }
+
     public function test_analytics_page_renders(): void
     {
         Candidate::factory()->count(3)->create();

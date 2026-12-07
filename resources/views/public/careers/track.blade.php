@@ -6,9 +6,9 @@
 @php
     $statusInfo = [
         'applied' => ['label' => 'Received', 'desc' => 'Your application is in — our team will review it soon.', 'cls' => 'badge'],
-        'screening' => ['label' => 'Under review', 'desc' => 'Your profile is being screened by our hiring team.', 'cls' => 'badge'],
-        'interview' => ['label' => 'Interview stage', 'desc' => 'You are being considered for interviews — check your email for details.', 'cls' => 'badge'],
-        'offer' => ['label' => 'Offer stage', 'desc' => 'An offer is being prepared or has been sent — check your email.', 'cls' => 'badge'],
+        'screening' => ['label' => 'Under review', 'desc' => 'Your profile is being screened by our hiring team.', 'cls' => 'badge badge-review'],
+        'interview' => ['label' => 'Interview stage', 'desc' => 'You are being considered for interviews — check your email for details.', 'cls' => 'badge badge-warn'],
+        'offer' => ['label' => 'Offer stage', 'desc' => 'An offer is being prepared or has been sent — check your email.', 'cls' => 'badge badge-offer'],
         'hired' => ['label' => 'Hired', 'desc' => 'Congratulations — you got the role!', 'cls' => 'badge badge-success'],
         'rejected' => ['label' => 'Not moving forward', 'desc' => 'Unfortunately we are not proceeding with your application this time. Thanks for your interest.', 'cls' => 'badge badge-danger'],
     ];

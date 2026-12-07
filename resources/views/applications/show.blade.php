@@ -71,9 +71,7 @@
                 <div class="space-y-6">
                     <div class="rounded-xl bg-white p-6 shadow space-y-3">
                         <h2 class="text-lg font-semibold text-slate-800">Status</h2>
-                        <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold bg-slate-100 text-slate-700">
-                            {{ ucfirst($application->status) }}
-                        </span>
+                        <x-status-badge :status="$application->status" class="px-3" />
                         <p class="text-sm text-gray-500">
                             Last updated {{ $application->updated_at->diffForHumans() }}
                         </p>

@@ -27,15 +27,7 @@
                     <div>
                         <dt class="text-xs font-semibold uppercase text-gray-500">Status</dt>
                         <dd>
-                            <span class="inline-flex rounded-full px-2 py-1 text-xs font-semibold capitalize
-                                @class([
-                                    'bg-amber-100 text-amber-700' => $offer->status === 'pending',
-                                    'bg-green-100 text-green-700' => $offer->status === 'accepted',
-                                    'bg-rose-100 text-rose-700' => $offer->status === 'declined',
-                                    'bg-gray-200 text-gray-700' => $offer->status === 'expired',
-                                ])">
-                                {{ $offer->status }}
-                            </span>
+                            <x-status-badge :status="$offer->status" class="capitalize" />
                         </dd>
                     </div>
                     <div>
