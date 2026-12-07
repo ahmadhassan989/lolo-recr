@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Candidate;
 use App\Models\Interview;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -15,12 +16,12 @@ class ReportsExportController extends Controller
         Gate::authorize('analytics.view');
 
         $rows = Candidate::query()
-            ->selectRaw('DATE_FORMAT(created_at, "%Y-%m") as month, COUNT(*) as total')
+            ->selectRaw(self::monthExpr('created_at').' as month, COUNT(*) as total')
             ->groupBy('month')
             ->orderBy('month')
             ->get();
 
-        $filename = 'candidates_by_month_' . now()->format('Ymd_His') . '.csv';
+        $filename = 'candidates_by_month_'.now()->format('Ymd_His').'.csv';
 
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
@@ -49,7 +50,7 @@ class ReportsExportController extends Controller
             ->countBy()
             ->sortDesc();
 
-        $filename = 'top_skills_' . now()->format('Ymd_His') . '.csv';
+        $filename = 'top_skills_'.now()->format('Ymd_His').'.csv';
 
         return response()->streamDownload(function () use ($skills) {
             $out = fopen('php://output', 'w');
@@ -71,7 +72,7 @@ class ReportsExportController extends Controller
             ->orderBy('result')
             ->get();
 
-        $filename = 'interview_results_' . now()->format('Ymd_His') . '.csv';
+        $filename = 'interview_results_'.now()->format('Ymd_His').'.csv';
 
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
@@ -81,5 +82,14 @@ class ReportsExportController extends Controller
             }
             fclose($out);
         }, $filename, ['Content-Type' => 'text/csv']);
+    }
+
+    protected static function monthExpr(string $column): string
+    {
+        $driver = DB::connection()->getDriverName();
+
+        return $driver === 'sqlite'
+            ? "strftime('%Y-%m', {$column})"
+            : "DATE_FORMAT({$column}, \"%Y-%m\")";
     }
 }

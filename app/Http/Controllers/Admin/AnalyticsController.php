@@ -10,8 +10,9 @@ use App\Models\Project;
 use App\Models\ProjectUser;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Collection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class AnalyticsController extends Controller
 {
@@ -45,7 +46,7 @@ class AnalyticsController extends Controller
             ->count();
 
         $monthlyCandidates = Candidate::query()
-            ->selectRaw('DATE_FORMAT(created_at, "%Y-%m") as ym, COUNT(*) as total')
+            ->selectRaw(self::monthExpr('created_at').' as ym, COUNT(*) as total')
             ->when($dateFrom, fn ($query) => $query->whereDate('created_at', '>=', $dateFrom))
             ->when($dateTo, fn ($query) => $query->whereDate('created_at', '<=', $dateTo))
             ->where('created_at', '>=', now()->subMonths(11)->startOfMonth())
@@ -190,5 +191,12 @@ class AnalyticsController extends Controller
                 'hires' => $hireCounts[$user->id] ?? 0,
             ];
         })->toArray();
+    }
+
+    protected static function monthExpr(string $column): string
+    {
+        return DB::connection()->getDriverName() === 'sqlite'
+            ? "strftime('%Y-%m', {$column})"
+            : "DATE_FORMAT({$column}, \"%Y-%m\")";
     }
 }
