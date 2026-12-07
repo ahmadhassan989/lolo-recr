@@ -3,8 +3,8 @@
 use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProjectTeamController;
-use App\Http\Controllers\Admin\ReportsExportController;
 use App\Http\Controllers\Admin\RecruiterPerformanceController;
+use App\Http\Controllers\Admin\ReportsExportController;
 use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\ApplicationController;
@@ -13,8 +13,8 @@ use App\Http\Controllers\CandidateController;
 use App\Http\Controllers\CandidateRatingController;
 use App\Http\Controllers\CandidateTagController;
 use App\Http\Controllers\InterviewController;
-use App\Http\Controllers\JobOfferController;
 use App\Http\Controllers\JobController;
+use App\Http\Controllers\JobOfferController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\Public\CareersController;
@@ -41,6 +41,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('candidates/{candidate}/tags', CandidateTagController::class)->name('candidates.tags.update');
 
     Route::get('applications', [ApplicationController::class, 'index'])->name('applications.index');
+    Route::get('applications/board', [ApplicationController::class, 'board'])->name('applications.board');
     Route::get('applications/{application}', [ApplicationController::class, 'show'])->name('applications.show');
     Route::patch('applications/{application}/status', [ApplicationController::class, 'updateStatus'])
         ->name('applications.updateStatus');
@@ -133,4 +134,4 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

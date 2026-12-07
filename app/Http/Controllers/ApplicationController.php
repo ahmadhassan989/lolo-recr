@@ -4,13 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Application;
 use App\Models\Project;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ApplicationController extends Controller
 {
+    /**
+     * Ordered pipeline statuses.
+     *
+     * @var array<int, string>
+     */
+    public const STATUSES = ['applied', 'screening', 'interview', 'offer', 'hired', 'rejected'];
+
     /**
      * Display a list of applications.
      */
@@ -27,7 +34,7 @@ class ApplicationController extends Controller
             ->when($request->filled('status'), fn ($query) => $query->where('status', $request->input('status')))
             ->when($request->filled('project_id'), fn ($query) => $query->where('project_id', $request->integer('project_id')))
             ->when($request->filled('search'), function ($query) use ($request) {
-                $term = '%' . trim($request->input('search')) . '%';
+                $term = '%'.trim($request->input('search')).'%';
                 $query->whereHas('candidate', function ($candidateQuery) use ($term) {
                     $candidateQuery->where('first_name', 'like', $term)
                         ->orWhere('last_name', 'like', $term)
@@ -51,6 +58,42 @@ class ApplicationController extends Controller
     }
 
     /**
+     * Display the pipeline board grouped by status.
+     */
+    public function board(Request $request): View
+    {
+        $this->authorize('applications.view');
+
+        $user = $request->user();
+        $projectIds = $user->accessibleProjectIds();
+
+        $columns = collect(self::STATUSES)->mapWithKeys(fn ($status) => [$status => collect()]);
+
+        Application::query()
+            ->with(['project', 'candidate', 'job'])
+            ->when($projectIds, fn ($query) => $query->whereIn('project_id', $projectIds->all()))
+            ->when($request->filled('project_id'), fn ($query) => $query->where('project_id', $request->integer('project_id')))
+            ->latest()
+            ->limit(500)
+            ->get()
+            ->each(fn ($application) => $columns[$application->status]?->push($application));
+
+        $projectOptions = Project::query()
+            ->orderBy('title')
+            ->when($projectIds, fn ($query) => $query->whereIn('id', $projectIds->all()))
+            ->get(['id', 'title']);
+
+        $filters = $request->only(['project_id']);
+
+        return view('applications.board', [
+            'columns' => $columns,
+            'statuses' => self::STATUSES,
+            'projectOptions' => $projectOptions,
+            'filters' => $filters,
+        ]);
+    }
+
+    /**
      * Display a single application.
      */
     public function show(Application $application): View
@@ -66,7 +109,7 @@ class ApplicationController extends Controller
     /**
      * Update an application's status.
      */
-    public function updateStatus(Request $request, Application $application): RedirectResponse
+    public function updateStatus(Request $request, Application $application): RedirectResponse|\Illuminate\Http\JsonResponse
     {
         $this->authorize('applications.update');
         $this->enforceApplicationVisibility($request->user(), $application);
@@ -81,6 +124,10 @@ class ApplicationController extends Controller
             'notes' => $validated['notes'] ?? $application->notes,
             'updated_by' => $request->user()->id,
         ]);
+
+        if ($request->expectsJson()) {
+            return response()->json(['id' => $application->id, 'status' => $application->status]);
+        }
 
         return redirect()
             ->route('applications.show', $application)
