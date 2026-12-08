@@ -145,7 +145,7 @@ class DemoDataSeeder extends Seeder
                 'requirements_en' => "Portfolio of shipped product work\nFigma expert\nDesign systems experience",
                 'deadline' => now()->addDays(20),
             ],
-        ])->map(fn ($j) => Job::create($j + [
+        ])->map(fn ($j) => Job::create(collect($j)->except('project')->all() + [
             'project_id' => $projects[$j['project']]->id,
             'status' => 'open', 'created_by' => $admin->id,
         ]));
