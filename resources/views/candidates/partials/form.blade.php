@@ -7,7 +7,7 @@
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">First Name</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.first_name') }}</label>
         <input
             type="text"
             name="first_name"
@@ -18,7 +18,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Last Name</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.last_name') }}</label>
         <input
             type="text"
             name="last_name"
@@ -29,7 +29,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Email</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.email') }}</label>
         <input
             type="email"
             name="email"
@@ -40,7 +40,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Phone</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.phone') }}</label>
         <input
             type="text"
             name="phone"
@@ -50,7 +50,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">CV File</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.cv_file') }}</label>
         <input
             type="text"
             name="cv_file"
@@ -61,7 +61,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">LinkedIn URL</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.linkedin_url') }}</label>
         <input
             type="url"
             name="linkedin_url"
@@ -73,12 +73,12 @@
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Gender</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.gender') }}</label>
         <select
             name="gender"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
         >
-            <option value="">Select gender</option>
+            <option value="">{{ __('admin.select_gender') }}</option>
             @foreach (['male' => 'Male', 'female' => 'Female', 'other' => 'Other'] as $value => $label)
                 <option value="{{ $value }}" @selected(old('gender', $candidate->gender ?? '') === $value)>
                     {{ $label }}
@@ -88,7 +88,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Birth Date</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.birth_date') }}</label>
         <input
             type="date"
             name="birth_date"
@@ -98,7 +98,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Nationality</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.nationality') }}</label>
         <input
             type="text"
             name="nationality"
@@ -108,7 +108,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Education Level</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.education_level') }}</label>
         <input
             type="text"
             name="education_level"
@@ -120,7 +120,7 @@
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Expected Salary</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.expected_salary') }}</label>
         <input
             type="number"
             name="expected_salary"
@@ -132,7 +132,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Availability Date</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.availability_date') }}</label>
         <input
             type="date"
             name="availability_date"
@@ -142,7 +142,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Source</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.source') }}</label>
         <input
             type="text"
             name="source"
@@ -152,7 +152,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Rating (0-5)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.rating_0_5') }}</label>
         <input
             type="number"
             name="rating"
@@ -164,7 +164,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Status</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.status') }}</label>
         <select
             name="status"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
@@ -178,7 +178,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Experience (years)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.experience_years') }}</label>
         <input
             type="number"
             name="experience_years"
@@ -190,7 +190,7 @@
 </div>
 
 <div class="space-y-3">
-    <label class="block text-sm font-medium text-gray-700">Skills</label>
+    <label class="block text-sm font-medium text-gray-700">{{ __('admin.skills') }}</label>
     <textarea
         name="skills"
         rows="3"
@@ -199,7 +199,7 @@
 </div>
 
 <div class="space-y-3">
-    <label class="block text-sm font-medium text-gray-700">Notes</label>
+    <label class="block text-sm font-medium text-gray-700">{{ __('admin.notes') }}</label>
     <textarea
         name="notes"
         rows="4"
@@ -209,7 +209,7 @@
 
 <div class="flex justify-end gap-3">
     <a href="{{ route('candidates.index') }}" class="inline-flex items-center rounded border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50">
-        Cancel
+        {{ __('admin.cancel') }}
     </a>
     <button type="submit" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-white hover:bg-ark-ink">
         {{ $isEdit ? 'Update Candidate' : 'Create Candidate' }}

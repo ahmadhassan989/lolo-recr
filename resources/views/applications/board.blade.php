@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Pipeline</h2>
-            <a href="{{ route('applications.index') }}" class="text-sm font-semibold text-slate-600 hover:text-slate-900">List view &rarr;</a>
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('admin.pipeline') }}</h2>
+            <a href="{{ route('applications.index') }}" class="text-sm font-semibold text-slate-600 hover:text-slate-900">{{ __('admin.list_view') }}</a>
         </div>
     </x-slot>
 
@@ -21,12 +21,12 @@
         <div class="max-w-[1600px] mx-auto space-y-5 sm:px-6 lg:px-8">
             <form method="GET" class="flex items-center gap-3">
                 <select name="project_id" class="rounded border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:ring-slate-500" onchange="this.form.submit()">
-                    <option value="">All projects</option>
+                    <option value="">{{ __('admin.all_projects') }}</option>
                     @foreach ($projectOptions as $projectOption)
                         <option value="{{ $projectOption->id }}" @selected(($filters['project_id'] ?? '') == $projectOption->id)>{{ $projectOption->title }}</option>
                     @endforeach
                 </select>
-                <p class="text-xs text-slate-500">Drag cards between columns to move candidates through the pipeline.</p>
+                <p class="text-xs text-slate-500">{{ __('admin.drag_cards_between_columns_to_move_candidates_through_the_pipeline') }}</p>
             </form>
 
             <div id="board-error" class="hidden rounded-md bg-rose-100 px-4 py-3 text-sm text-rose-800"></div>
@@ -54,7 +54,7 @@
                                     </div>
                                 </article>
                             @empty
-                                <p class="kanban-empty px-2 py-6 text-center text-xs text-slate-400">No applications</p>
+                                <p class="kanban-empty px-2 py-6 text-center text-xs text-slate-400">{{ __('admin.no_applications') }}</p>
                             @endforelse
                         </div>
                     </section>

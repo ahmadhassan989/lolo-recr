@@ -8,7 +8,7 @@
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Title — Arabic *</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.title_arabic') }}</label>
         <input
             type="text"
             name="title_ar"
@@ -20,7 +20,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Title — English (optional)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.title_english_optional') }}</label>
         <input
             type="text"
             name="title_en"
@@ -31,7 +31,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Department *</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.department_0e33') }}</label>
         <input
             type="text"
             name="department"
@@ -42,7 +42,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Location — Arabic *</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.location_arabic_8c86') }}</label>
         <input
             type="text"
             name="location_ar"
@@ -54,7 +54,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Location — English (optional)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.location_english_optional') }}</label>
         <input
             type="text"
             name="location_en"
@@ -65,7 +65,7 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Status</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.status') }}</label>
         <select
             name="status"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
@@ -79,12 +79,12 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Team Lead</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.team_lead') }}</label>
         <select
             name="team_lead_id"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
         >
-            <option value="">Select team lead</option>
+            <option value="">{{ __('admin.select_team_lead') }}</option>
             @foreach ($teamLeadOptions as $user)
                 <option value="{{ $user->id }}" @selected((string) old('team_lead_id', $project->team_lead_id ?? '') === (string) $user->id)>
                     {{ $user->name }} ({{ $user->email }})
@@ -96,7 +96,7 @@
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Description — Arabic</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.description_arabic') }}</label>
         <textarea
             name="description_ar"
             dir="rtl"
@@ -105,7 +105,7 @@
         >{{ old('description_ar', $project->description_ar ?? '') }}</textarea>
     </div>
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Description — English (optional)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.description_english_optional') }}</label>
         <textarea
             name="description_en"
             dir="ltr"
@@ -117,7 +117,7 @@
 
 <div class="flex justify-end gap-3">
     <a href="{{ route('projects.index') }}" class="inline-flex items-center px-4 py-2 rounded border border-gray-300 text-gray-700 hover:bg-gray-50">
-        Cancel
+        {{ __('admin.cancel') }}
     </a>
     <button type="submit" class="inline-flex items-center px-4 py-2 bg-ark-navy text-white rounded hover:bg-ark-ink">
         {{ $isEdit ? 'Update Project' : 'Create Project' }}

@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="text-xl font-semibold text-gray-800 leading-tight">
-            Create Job Post
+            {{ __('admin.create_job_post') }}
         </h2>
     </x-slot>
 
@@ -24,10 +24,10 @@
 
                     <div class="flex justify-end gap-3">
                         <a href="{{ route('jobs.index') }}" class="inline-flex items-center rounded border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50">
-                            Cancel
+                            {{ __('admin.cancel') }}
                         </a>
                         <button type="submit" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-white hover:bg-ark-ink">
-                            Create Job
+                            {{ __('admin.create_job') }}
                         </button>
                     </div>
                 </form>

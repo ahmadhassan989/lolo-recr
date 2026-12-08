@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Dashboard
+            {{ __('admin.dashboard') }}
         </h2>
     </x-slot>
 
@@ -10,35 +10,35 @@
             <div class="rounded-xl bg-white p-4 shadow-ark-sm">
                 <form method="GET" class="flex flex-col gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">From</label>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">{{ __('admin.from') }}</label>
                         <input type="date" name="from" value="{{ $filters['from'] ?? '' }}" class="rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">To</label>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">{{ __('admin.to') }}</label>
                         <input type="date" name="to" value="{{ $filters['to'] ?? '' }}" class="rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                     </div>
                     <div class="flex gap-3">
-                        <a href="{{ route('admin.dashboard') }}" class="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">Reset</a>
-                        <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">Update</button>
+                        <a href="{{ route('admin.dashboard') }}" class="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">{{ __('admin.reset') }}</a>
+                        <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">{{ __('admin.update') }}</button>
                     </div>
                 </form>
             </div>
 
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <div class="rounded-xl bg-white p-6 text-center shadow-ark-sm">
-                    <h3 class="text-sm font-medium text-gray-500">Total Candidates</h3>
+                    <h3 class="text-sm font-medium text-gray-500">{{ __('admin.total_candidates') }}</h3>
                     <p class="mt-2 text-2xl font-bold text-slate-800">{{ $stats['candidates'] }}</p>
                 </div>
                 <div class="rounded-xl bg-white p-6 text-center shadow-ark-sm">
-                    <h3 class="text-sm font-medium text-gray-500">Open Projects</h3>
+                    <h3 class="text-sm font-medium text-gray-500">{{ __('admin.open_projects') }}</h3>
                     <p class="mt-2 text-2xl font-bold text-slate-800">{{ $stats['open_projects'] }}</p>
                 </div>
                 <div class="rounded-xl bg-white p-6 text-center shadow-ark-sm">
-                    <h3 class="text-sm font-medium text-gray-500">Applications</h3>
+                    <h3 class="text-sm font-medium text-gray-500">{{ __('admin.applications') }}</h3>
                     <p class="mt-2 text-2xl font-bold text-slate-800">{{ $stats['applications'] }}</p>
                 </div>
                 <div class="rounded-xl bg-white p-6 text-center shadow-ark-sm">
-                    <h3 class="text-sm font-medium text-gray-500">Hired</h3>
+                    <h3 class="text-sm font-medium text-gray-500">{{ __('admin.hired') }}</h3>
                     <p class="mt-2 text-2xl font-bold text-slate-800">{{ $stats['hired'] }}</p>
                 </div>
             </div>
@@ -58,8 +58,8 @@
 
             <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-sm font-semibold text-slate-800">Pipeline funnel</h3>
-                    <a href="{{ route('applications.board') }}" class="text-sm text-slate-600 hover:text-slate-900">Open board →</a>
+                    <h3 class="text-sm font-semibold text-slate-800">{{ __('admin.pipeline_funnel') }}</h3>
+                    <a href="{{ route('applications.board') }}" class="text-sm text-slate-600 hover:text-slate-900">{{ __('admin.open_board') }}</a>
                 </div>
                 <div class="space-y-3">
                     @foreach ($funnelStages as $stage)
@@ -77,8 +77,8 @@
 
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <div class="rounded-xl bg-white p-6 shadow-ark-sm">
-                    <h3 class="text-sm font-semibold text-slate-800 mb-1">Needs action</h3>
-                    <p class="text-xs text-slate-500 mb-4">Applications idle &gt; 7 days</p>
+                    <h3 class="text-sm font-semibold text-slate-800 mb-1">{{ __('admin.needs_action') }}</h3>
+                    <p class="text-xs text-slate-500 mb-4">{{ __('admin.applications_idle_7_days') }}</p>
                     <ul class="space-y-3">
                         @forelse ($stale as $app)
                             <li class="flex items-start justify-between gap-2">
@@ -94,15 +94,15 @@
                                 </div>
                             </li>
                         @empty
-                            <li class="text-sm text-slate-400">Nothing stuck — pipeline is flowing.</li>
+                            <li class="text-sm text-slate-400">{{ __('admin.nothing_stuck_pipeline_is_flowing') }}</li>
                         @endforelse
                     </ul>
                 </div>
 
                 <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-sm font-semibold text-slate-800">Upcoming interviews</h3>
-                        <a href="{{ route('interviews.calendar') }}" class="text-xs text-slate-600 hover:text-slate-900">Calendar →</a>
+                        <h3 class="text-sm font-semibold text-slate-800">{{ __('admin.upcoming_interviews') }}</h3>
+                        <a href="{{ route('interviews.calendar') }}" class="text-xs text-slate-600 hover:text-slate-900">{{ __('admin.calendar') }}</a>
                     </div>
                     <ul class="space-y-3">
                         @forelse ($upcoming as $interview)
@@ -119,15 +119,15 @@
                                 </div>
                             </li>
                         @empty
-                            <li class="text-sm text-slate-400">No interviews in the next 7 days.</li>
+                            <li class="text-sm text-slate-400">{{ __('admin.no_interviews_in_the_next_7_days') }}</li>
                         @endforelse
                     </ul>
                 </div>
 
                 <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-sm font-semibold text-slate-800">Pending offers</h3>
-                        <a href="{{ route('job-offers.index') }}" class="text-xs text-slate-600 hover:text-slate-900">All offers →</a>
+                        <h3 class="text-sm font-semibold text-slate-800">{{ __('admin.pending_offers') }}</h3>
+                        <a href="{{ route('job-offers.index') }}" class="text-xs text-slate-600 hover:text-slate-900">{{ __('admin.all_offers') }}</a>
                     </div>
                     <ul class="space-y-3">
                         @forelse ($pendingOffers as $offer)
@@ -141,14 +141,14 @@
                                 <p class="text-xs text-slate-400 shrink-0">{{ $offer->created_at->diffForHumans() }}</p>
                             </li>
                         @empty
-                            <li class="text-sm text-slate-400">No offers awaiting response.</li>
+                            <li class="text-sm text-slate-400">{{ __('admin.no_offers_awaiting_response') }}</li>
                         @endforelse
                     </ul>
                 </div>
             </div>
 
             <div class="rounded-xl bg-white p-6 shadow-ark-sm">
-                <h3 class="text-sm font-semibold text-slate-800 mb-4">Applications — last 12 months</h3>
+                <h3 class="text-sm font-semibold text-slate-800 mb-4">{{ __('admin.applications_last_12_months') }}</h3>
                 <div class="flex items-end gap-2 h-36">
                     @foreach ($chart as $bar)
                         <div class="flex-1 flex flex-col items-center gap-1">

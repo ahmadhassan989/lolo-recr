@@ -2,7 +2,7 @@
 
 <div class="grid gap-4 md:grid-cols-2">
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Title — Arabic *</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.title_arabic') }}</label>
         <input
             type="text"
             name="title_ar"
@@ -13,7 +13,7 @@
         >
     </div>
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Title — English (optional)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.title_english_optional') }}</label>
         <input
             type="text"
             name="title_en"
@@ -24,7 +24,7 @@
     </div>
 
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Department</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.department') }}</label>
         <input
             type="text"
             name="department"
@@ -34,12 +34,12 @@
     </div>
 
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Project</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.project') }}</label>
         <select
             name="project_id"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
         >
-            <option value="">No project linked</option>
+            <option value="">{{ __('admin.no_project_linked') }}</option>
             @foreach ($projects as $project)
                 <option value="{{ $project->id }}" @selected(old('project_id', $job->project_id ?? null) == $project->id)>
                     {{ $project->title }}
@@ -51,7 +51,7 @@
 
 <div class="grid gap-4 md:grid-cols-2">
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Location — Arabic</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.location_arabic') }}</label>
         <input
             type="text"
             name="location_ar"
@@ -61,7 +61,7 @@
         >
     </div>
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Location — English (optional)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.location_english_optional') }}</label>
         <input
             type="text"
             name="location_en"
@@ -74,7 +74,7 @@
 
 <div class="grid gap-4 md:grid-cols-2">
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Description — Arabic</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.description_arabic') }}</label>
         <textarea
             name="description_ar"
             dir="rtl"
@@ -83,7 +83,7 @@
         >{{ old('description_ar', $job->description_ar ?? '') }}</textarea>
     </div>
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Description — English (optional)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.description_english_optional') }}</label>
         <textarea
             name="description_en"
             dir="ltr"
@@ -95,7 +95,7 @@
 
 <div class="grid gap-4 md:grid-cols-2">
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Requirements — Arabic</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.requirements_arabic') }}</label>
         <textarea
             name="requirements_ar"
             dir="rtl"
@@ -104,7 +104,7 @@
         >{{ old('requirements_ar', $job->requirements_ar ?? '') }}</textarea>
     </div>
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Requirements — English (optional)</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.requirements_english_optional') }}</label>
         <textarea
             name="requirements_en"
             dir="ltr"
@@ -115,7 +115,7 @@
 </div>
 
 <div class="space-y-1">
-    <label class="block text-sm font-medium text-gray-700">Skills</label>
+    <label class="block text-sm font-medium text-gray-700">{{ __('admin.skills') }}</label>
     <textarea
         name="skills"
         rows="3"
@@ -125,7 +125,7 @@
 
 <div class="grid gap-4 md:grid-cols-2">
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Employment Type</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.employment_type') }}</label>
         <select
             name="employment_type"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
@@ -144,7 +144,7 @@
     </div>
 
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Salary Range</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.salary_range') }}</label>
         <input
             type="text"
             name="salary_range"
@@ -156,7 +156,7 @@
 
 <div class="grid gap-4 md:grid-cols-2">
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Deadline</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.deadline') }}</label>
         <input
             type="date"
             name="deadline"
@@ -165,7 +165,7 @@
         >
     </div>
     <div class="space-y-1">
-        <label class="block text-sm font-medium text-gray-700">Status</label>
+        <label class="block text-sm font-medium text-gray-700">{{ __('admin.status') }}</label>
         <select
             name="status"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"

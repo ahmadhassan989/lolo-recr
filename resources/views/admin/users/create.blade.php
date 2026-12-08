@@ -2,9 +2,9 @@
     <x-slot name="header">
         <div>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Create User
+                {{ __('admin.create_user') }}
             </h2>
-            <p class="text-sm text-gray-500">Add a new user and assign their role.</p>
+            <p class="text-sm text-gray-500">{{ __('admin.add_a_new_user_and_assign_their_role') }}</p>
         </div>
     </x-slot>
 
@@ -15,7 +15,7 @@
                     @csrf
 
                     <div>
-                        <label class="block text-sm font-medium text-slate-700">Name</label>
+                        <label class="block text-sm font-medium text-slate-700">{{ __('admin.name') }}</label>
                         <input type="text" name="name" value="{{ old('name') }}" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                         @error('name')
                             <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -23,7 +23,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-slate-700">Email</label>
+                        <label class="block text-sm font-medium text-slate-700">{{ __('admin.email') }}</label>
                         <input type="email" name="email" value="{{ old('email') }}" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                         @error('email')
                             <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
@@ -31,9 +31,9 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-slate-700">Role</label>
+                        <label class="block text-sm font-medium text-slate-700">{{ __('admin.role') }}</label>
                         <select name="role" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
-                            <option value="">Select Role</option>
+                            <option value="">{{ __('admin.select_role') }}</option>
                             @foreach ($roles as $role)
                                 <option value="{{ $role }}" @selected(old('role') === $role)>{{ ucfirst(str_replace('_', ' ', $role)) }}</option>
                             @endforeach
@@ -44,9 +44,9 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-slate-700">Project Creation Limit</label>
-                        <input type="number" name="max_projects" value="{{ old('max_projects') }}" min="0" class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500" placeholder="0 for no access">
-                        <p class="text-xs text-slate-500 mt-1">Set how many projects this user can create (0 disables creation).</p>
+                        <label class="block text-sm font-medium text-slate-700">{{ __('admin.project_creation_limit') }}</label>
+                        <input type="number" name="max_projects" value="{{ old('max_projects') }}" min="0" class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500" placeholder="{{ __('admin.0_for_no_access') }}">
+                        <p class="text-xs text-slate-500 mt-1">{{ __('admin.set_how_many_projects_this_user_can_create_0_disables_creation') }}</p>
                         @error('max_projects')
                             <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
                         @enderror
@@ -54,24 +54,24 @@
 
                     <div class="grid gap-4 md:grid-cols-2">
                         <div>
-                            <label class="block text-sm font-medium text-slate-700">Password</label>
+                            <label class="block text-sm font-medium text-slate-700">{{ __('admin.password') }}</label>
                             <input type="password" name="password" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                             @error('password')
                                 <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-slate-700">Confirm Password</label>
+                            <label class="block text-sm font-medium text-slate-700">{{ __('admin.confirm_password') }}</label>
                             <input type="password" name="password_confirmation" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                         </div>
                     </div>
 
                     <div class="flex justify-end gap-3 pt-4">
                         <a href="{{ route('admin.users.index') }}" class="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">
-                            Cancel
+                            {{ __('admin.cancel') }}
                         </a>
                         <button type="submit" class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-navy">
-                            Create User
+                            {{ __('admin.create_user') }}
                         </button>
                     </div>
                 </form>

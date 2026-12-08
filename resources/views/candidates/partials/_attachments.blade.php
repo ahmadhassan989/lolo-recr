@@ -1,11 +1,11 @@
 <div x-show="tab === 'attachments'" x-cloak class="space-y-6">
     @can('candidates.manage')
         <div>
-            <h3 class="text-sm font-semibold text-slate-700 mb-3">Upload Attachment</h3>
+            <h3 class="text-sm font-semibold text-slate-700 mb-3">{{ __('admin.upload_attachment') }}</h3>
             <form action="{{ route('attachments.store', $candidate) }}" method="POST" enctype="multipart/form-data" class="grid gap-4 lg:grid-cols-2">
                 @csrf
                 <div class="space-y-1">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">File</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.file') }}</label>
                     <input
                         type="file"
                         name="file"
@@ -14,17 +14,17 @@
                     >
                 </div>
                 <div class="space-y-1">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">Display Name</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.display_name') }}</label>
                     <input
                         type="text"
                         name="file_name"
                         value="{{ old('file_name') }}"
                         class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
-                        placeholder="Optional friendly name"
+                        placeholder="{{ __('admin.optional_friendly_name') }}"
                     >
                 </div>
                 <div class="space-y-1">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">Type</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.type') }}</label>
                     <select
                         name="type"
                         class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
@@ -41,7 +41,7 @@
                         type="submit"
                         class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink"
                     >
-                        Upload File
+                        {{ __('admin.upload_file') }}
                     </button>
                 </div>
             </form>
@@ -52,11 +52,11 @@
         <table class="min-w-full divide-y divide-gray-200 text-sm">
             <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
                 <tr>
-                    <th class="px-4 py-2 text-left">File</th>
-                    <th class="px-4 py-2 text-left">Type</th>
-                    <th class="px-4 py-2 text-left">Uploaded</th>
-                    <th class="px-4 py-2 text-left">By</th>
-                    <th class="px-4 py-2 text-right">Actions</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.file') }}</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.type') }}</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.uploaded') }}</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.by') }}</th>
+                    <th class="px-4 py-2 text-right">{{ __('admin.actions') }}</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
@@ -73,14 +73,14 @@
                         <td class="px-4 py-3 text-right">
                             <div class="flex justify-end gap-3">
                                 <a href="{{ route('attachments.download', $attachment) }}" class="text-slate-700 hover:text-slate-900">
-                                    Download
+                                    {{ __('admin.download') }}
                                 </a>
                                 @can('candidates.manage')
                                     <form action="{{ route('attachments.destroy', $attachment) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="text-rose-600 hover:text-rose-800" onclick="return confirm('Delete this attachment?')">
-                                            Delete
+                                            {{ __('admin.delete') }}
                                         </button>
                                     </form>
                                 @endcan
@@ -90,7 +90,7 @@
                 @empty
                     <tr>
                         <td colspan="5" class="px-4 py-3 text-center text-gray-500">
-                            No attachments uploaded.
+                            {{ __('admin.no_attachments_uploaded') }}
                         </td>
                     </tr>
                 @endforelse

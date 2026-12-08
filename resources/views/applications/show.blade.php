@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Application Detail
+            {{ __('admin.application_detail') }}
         </h2>
     </x-slot>
 
@@ -9,10 +9,10 @@
         <div class="max-w-7xl mx-auto space-y-6 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between">
                 <p class="text-sm text-gray-600">
-                    Review the full context for this application.
+                    {{ __('admin.review_the_full_context_for_this_application') }}
                 </p>
                 <a href="{{ route('applications.index') }}" class="text-sm font-semibold text-slate-700 hover:text-slate-900">
-                    Back to list
+                    {{ __('admin.back_to_list') }}
                 </a>
             </div>
 
@@ -36,7 +36,7 @@
                 <div class="space-y-6 lg:col-span-2">
                     <div class="rounded-xl bg-white p-6 shadow space-y-4">
                         <div>
-                            <h2 class="text-lg font-semibold text-slate-800">Candidate</h2>
+                            <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.candidate') }}</h2>
                             <p class="text-gray-700">
                                 <a href="{{ route('candidates.show', $application->candidate) }}" class="hover:underline">
                                     {{ $application->candidate->first_name }} {{ $application->candidate->last_name }}
@@ -46,7 +46,7 @@
                         </div>
 
                         <div>
-                            <h2 class="text-lg font-semibold text-slate-800">Project</h2>
+                            <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.project') }}</h2>
                             <p class="text-gray-700">
                                 @can('projects.view')
                                     <a href="{{ route('projects.show', $application->project) }}" class="hover:underline">
@@ -61,7 +61,7 @@
                     </div>
 
                     <div class="rounded-xl bg-white p-6 shadow space-y-3">
-                        <h2 class="text-lg font-semibold text-slate-800">Notes</h2>
+                        <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.notes') }}</h2>
                         <p class="whitespace-pre-line text-gray-600">
                             {{ $application->notes ?: 'No notes yet.' }}
                         </p>
@@ -70,7 +70,7 @@
 
                 <div class="space-y-6">
                     <div class="rounded-xl bg-white p-6 shadow space-y-3">
-                        <h2 class="text-lg font-semibold text-slate-800">Status</h2>
+                        <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.status') }}</h2>
                         <x-status-badge :status="$application->status" class="px-3" />
                         <p class="text-sm text-gray-500">
                             Last updated {{ $application->updated_at->diffForHumans() }}
@@ -89,7 +89,7 @@
                                 @method('PATCH')
 
                                 <div class="space-y-2">
-                                    <label class="block text-sm font-medium text-gray-700">Update Status</label>
+                                    <label class="block text-sm font-medium text-gray-700">{{ __('admin.update_status') }}</label>
                                     <select name="status" class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500">
                                         @foreach (['applied', 'screening', 'interview', 'offer', 'hired', 'rejected'] as $status)
                                             <option value="{{ $status }}" @selected(old('status', $application->status) === $status)>
@@ -100,7 +100,7 @@
                                 </div>
 
                                 <div class="space-y-2">
-                                    <label class="block text-sm font-medium text-gray-700">Notes</label>
+                                    <label class="block text-sm font-medium text-gray-700">{{ __('admin.notes') }}</label>
                                     <textarea
                                         name="notes"
                                         rows="4"
@@ -110,7 +110,7 @@
 
                                 <button type="submit"
                                         class="inline-flex items-center rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-ink focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
-                                    Save Changes
+                                    {{ __('admin.save_changes') }}
                                 </button>
                             </form>
                         </div>

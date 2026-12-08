@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="text-xl font-semibold text-gray-800 leading-tight">
-            Create Job Offer
+            {{ __('admin.create_job_offer') }}
         </h2>
     </x-slot>
 
@@ -27,12 +27,12 @@
                     <input type="hidden" name="candidate_id" value="{{ $candidate->id }}">
 
                     <div class="space-y-1">
-                        <label class="block text-sm font-medium text-gray-700">Project</label>
+                        <label class="block text-sm font-medium text-gray-700">{{ __('admin.project') }}</label>
                         <select
                             name="project_id"
                             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
                         >
-                            <option value="">Select project</option>
+                            <option value="">{{ __('admin.select_project') }}</option>
                             @foreach ($projects as $project)
                                 <option value="{{ $project->id }}" @selected(old('project_id') == $project->id)>
                                     {{ $project->title }}
@@ -42,7 +42,7 @@
                     </div>
 
                     <div class="space-y-1">
-                        <label class="block text-sm font-medium text-gray-700">Position Title</label>
+                        <label class="block text-sm font-medium text-gray-700">{{ __('admin.position_title') }}</label>
                         <input
                             type="text"
                             name="position_title"
@@ -54,7 +54,7 @@
 
                     <div class="grid gap-4 md:grid-cols-2">
                         <div class="space-y-1">
-                            <label class="block text-sm font-medium text-gray-700">Salary</label>
+                            <label class="block text-sm font-medium text-gray-700">{{ __('admin.salary') }}</label>
                             <input
                                 type="number"
                                 step="0.01"
@@ -65,7 +65,7 @@
                             >
                         </div>
                         <div class="space-y-1">
-                            <label class="block text-sm font-medium text-gray-700">Currency</label>
+                            <label class="block text-sm font-medium text-gray-700">{{ __('admin.currency') }}</label>
                             <input
                                 type="text"
                                 name="currency"
@@ -77,7 +77,7 @@
 
                     <div class="grid gap-4 md:grid-cols-2">
                         <div class="space-y-1">
-                            <label class="block text-sm font-medium text-gray-700">Start Date</label>
+                            <label class="block text-sm font-medium text-gray-700">{{ __('admin.start_date') }}</label>
                             <input
                                 type="date"
                                 name="start_date"
@@ -86,7 +86,7 @@
                             >
                         </div>
                         <div class="space-y-1">
-                            <label class="block text-sm font-medium text-gray-700">Contract Duration</label>
+                            <label class="block text-sm font-medium text-gray-700">{{ __('admin.contract_duration') }}</label>
                             <input
                                 type="text"
                                 name="contract_duration"
@@ -97,7 +97,7 @@
                     </div>
 
                     <div class="space-y-1">
-                        <label class="block text-sm font-medium text-gray-700">Notes</label>
+                        <label class="block text-sm font-medium text-gray-700">{{ __('admin.notes') }}</label>
                         <textarea
                             name="notes"
                             rows="4"
@@ -107,10 +107,10 @@
 
                     <div class="flex justify-end gap-3">
                         <a href="{{ route('candidates.show', $candidate) }}" class="inline-flex items-center rounded border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50">
-                            Cancel
+                            {{ __('admin.cancel') }}
                         </a>
                         <button type="submit" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-white hover:bg-ark-ink">
-                            Create Offer
+                            {{ __('admin.create_offer') }}
                         </button>
                     </div>
                 </form>

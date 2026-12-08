@@ -1,7 +1,7 @@
 <div class="rounded-xl bg-white p-6 shadow space-y-4">
-    <h3 class="text-sm font-semibold text-slate-800">Activity Log</h3>
+    <h3 class="text-sm font-semibold text-slate-800">{{ __('admin.activity_log') }}</h3>
     @if ($candidate->logs->isEmpty())
-        <p class="text-sm text-gray-500">No activity recorded yet.</p>
+        <p class="text-sm text-gray-500">{{ __('admin.no_activity_recorded_yet') }}</p>
     @else
         <ul class="space-y-3">
             @foreach ($candidate->logs as $log)

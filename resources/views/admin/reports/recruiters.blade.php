@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="text-xl font-semibold text-gray-800 leading-tight">
-            Recruiter Performance
+            {{ __('admin.recruiter_performance') }}
         </h2>
     </x-slot>
 
@@ -11,7 +11,7 @@
 
             <form method="GET" class="flex flex-wrap items-end gap-4 rounded-xl bg-white p-4 shadow">
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1" for="from">From</label>
+                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1" for="from">{{ __('admin.from') }}</label>
                     <input
                         type="date"
                         id="from"
@@ -21,7 +21,7 @@
                     >
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1" for="to">To</label>
+                    <label class="block text-xs font-semibold uppercase text-gray-600 mb-1" for="to">{{ __('admin.to') }}</label>
                     <input
                         type="date"
                         id="to"
@@ -32,22 +32,22 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <button type="submit" class="mt-4 inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
-                        Apply
+                        {{ __('admin.apply') }}
                     </button>
                     <a href="{{ route('admin.reports.recruiters') }}" class="mt-4 text-sm text-gray-600 hover:text-gray-800">
-                        Reset
+                        {{ __('admin.reset') }}
                     </a>
                 </div>
                 <div class="ml-auto">
                     <a href="{{ route('admin.reports.recruiters.export', request()->only(['from', 'to'])) }}"
                        class="mt-4 inline-flex items-center rounded bg-slate-700 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-600">
-                        ⬇️ Export CSV
+                        {{ __('admin.export_csv') }}
                     </a>
                 </div>
             </form>
 
             <div class="rounded-xl bg-white p-6 shadow">
-                <h3 class="mb-4 text-lg font-semibold text-slate-800">Hires & Conversion</h3>
+                <h3 class="mb-4 text-lg font-semibold text-slate-800">{{ __('admin.hires_conversion') }}</h3>
                 <canvas id="recruiterChart" height="160"></canvas>
             </div>
 
@@ -55,11 +55,11 @@
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
                         <tr>
-                            <th class="px-6 py-3 text-left">Recruiter</th>
-                            <th class="px-6 py-3 text-left">Candidates Added</th>
-                            <th class="px-6 py-3 text-left">Interviews</th>
-                            <th class="px-6 py-3 text-left">Hired</th>
-                            <th class="px-6 py-3 text-left">Conversion %</th>
+                            <th class="px-6 py-3 text-left">{{ __('admin.recruiter') }}</th>
+                            <th class="px-6 py-3 text-left">{{ __('admin.candidates_added') }}</th>
+                            <th class="px-6 py-3 text-left">{{ __('admin.interviews') }}</th>
+                            <th class="px-6 py-3 text-left">{{ __('admin.hired') }}</th>
+                            <th class="px-6 py-3 text-left">{{ __('admin.conversion') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200">
@@ -73,7 +73,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="px-6 py-4 text-center text-gray-500">No recruiter activity for this period.</td>
+                                <td colspan="5" class="px-6 py-4 text-center text-gray-500">{{ __('admin.no_recruiter_activity_for_this_period') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="text-xl font-semibold text-gray-800 leading-tight">
-            Job Offer Details
+            {{ __('admin.job_offer_details') }}
         </h2>
     </x-slot>
 
@@ -21,43 +21,43 @@
 
                 <dl class="grid gap-4 md:grid-cols-2">
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Project</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.project') }}</dt>
                         <dd class="text-gray-700">{{ $offer->project->title ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Status</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.status') }}</dt>
                         <dd>
                             <x-status-badge :status="$offer->status" class="capitalize" />
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Salary</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.salary') }}</dt>
                         <dd class="text-gray-700">
                             {{ $offer->salary ? number_format($offer->salary, 2) : '—' }} {{ $offer->currency }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Start Date</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.start_date') }}</dt>
                         <dd class="text-gray-700">{{ optional($offer->start_date)->format('M d, Y') ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Contract Duration</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.contract_duration') }}</dt>
                         <dd class="text-gray-700">{{ $offer->contract_duration ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Created By</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.created_by') }}</dt>
                         <dd class="text-gray-700">{{ $offer->creator->name ?? '—' }}</dd>
                     </div>
                 </dl>
 
                 <div class="space-y-2">
-                    <dt class="text-xs font-semibold uppercase text-gray-500">Notes</dt>
+                    <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.notes') }}</dt>
                     <dd class="whitespace-pre-line text-gray-700">{{ $offer->notes ?: '—' }}</dd>
                 </div>
 
                 <div class="flex flex-wrap gap-3 pt-4">
                     <a href="{{ route('job-offers.export', $offer) }}" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
-                        ⬇️ Export PDF
+                        {{ __('admin.export_pdf') }}
                     </a>
                     @can('offers.manage')
                         <form action="{{ route('job-offers.status', $offer) }}" method="POST" class="inline-flex items-center gap-2">
@@ -71,7 +71,7 @@
                                 @endforeach
                             </select>
                             <button type="submit" class="inline-flex items-center rounded bg-slate-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-600">
-                                Update Status
+                                {{ __('admin.update_status') }}
                             </button>
                         </form>
                     @endcan

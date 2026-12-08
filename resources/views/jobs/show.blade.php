@@ -16,64 +16,64 @@
             <div class="rounded-xl bg-white p-6 shadow space-y-4">
                 <dl class="grid gap-4 md:grid-cols-2">
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Department</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.department') }}</dt>
                         <dd class="text-gray-700">{{ $job->department ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Project</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.project') }}</dt>
                         <dd class="text-gray-700">{{ $job->project->title ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Location</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.location') }}</dt>
                         <dd class="text-gray-700">{{ $job->location ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Employment Type</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.employment_type') }}</dt>
                         <dd class="text-gray-700">{{ ucfirst(str_replace('_', ' ', $job->employment_type)) }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Salary Range</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.salary_range') }}</dt>
                         <dd class="text-gray-700">{{ $job->salary_range ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Deadline</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.deadline') }}</dt>
                         <dd class="text-gray-700">{{ optional($job->deadline)->format('M d, Y') ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Status</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.status') }}</dt>
                         <dd class="text-gray-700 capitalize">{{ $job->status }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-semibold uppercase text-gray-500">Created By</dt>
+                        <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.created_by') }}</dt>
                         <dd class="text-gray-700">{{ $job->creator->name ?? '—' }}</dd>
                     </div>
                 </dl>
 
                 <div class="space-y-2">
-                    <dt class="text-xs font-semibold uppercase text-gray-500">Description</dt>
+                    <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.description') }}</dt>
                     <dd class="whitespace-pre-line text-gray-700">{{ $job->description ?: '—' }}</dd>
                 </div>
 
                 <div class="space-y-2">
-                    <dt class="text-xs font-semibold uppercase text-gray-500">Requirements</dt>
+                    <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.requirements') }}</dt>
                     <dd class="whitespace-pre-line text-gray-700">{{ $job->requirements ?: '—' }}</dd>
                 </div>
 
                 <div class="space-y-2">
-                    <dt class="text-xs font-semibold uppercase text-gray-500">Skills</dt>
+                    <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.skills') }}</dt>
                     <dd class="whitespace-pre-line text-gray-700">{{ $job->skills ?: '—' }}</dd>
                 </div>
 
                 @can('jobs.manage')
                     <div class="flex gap-3 pt-4">
                         <a href="{{ route('jobs.edit', $job) }}" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
-                            Edit Job
+                            {{ __('admin.edit_job') }}
                         </a>
                         <form action="{{ route('jobs.destroy', $job) }}" method="POST" onsubmit="return confirm('Delete this job post?');">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="inline-flex items-center rounded border border-rose-200 px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50">
-                                Delete
+                                {{ __('admin.delete') }}
                             </button>
                         </form>
                     </div>

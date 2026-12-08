@@ -47,7 +47,7 @@
 
         @if ($user->hasRole('super_admin') && ! empty($adminItems))
             <div class="mt-6 text-xs font-semibold uppercase tracking-wide text-ark-primary">
-                Admin
+                {{ __('admin.admin') }}
             </div>
             <div class="mt-2 space-y-1">
                 @foreach ($adminItems as $item)
@@ -75,7 +75,11 @@
         </div>
         <div class="mt-3 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-widest text-ark-primary">
             <img src="{{ asset('brand/arkan-logo.png') }}" alt="" class="h-3.5 w-3.5 object-contain opacity-70">
-            <span>by Arkan Al-Barq</span>
+            <span>{{ __('admin.by_arkan_al_barq') }}</span>
+            <span class="flex gap-1">
+                <a href="{{ request()->fullUrlWithQuery(['lang' => 'ar']) }}" class="rounded px-1.5 py-0.5 text-[10px] font-semibold {{ app()->getLocale() === 'ar' ? 'bg-ark-navy text-white' : 'text-slate-400 hover:text-slate-600' }}">ع</a>
+                <a href="{{ request()->fullUrlWithQuery(['lang' => 'en']) }}" class="rounded px-1.5 py-0.5 text-[10px] font-semibold {{ app()->getLocale() === 'en' ? 'bg-ark-navy text-white' : 'text-slate-400 hover:text-slate-600' }}">EN</a>
+            </span>
         </div>
     </div>
 </div>

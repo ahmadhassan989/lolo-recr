@@ -1,16 +1,16 @@
 <div x-show="tab === 'interviews'" x-cloak class="space-y-6">
     @can('candidates.manage')
         <div>
-            <h3 class="text-sm font-semibold text-slate-700 mb-3">Log Interview</h3>
+            <h3 class="text-sm font-semibold text-slate-700 mb-3">{{ __('admin.log_interview') }}</h3>
             <form action="{{ route('interviews.store', $candidate) }}" method="POST" class="grid gap-4 lg:grid-cols-2">
                 @csrf
                 <div class="space-y-1">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">Project</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.project') }}</label>
                     <select
                         name="project_id"
                         class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
                     >
-                        <option value="">Unassigned</option>
+                        <option value="">{{ __('admin.unassigned') }}</option>
                         @foreach ($projects as $project)
                             <option value="{{ $project->id }}" @selected(old('project_id') == $project->id)>
                                 {{ $project->title }}
@@ -19,7 +19,7 @@
                     </select>
                 </div>
                 <div class="space-y-1">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">Interview Date</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.interview_date') }}</label>
                     <input
                         type="datetime-local"
                         name="interview_date"
@@ -29,7 +29,7 @@
                     >
                 </div>
                 <div class="space-y-1">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">Type</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.type') }}</label>
                     <select
                         name="type"
                         class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
@@ -42,7 +42,7 @@
                     </select>
                 </div>
                 <div class="space-y-1">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">Result</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.result') }}</label>
                     <select
                         name="result"
                         class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
@@ -55,7 +55,7 @@
                     </select>
                 </div>
                 <div class="space-y-1">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">Interviewer</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.interviewer') }}</label>
                     <input
                         type="text"
                         name="interviewer"
@@ -64,7 +64,7 @@
                     >
                 </div>
                 <div class="space-y-1 lg:col-span-2">
-                    <label class="block text-xs font-medium text-gray-600 uppercase">Notes</label>
+                    <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.notes') }}</label>
                     <textarea
                         name="notes"
                         rows="3"
@@ -76,7 +76,7 @@
                         type="submit"
                         class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink"
                     >
-                        Save Interview
+                        {{ __('admin.save_interview') }}
                     </button>
                 </div>
             </form>
@@ -87,14 +87,14 @@
         <table class="min-w-full divide-y divide-gray-200 text-sm">
             <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
                 <tr>
-                    <th class="px-4 py-2 text-left">Date</th>
-                    <th class="px-4 py-2 text-left">Project</th>
-                    <th class="px-4 py-2 text-left">Type</th>
-                    <th class="px-4 py-2 text-left">Result</th>
-                    <th class="px-4 py-2 text-left">Interviewer</th>
-                    <th class="px-4 py-2 text-left">Notes</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.date') }}</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.project') }}</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.type') }}</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.result') }}</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.interviewer') }}</th>
+                    <th class="px-4 py-2 text-left">{{ __('admin.notes') }}</th>
                     @can('candidates.manage')
-                        <th class="px-4 py-2 text-right">Actions</th>
+                        <th class="px-4 py-2 text-right">{{ __('admin.actions') }}</th>
                     @endcan
                 </tr>
             </thead>
@@ -128,13 +128,13 @@
                                         class="text-slate-700 hover:text-slate-900"
                                         @click="editing = editing === {{ $interview->id }} ? null : {{ $interview->id }}"
                                     >
-                                        Edit
+                                        {{ __('admin.edit') }}
                                     </button>
                                     <form action="{{ route('interviews.destroy', $interview) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="text-rose-600 hover:text-rose-800" onclick="return confirm('Remove this interview?')">
-                                            Delete
+                                            {{ __('admin.delete') }}
                                         </button>
                                     </form>
                                 </div>
@@ -148,12 +148,12 @@
                                     @csrf
                                     @method('PUT')
                                     <div class="space-y-1">
-                                        <label class="block text-xs font-medium text-gray-600 uppercase">Project</label>
+                                        <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.project') }}</label>
                                         <select
                                             name="project_id"
                                             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
                                         >
-                                            <option value="">Unassigned</option>
+                                            <option value="">{{ __('admin.unassigned') }}</option>
                                             @foreach ($projects as $project)
                                                 <option value="{{ $project->id }}" @selected(old('project_id', $interview->project_id) == $project->id)>
                                                     {{ $project->title }}
@@ -162,7 +162,7 @@
                                         </select>
                                     </div>
                                     <div class="space-y-1">
-                                        <label class="block text-xs font-medium text-gray-600 uppercase">Interview Date</label>
+                                        <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.interview_date') }}</label>
                                         <input
                                             type="datetime-local"
                                             name="interview_date"
@@ -172,7 +172,7 @@
                                         >
                                     </div>
                                     <div class="space-y-1">
-                                        <label class="block text-xs font-medium text-gray-600 uppercase">Type</label>
+                                        <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.type') }}</label>
                                         <select
                                             name="type"
                                             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
@@ -185,7 +185,7 @@
                                         </select>
                                     </div>
                                     <div class="space-y-1">
-                                        <label class="block text-xs font-medium text-gray-600 uppercase">Result</label>
+                                        <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.result') }}</label>
                                         <select
                                             name="result"
                                             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
@@ -198,7 +198,7 @@
                                         </select>
                                     </div>
                                     <div class="space-y-1">
-                                        <label class="block text-xs font-medium text-gray-600 uppercase">Interviewer</label>
+                                        <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.interviewer') }}</label>
                                         <input
                                             type="text"
                                             name="interviewer"
@@ -207,7 +207,7 @@
                                         >
                                     </div>
                                     <div class="space-y-1 lg:col-span-2">
-                                        <label class="block text-xs font-medium text-gray-600 uppercase">Notes</label>
+                                        <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.notes') }}</label>
                                         <textarea
                                             name="notes"
                                             rows="3"
@@ -216,13 +216,13 @@
                                     </div>
                                     <div class="lg:col-span-2 flex justify-end gap-3">
                                         <button type="button" class="text-gray-600 hover:text-gray-800" @click.prevent="editing = null">
-                                            Cancel
+                                            {{ __('admin.cancel') }}
                                         </button>
                                         <button
                                             type="submit"
                                             class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink"
                                         >
-                                            Update Interview
+                                            {{ __('admin.update_interview') }}
                                         </button>
                                     </div>
                                 </form>
@@ -232,7 +232,7 @@
                 @empty
                     <tr>
                         <td colspan="{{ auth()->user()->can('candidates.manage') ? 7 : 6 }}" class="px-4 py-3 text-center text-gray-500">
-                            No interviews recorded yet.
+                            {{ __('admin.no_interviews_recorded_yet') }}
                         </td>
                     </tr>
                 @endforelse

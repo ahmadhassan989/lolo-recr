@@ -3,12 +3,12 @@
         <div class="flex items-center justify-between">
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    User Management
+                    {{ __('admin.user_management') }}
                 </h2>
-                <p class="text-sm text-gray-500">Super Admins can assign roles here.</p>
+                <p class="text-sm text-gray-500">{{ __('admin.super_admins_can_assign_roles_here') }}</p>
             </div>
             <a href="{{ route('admin.users.create') }}" class="rounded-lg bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-navy">
-                + New User
+                {{ __('admin.new_user') }}
             </a>
         </div>
     </x-slot>
@@ -25,11 +25,11 @@
                 <table class="min-w-full divide-y divide-slate-200 text-sm">
                     <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                         <tr>
-                            <th class="px-4 py-3">Name</th>
-                            <th class="px-4 py-3">Email</th>
-                            <th class="px-4 py-3">Role</th>
-                            <th class="px-4 py-3">Project Limit</th>
-                            <th class="px-4 py-3 text-right">Actions</th>
+                            <th class="px-4 py-3">{{ __('admin.name') }}</th>
+                            <th class="px-4 py-3">{{ __('admin.email') }}</th>
+                            <th class="px-4 py-3">{{ __('admin.role') }}</th>
+                            <th class="px-4 py-3">{{ __('admin.project_limit') }}</th>
+                            <th class="px-4 py-3 text-right">{{ __('admin.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -47,13 +47,13 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <a href="{{ route('admin.users.edit', $user) }}" class="text-sm font-semibold text-slate-700 hover:text-slate-900">
-                                        Manage
+                                        {{ __('admin.manage') }}
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="px-4 py-6 text-center text-slate-500">No users found.</td>
+                                <td colspan="5" class="px-4 py-6 text-center text-slate-500">{{ __('admin.no_users_found') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

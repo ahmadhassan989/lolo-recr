@@ -22,13 +22,13 @@
                                         {{ ucfirst(str_replace('_', ' ', $role)) }}
                                     </span>
                                 @empty
-                                    <span class="text-xs text-slate-400">No role assigned</span>
+                                    <span class="text-xs text-slate-400">{{ __('admin.no_role_assigned') }}</span>
                                 @endforelse
                             </div>
                         </div>
                     </div>
                     <div class="text-sm text-slate-500">
-                        <p class="font-medium text-slate-800">Member since</p>
+                        <p class="font-medium text-slate-800">{{ __('admin.member_since') }}</p>
                         <p>{{ optional($user->created_at)->format('M d, Y') }}</p>
                     </div>
                 </div>
@@ -55,10 +55,10 @@
 
             <div class="grid gap-6 lg:grid-cols-2">
                 <div class="rounded-2xl bg-white p-6 shadow-sm">
-                    <h3 class="text-lg font-semibold text-slate-800">Projects You're On</h3>
-                    <p class="text-sm text-slate-500 mb-4">Projects where you collaborate as HR or recruiter.</p>
+                    <h3 class="text-lg font-semibold text-slate-800">{{ __('admin.projects_you_re_on') }}</h3>
+                    <p class="text-sm text-slate-500 mb-4">{{ __('admin.projects_where_you_collaborate_as_hr_or_recruiter') }}</p>
                     @if ($assignedProjects->isEmpty())
-                        <p class="text-sm text-slate-500">You're not assigned to any projects yet.</p>
+                        <p class="text-sm text-slate-500">{{ __('admin.you_re_not_assigned_to_any_projects_yet') }}</p>
                     @else
                         <ul class="divide-y divide-slate-100">
                             @foreach ($assignedProjects as $project)
@@ -69,7 +69,7 @@
                                             <p class="text-xs text-slate-500">{{ ucfirst($project->pivot->role ?? 'member') }} • {{ $project->applications_count }} applications</p>
                                         </div>
                                         <a href="{{ route('projects.show', $project) }}" class="text-sm font-semibold text-slate-700 hover:text-slate-900">
-                                            View
+                                            {{ __('admin.view') }}
                                         </a>
                                     </div>
                                 </li>
@@ -79,10 +79,10 @@
                 </div>
 
                 <div class="rounded-2xl bg-white p-6 shadow-sm">
-                    <h3 class="text-lg font-semibold text-slate-800">Projects You Lead</h3>
-                    <p class="text-sm text-slate-500 mb-4">You are designated as the team lead on these projects.</p>
+                    <h3 class="text-lg font-semibold text-slate-800">{{ __('admin.projects_you_lead') }}</h3>
+                    <p class="text-sm text-slate-500 mb-4">{{ __('admin.you_are_designated_as_the_team_lead_on_these_projects') }}</p>
                     @if ($teamLeadProjects->isEmpty())
-                        <p class="text-sm text-slate-500">You're not leading any projects at the moment.</p>
+                        <p class="text-sm text-slate-500">{{ __('admin.you_re_not_leading_any_projects_at_the_moment') }}</p>
                     @else
                         <ul class="divide-y divide-slate-100">
                             @foreach ($teamLeadProjects as $project)
@@ -93,7 +93,7 @@
                                             <p class="text-xs text-slate-500 uppercase">{{ $project->status }} • {{ $project->applications_count }} applications</p>
                                         </div>
                                         <a href="{{ route('projects.show', $project) }}" class="text-sm font-semibold text-slate-700 hover:text-slate-900">
-                                            View
+                                            {{ __('admin.view') }}
                                         </a>
                                     </div>
                                 </li>

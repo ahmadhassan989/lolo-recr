@@ -42,7 +42,7 @@
                     @can('candidates.manage')
                         <a href="{{ route('candidates.edit', $candidate) }}"
                            class="inline-flex items-center rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-ink focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
-                            Edit Candidate
+                            {{ __('admin.edit_candidate') }}
                         </a>
                         <form action="{{ route('candidates.destroy', $candidate) }}" method="POST" class="inline-flex items-center">
                             @csrf
@@ -50,7 +50,7 @@
                             <button type="submit"
                                     class="rounded-md border border-rose-200 px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2"
                                     onclick="return confirm('Delete this candidate?')">
-                                Delete
+                                {{ __('admin.delete') }}
                             </button>
                         </form>
                     @endcan
@@ -68,11 +68,11 @@
 
             <div class="rounded-xl bg-white p-6 shadow space-y-4">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-lg font-semibold text-slate-800">Job Offers</h3>
+                    <h3 class="text-lg font-semibold text-slate-800">{{ __('admin.job_offers') }}</h3>
                     @can('offers.manage')
                         <a href="{{ route('job-offers.create', ['candidate_id' => $candidate->id]) }}"
                            class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
-                            New Job Offer
+                            {{ __('admin.new_job_offer') }}
                         </a>
                     @endcan
                 </div>
@@ -81,11 +81,11 @@
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
                         <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
                             <tr>
-                                <th class="px-4 py-2 text-left">Position</th>
-                                <th class="px-4 py-2 text-left">Project</th>
-                                <th class="px-4 py-2 text-left">Salary</th>
-                                <th class="px-4 py-2 text-left">Status</th>
-                                <th class="px-4 py-2 text-right">Actions</th>
+                                <th class="px-4 py-2 text-left">{{ __('admin.position') }}</th>
+                                <th class="px-4 py-2 text-left">{{ __('admin.project') }}</th>
+                                <th class="px-4 py-2 text-left">{{ __('admin.salary') }}</th>
+                                <th class="px-4 py-2 text-left">{{ __('admin.status') }}</th>
+                                <th class="px-4 py-2 text-right">{{ __('admin.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
@@ -108,13 +108,13 @@
                                         </span>
                                     </td>
                                     <td class="px-4 py-3 text-right">
-                                        <a href="{{ route('job-offers.show', $offer) }}" class="text-slate-700 hover:text-slate-900">View</a>
+                                        <a href="{{ route('job-offers.show', $offer) }}" class="text-slate-700 hover:text-slate-900">{{ __('admin.view') }}</a>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
                                     <td colspan="5" class="px-4 py-3 text-center text-gray-500">
-                                        No offers yet for this candidate.
+                                        {{ __('admin.no_offers_yet_for_this_candidate') }}
                                     </td>
                                 </tr>
                             @endforelse
@@ -126,14 +126,14 @@
             <div class="grid gap-6 lg:grid-cols-3">
                 <div class="space-y-6 lg:col-span-2">
                     <div class="rounded-xl bg-white p-6 shadow space-y-4">
-                        <h2 class="text-lg font-semibold text-slate-800">Skills</h2>
+                        <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.skills') }}</h2>
                         <p class="whitespace-pre-line text-gray-600">
                             {{ $candidate->skills ?: 'No skills listed.' }}
                         </p>
                     </div>
 
                     <div class="rounded-xl bg-white p-6 shadow space-y-4">
-                        <h2 class="text-lg font-semibold text-slate-800">Notes</h2>
+                        <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.notes') }}</h2>
                         <p class="whitespace-pre-line text-gray-600">
                             {{ $candidate->notes ?: 'No notes available.' }}
                         </p>
@@ -141,34 +141,34 @@
                 </div>
 
                 <div class="rounded-xl bg-white p-6 shadow space-y-3">
-                    <h2 class="text-lg font-semibold text-slate-800">Profile</h2>
-                    <p><span class="font-medium text-gray-700">Experience:</span> {{ $candidate->experience_years }} years</p>
-                    <p><span class="font-medium text-gray-700">Gender:</span> {{ ucfirst($candidate->gender ?? '—') }}</p>
-                    <p><span class="font-medium text-gray-700">Birth Date:</span> {{ optional($candidate->birth_date)->format('M d, Y') ?? '—' }}</p>
-                    <p><span class="font-medium text-gray-700">Nationality:</span> {{ $candidate->nationality ?? '—' }}</p>
-                    <p><span class="font-medium text-gray-700">Education:</span> {{ $candidate->education_level ?? '—' }}</p>
-                    <p><span class="font-medium text-gray-700">Expected Salary:</span>
+                    <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.profile') }}</h2>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.experience_e3ce') }}</span> {{ $candidate->experience_years }} years</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.gender_caa5') }}</span> {{ ucfirst($candidate->gender ?? '—') }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.birth_date_350f') }}</span> {{ optional($candidate->birth_date)->format('M d, Y') ?? '—' }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.nationality_10c0') }}</span> {{ $candidate->nationality ?? '—' }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.education') }}</span> {{ $candidate->education_level ?? '—' }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.expected_salary_b820') }}</span>
                         {{ $candidate->expected_salary !== null ? number_format($candidate->expected_salary, 2) : '—' }}
                     </p>
-                    <p><span class="font-medium text-gray-700">Available From:</span>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.available_from') }}</span>
                         {{ optional($candidate->availability_date)->format('M d, Y') ?? '—' }}
                     </p>
-                    <p><span class="font-medium text-gray-700">Source:</span> {{ $candidate->source ?? '—' }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.source_77c8') }}</span> {{ $candidate->source ?? '—' }}</p>
                     @if ($candidate->linkedin_url)
-                        <p><span class="font-medium text-gray-700">LinkedIn:</span>
+                        <p><span class="font-medium text-gray-700">{{ __('admin.linkedin') }}</span>
                             <a href="{{ $candidate->linkedin_url }}" target="_blank" rel="noopener" class="text-slate-700 hover:underline">
-                                View Profile
+                                {{ __('admin.view_profile') }}
                             </a>
                         </p>
                     @endif
                     @if ($candidate->cv_file)
-                        <p><span class="font-medium text-gray-700">CV:</span>
+                        <p><span class="font-medium text-gray-700">{{ __('admin.cv') }}</span>
                             <a href="{{ asset($candidate->cv_file) }}" target="_blank" rel="noopener" class="text-slate-700 hover:underline">
-                                Download
+                                {{ __('admin.download') }}
                             </a>
                         </p>
                     @endif
-                    <p><span class="font-medium text-gray-700">Added:</span> {{ $candidate->created_at->format('M d, Y') }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.added') }}</span> {{ $candidate->created_at->format('M d, Y') }}</p>
                 </div>
             </div>
 
@@ -182,7 +182,7 @@
                         :class="tab === 'interviews' ? 'border-b-2 border-slate-800 text-slate-800' : 'text-gray-500'"
                         @click="tab = 'interviews'"
                     >
-                        Interviews
+                        {{ __('admin.interviews') }}
                     </button>
                     <button
                         type="button"
@@ -190,7 +190,7 @@
                         :class="tab === 'attachments' ? 'border-b-2 border-slate-800 text-slate-800' : 'text-gray-500'"
                         @click="tab = 'attachments'"
                     >
-                        Attachments
+                        {{ __('admin.attachments') }}
                     </button>
                 </div>
 
@@ -201,15 +201,15 @@
             </div>
 
             <div class="rounded-xl bg-white p-6 shadow">
-                <h2 class="text-lg font-semibold text-slate-800 mb-4">Applications</h2>
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">{{ __('admin.applications') }}</h2>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
                         <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wider text-gray-500">
                             <tr>
-                                <th class="px-6 py-3 text-left">Project</th>
-                                <th class="px-6 py-3 text-left">Status</th>
-                                <th class="px-6 py-3 text-left">Updated</th>
-                                <th class="px-6 py-3 text-right">Actions</th>
+                                <th class="px-6 py-3 text-left">{{ __('admin.project') }}</th>
+                                <th class="px-6 py-3 text-left">{{ __('admin.status') }}</th>
+                                <th class="px-6 py-3 text-left">{{ __('admin.updated') }}</th>
+                                <th class="px-6 py-3 text-right">{{ __('admin.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
@@ -232,13 +232,13 @@
                                     <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->format('M d, Y') }}</td>
                                     <td class="px-6 py-4 text-right">
                                         <a href="{{ route('applications.show', $application) }}" class="text-slate-700 hover:text-slate-900">
-                                            View
+                                            {{ __('admin.view') }}
                                         </a>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-6 py-4 text-center text-gray-500">No applications yet.</td>
+                                    <td colspan="4" class="px-6 py-4 text-center text-gray-500">{{ __('admin.no_applications_yet_6fed') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

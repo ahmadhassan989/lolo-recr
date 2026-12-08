@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Interviews</h2>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('admin.interviews') }}</h2>
     </x-slot>
 
     @php
@@ -29,13 +29,13 @@
                     <h3 class="text-lg font-bold text-slate-800 w-44 text-center">{{ $month->format('F Y') }}</h3>
                     <a href="{{ route('interviews.calendar', ['month' => $month->copy()->addMonth()->format('Y-m')] + $filters) }}" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">&rarr;</a>
                     @if (($filters['month'] ?? '') !== now()->format('Y-m'))
-                        <a href="{{ route('interviews.calendar') }}" class="text-sm font-semibold text-slate-500 hover:text-slate-800">Today</a>
+                        <a href="{{ route('interviews.calendar') }}" class="text-sm font-semibold text-slate-500 hover:text-slate-800">{{ __('admin.today') }}</a>
                     @endif
                 </div>
                 <form method="GET" class="flex items-center gap-2">
                     <input type="hidden" name="month" value="{{ $month->format('Y-m') }}">
                     <select name="project_id" class="rounded border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:ring-slate-500" onchange="this.form.submit()">
-                        <option value="">All projects</option>
+                        <option value="">{{ __('admin.all_projects') }}</option>
                         @foreach ($projectOptions as $projectOption)
                             <option value="{{ $projectOption->id }}" @selected(($filters['project_id'] ?? '') == $projectOption->id)>{{ $projectOption->title }}</option>
                         @endforeach
@@ -84,7 +84,7 @@
 
                 <aside class="space-y-3">
                     <div class="rounded-xl bg-white p-5 shadow">
-                        <h4 class="text-sm font-bold text-slate-800 mb-3">Upcoming</h4>
+                        <h4 class="text-sm font-bold text-slate-800 mb-3">{{ __('admin.upcoming') }}</h4>
                         <div class="space-y-3">
                             @forelse ($upcoming as $interview)
                                 <a href="{{ route('candidates.show', $interview->candidate) }}" class="flex gap-3 rounded-lg border border-slate-100 p-3 hover:border-slate-300 transition">
@@ -98,13 +98,13 @@
                                     </div>
                                 </a>
                             @empty
-                                <p class="text-sm text-slate-400">No upcoming interviews.</p>
+                                <p class="text-sm text-slate-400">{{ __('admin.no_upcoming_interviews') }}</p>
                             @endforelse
                         </div>
                     </div>
                     @if (($upcomingSessions ?? collect())->isNotEmpty())
                         <div class="rounded-xl bg-white p-5 shadow">
-                            <h4 class="text-sm font-bold text-slate-800 mb-3">Academy sessions</h4>
+                            <h4 class="text-sm font-bold text-slate-800 mb-3">{{ __('admin.academy_sessions') }}</h4>
                             <div class="space-y-3">
                                 @foreach ($upcomingSessions as $session)
                                     <a href="{{ route('admin.courses.sessions.roster', [$session->course_id, $session]) }}" class="flex gap-3 rounded-lg border border-emerald-100 bg-emerald-50/50 p-3 hover:border-emerald-300 transition">
@@ -122,12 +122,12 @@
                         </div>
                     @endif
                     <div class="rounded-xl bg-white p-5 shadow">
-                        <h4 class="text-sm font-bold text-slate-800 mb-3">Legend</h4>
+                        <h4 class="text-sm font-bold text-slate-800 mb-3">{{ __('admin.legend') }}</h4>
                         <div class="space-y-2 text-xs text-slate-600">
-                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['hr'] }}"></span>HR interview</div>
-                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['technical'] }}"></span>Technical</div>
-                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['final'] }}"></span>Final round</div>
-                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded border border-emerald-200 bg-emerald-100"></span>Academy session</div>
+                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['hr'] }}"></span>{{ __('admin.hr_interview') }}</div>
+                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['technical'] }}"></span>{{ __('admin.technical') }}</div>
+                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['final'] }}"></span>{{ __('admin.final_round') }}</div>
+                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded border border-emerald-200 bg-emerald-100"></span>{{ __('admin.academy_session') }}</div>
                         </div>
                     </div>
                 </aside>
