@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notification;
 
 class EnrollmentApproved extends Notification
 {
-    use Queueable;
+    use Concerns\LocalizedMail, Queueable;
 
     public function __construct(public Enrollment $enrollment, public ?string $temporaryPassword = null) {}
 
@@ -20,18 +20,19 @@ class EnrollmentApproved extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
+        $l = $this->localeFor($notifiable);
         $course = $this->enrollment->course;
         $mail = (new MailMessage)
-            ->subject('You are enrolled — '.$course->title)
-            ->greeting('Congratulations!')
-            ->line('Your enrollment in **'.$course->title.'** has been approved.')
-            ->line('Sign in to your student portal to start learning.')
-            ->action('Open student portal', route('learn.index'));
+            ->subject($this->mailT('mail_approved_subject', ['course' => $course->title], $l))
+            ->greeting($this->mailT('mail_approved_greeting', [], $l))
+            ->line($this->mailT('mail_approved_line', ['course' => $course->title], $l))
+            ->line($this->mailT('mail_approved_signin', [], $l))
+            ->action($this->mailT('mail_approved_cta', [], $l), route('learn.index'));
 
         if ($this->temporaryPassword) {
-            $mail->line('Email: '.$notifiable->email)
-                ->line('Temporary password: **'.$this->temporaryPassword.'**')
-                ->line('Please change your password after signing in.');
+            $mail->line(__('careers.email', [], $l).': '.$notifiable->email)
+                ->line($this->mailT('mail_approved_temp_pass', ['pass' => $this->temporaryPassword], $l))
+                ->line($this->mailT('mail_approved_change_pass', [], $l));
         }
 
         return $mail;

@@ -91,6 +91,7 @@ class AcademyController extends Controller
             'first_name' => $validated['first_name'],
             'last_name' => $validated['last_name'],
             'phone' => $validated['phone'] ?? $candidate->phone,
+            'locale' => app()->getLocale(),
         ]);
 
         if ($request->hasFile('resume')) {

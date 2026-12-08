@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notification;
 
 class ApplicationReceived extends Notification
 {
-    use Queueable;
+    use Concerns\LocalizedMail, Queueable;
 
     public function __construct(public Application $application) {}
 
@@ -20,15 +20,16 @@ class ApplicationReceived extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
+        $l = $this->localeFor($notifiable);
         $job = $this->application->job;
         $jobTitle = $job->title ?? 'the position';
         $name = trim(($notifiable->first_name ?? '').' '.($notifiable->last_name ?? ''));
 
         return (new MailMessage)
-            ->subject('Application received — '.$jobTitle)
-            ->greeting('Hello '.($name !== '' ? $name : 'there').',')
-            ->line('We received your application for **'.$jobTitle.'** at '.config('app.name').'.')
-            ->line('Our team will review your profile and get back to you if there is a match.')
-            ->line('Application reference: #'.$this->application->id);
+            ->subject($this->mailT('mail_app_subject', ['job' => $jobTitle], $l))
+            ->greeting($this->mailT('mail_greeting', ['name' => $name !== '' ? $name : __('careers.mail_there', [], $l)], $l))
+            ->line($this->mailT('mail_app_received', ['job' => $jobTitle, 'app' => config('app.name')], $l))
+            ->line($this->mailT('mail_app_review', [], $l))
+            ->line($this->mailT('mail_app_ref', ['id' => $this->application->id], $l));
     }
 }

@@ -33,6 +33,7 @@ class Candidate extends Model
         'expected_salary',
         'availability_date',
         'source',
+        'locale',
         'rating',
         'status',
         'created_by',

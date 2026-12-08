@@ -205,6 +205,39 @@ class AcademyV3Test extends TestCase
             ->assertOk()->assertSee('Unpaid')->assertSee('Free');
     }
 
+    public function test_emails_follow_candidate_locale(): void
+    {
+        $course = Course::create(['title' => 'Marketing', 'track' => 'marketing', 'status' => 'published']);
+        $ar = Candidate::factory()->create(['locale' => 'ar']);
+        $en = Candidate::factory()->create(['locale' => 'en']);
+        $arEnroll = Enrollment::create(['candidate_id' => $ar->id, 'course_id' => $course->id, 'status' => 'applied']);
+        $enEnroll = Enrollment::create(['candidate_id' => $en->id, 'course_id' => $course->id, 'status' => 'applied']);
+
+        // Arabic recipient → Arabic subject/greeting
+        $mail = (new \App\Notifications\EnrollmentReceived($arEnroll))->toMail($ar);
+        $this->assertStringContainsString('استلمنا طلب تسجيلك', $mail->subject);
+        $this->assertStringContainsString('مرحباً', $mail->greeting);
+
+        // English recipient → English
+        $mail = (new \App\Notifications\EnrollmentReceived($enEnroll))->toMail($en);
+        $this->assertStringContainsString('Enrollment request received', $mail->subject);
+
+        // certified email in Arabic too
+        $mail = (new \App\Notifications\CourseCertified($arEnroll))->toMail($ar);
+        $this->assertStringContainsString('صدرت شهادتك', $mail->subject);
+    }
+
+    public function test_public_enrollment_stores_candidate_locale(): void
+    {
+        $course = Course::create(['title' => 'Sales', 'track' => 'sales', 'status' => 'published']);
+
+        $this->post(route('academy.enroll.submit', $course).'?lang=ar', [
+            'first_name' => 'عربي', 'last_name' => 'طالب', 'email' => 'arabic@x.com',
+        ]);
+
+        $this->assertSame('ar', Candidate::where('email', 'arabic@x.com')->value('locale'));
+    }
+
     public function test_learn_portal_renders_arabic_rtl_when_locale_set(): void
     {
         [$course, $user, $candidate, $enrollment] = $this->studentInCourse();

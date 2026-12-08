@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notification;
 
 class EnrollmentReceived extends Notification
 {
-    use Queueable;
+    use Concerns\LocalizedMail, Queueable;
 
     public function __construct(public Enrollment $enrollment) {}
 
@@ -20,14 +20,15 @@ class EnrollmentReceived extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
+        $l = $this->localeFor($notifiable);
         $course = $this->enrollment->course;
         $name = trim(($notifiable->first_name ?? '').' '.($notifiable->last_name ?? ''));
 
         return (new MailMessage)
-            ->subject('Enrollment request received — '.$course->title)
-            ->greeting('Hello '.($name !== '' ? $name : 'there').',')
-            ->line('We received your enrollment request for **'.$course->title.'** at '.config('app.name').'.')
-            ->line('Our admissions team will review it and activate your student account shortly.')
-            ->line('Enrollment reference: #'.$this->enrollment->id);
+            ->subject($this->mailT('mail_enroll_subject', ['course' => $course->title], $l))
+            ->greeting($this->mailT('mail_greeting', ['name' => $name !== '' ? $name : __('careers.mail_there', [], $l)], $l))
+            ->line($this->mailT('mail_enroll_received', ['course' => $course->title, 'app' => config('app.name')], $l))
+            ->line($this->mailT('mail_enroll_review', [], $l))
+            ->line($this->mailT('mail_enroll_ref', ['id' => $this->enrollment->id], $l));
     }
 }

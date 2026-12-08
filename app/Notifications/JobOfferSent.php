@@ -10,7 +10,7 @@ use Illuminate\Notifications\Notification;
 
 class JobOfferSent extends Notification
 {
-    use Queueable;
+    use Concerns\LocalizedMail, Queueable;
 
     public function __construct(public JobOffer $offer) {}
 
@@ -21,25 +21,26 @@ class JobOfferSent extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
+        $l = $this->localeFor($notifiable);
         $this->offer->loadMissing(['candidate', 'project', 'creator']);
         $name = trim(($notifiable->first_name ?? '').' '.($notifiable->last_name ?? ''));
 
         $message = (new MailMessage)
-            ->subject('Job offer — '.$this->offer->position_title.' at '.config('app.name'))
-            ->greeting('Hello '.($name !== '' ? $name : 'there').',')
-            ->line('Congratulations — we are pleased to offer you the position of **'.$this->offer->position_title.'**.');
+            ->subject($this->mailT('mail_offer_subject', ['title' => $this->offer->position_title, 'app' => config('app.name')], $l))
+            ->greeting($this->mailT('mail_greeting', ['name' => $name !== '' ? $name : __('careers.mail_there', [], $l)], $l))
+            ->line($this->mailT('mail_offer_line', ['title' => $this->offer->position_title], $l));
 
         if ($this->offer->salary) {
-            $message->line('**Salary:** '.number_format((float) $this->offer->salary, 2).' '.$this->offer->currency);
+            $message->line('**'.$this->mailT('mail_offer_salary', [], $l).':** '.number_format((float) $this->offer->salary, 2).' '.$this->offer->currency);
         }
         if ($this->offer->start_date) {
-            $message->line('**Start date:** '.$this->offer->start_date->format('F j, Y'));
+            $message->line('**'.$this->mailT('mail_offer_start', [], $l).':** '.$this->offer->start_date->format('F j, Y'));
         }
         if ($this->offer->contract_duration) {
-            $message->line('**Contract duration:** '.$this->offer->contract_duration);
+            $message->line('**'.$this->mailT('mail_offer_duration', [], $l).':** '.$this->offer->contract_duration);
         }
 
-        $message->line('Your official offer letter is attached to this email.');
+        $message->line($this->mailT('mail_offer_attach', [], $l));
 
         try {
             $pdf = Pdf::loadView('pdf.job_offer', ['offer' => $this->offer]);

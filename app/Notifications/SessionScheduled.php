@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notification;
 
 class SessionScheduled extends Notification
 {
-    use Queueable;
+    use Concerns\LocalizedMail, Queueable;
 
     public function __construct(public CourseSession $session) {}
 
@@ -20,28 +20,29 @@ class SessionScheduled extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
+        $l = $this->localeFor($notifiable);
         $session = $this->session;
         $name = trim(($notifiable->first_name ?? '').' '.($notifiable->last_name ?? ''));
 
         $message = (new MailMessage)
-            ->subject('New live session — '.$session->course->title)
-            ->greeting('Hello '.($name !== '' ? $name : 'there').',')
-            ->line('A live session has been scheduled for your course **'.$session->course->title.'**.')
-            ->line('**Session:** '.$session->title)
-            ->line('**Date & time:** '.$session->session_at->format('l, F j, Y \a\t g:i A'))
-            ->line('**Duration:** '.$session->duration_minutes.' minutes');
+            ->subject($this->mailT('mail_sess_subject', ['course' => $session->course->title], $l))
+            ->greeting($this->mailT('mail_greeting', ['name' => $name !== '' ? $name : __('careers.mail_there', [], $l)], $l))
+            ->line($this->mailT('mail_sess_line', ['course' => $session->course->title], $l))
+            ->line('**'.$this->mailT('mail_sess_session', [], $l).':** '.$session->title)
+            ->line('**'.$this->mailT('mail_int_when', [], $l).':** '.$session->session_at->format('l, F j, Y \a\t g:i A'))
+            ->line('**'.$this->mailT('mail_sess_duration', [], $l).':** '.$session->duration_minutes.' '.$this->mailT('mail_sess_minutes', [], $l));
 
         if ($session->instructor) {
-            $message->line('**Instructor:** '.$session->instructor);
+            $message->line('**'.$this->mailT('mail_int_interviewer', [], $l).':** '.$session->instructor);
         }
         if ($session->meeting_url) {
-            $message->action('Join session', $session->meeting_url);
+            $message->action($this->mailT('mail_sess_join', [], $l), $session->meeting_url);
         } elseif ($session->location) {
-            $message->line('**Location:** '.$session->location);
+            $message->line('**'.$this->mailT('mail_sess_location', [], $l).':** '.$session->location);
         }
 
         return $message
-            ->line('See you there!')
+            ->line($this->mailT('mail_sess_seeyou', [], $l))
             ->attachData($this->buildIcs(), 'session-'.$session->id.'.ics', [
                 'mime' => 'text/calendar; charset=UTF-8; method=REQUEST',
             ]);
