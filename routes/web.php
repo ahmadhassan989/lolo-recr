@@ -73,6 +73,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('learn/{enrollment}/quizzes/{quiz}', [LearnController::class, 'quiz'])->name('learn.quiz');
     Route::post('learn/{enrollment}/quizzes/{quiz}', [LearnController::class, 'submitQuiz'])->name('learn.quiz.submit');
     Route::get('learn/{enrollment}/certificate', [LearnController::class, 'certificate'])->name('learn.certificate');
+    Route::get('learn/{enrollment}/sessions/{session}/ics', [LearnController::class, 'sessionIcs'])->name('learn.session.ics');
 
     Route::get('admin/dashboard', [DashboardController::class, 'index'])
         ->name('admin.dashboard');
@@ -131,6 +132,9 @@ Route::middleware(['auth'])->group(function () {
         Route::post('courses/{course}/quizzes', [CourseController::class, 'storeQuiz'])->name('courses.quizzes.store');
         Route::put('courses/{course}/quizzes/{quiz}', [CourseController::class, 'updateQuiz'])->name('courses.quizzes.update');
         Route::delete('courses/{course}/quizzes/{quiz}', [CourseController::class, 'destroyQuiz'])->name('courses.quizzes.destroy');
+        Route::post('courses/{course}/cohorts', [CourseController::class, 'storeCohort'])->name('courses.cohorts.store');
+        Route::put('courses/{course}/cohorts/{cohort}', [CourseController::class, 'updateCohort'])->name('courses.cohorts.update');
+        Route::delete('courses/{course}/cohorts/{cohort}', [CourseController::class, 'destroyCohort'])->name('courses.cohorts.destroy');
         Route::post('courses/{course}/sessions', [CourseController::class, 'storeSession'])->name('courses.sessions.store');
         Route::put('courses/{course}/sessions/{session}', [CourseController::class, 'updateSession'])->name('courses.sessions.update');
         Route::delete('courses/{course}/sessions/{session}', [CourseController::class, 'destroySession'])->name('courses.sessions.destroy');

@@ -58,6 +58,32 @@ class LearnController extends Controller
         return $pdf->download('Certificate_'.($enrollment->certificate_no ?? $enrollment->id).'.pdf');
     }
 
+    /**
+     * Download an .ics invite for an upcoming session — "add to calendar".
+     */
+    public function sessionIcs(Enrollment $enrollment, \App\Models\CourseSession $session)
+    {
+        $this->authorizeEnrollment($enrollment);
+        abort_if($session->course_id !== $enrollment->course_id, 404);
+        abort_unless($enrollment->isLearning() || $enrollment->status === 'certified', 403);
+
+        $ics = \App\Support\Ics::event(
+            uid: 'session-'.$session->id,
+            summary: $session->title.' — '.$enrollment->course->title,
+            start: $session->session_at,
+            end: $session->session_at->copy()->addMinutes($session->duration_minutes),
+            description: 'Live session for '.$enrollment->course->title
+                .($session->instructor ? ' | Instructor: '.$session->instructor : '')
+                .($session->meeting_url ? ' | Join: '.$session->meeting_url : ''),
+            location: $session->location ?? $session->meeting_url,
+        );
+
+        return response($ics, 200, [
+            'Content-Type' => 'text/calendar; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="session-'.$session->id.'.ics"',
+        ]);
+    }
+
     public function lesson(Enrollment $enrollment, Lesson $lesson): View|RedirectResponse
     {
         $this->authorizeEnrollment($enrollment);

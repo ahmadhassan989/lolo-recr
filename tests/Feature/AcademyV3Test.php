@@ -1,0 +1,168 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Candidate;
+use App\Models\Course;
+use App\Models\CourseCohort;
+use App\Models\Enrollment;
+use App\Notifications\SessionScheduled;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
+use Tests\Concerns\MakesUsers;
+use Tests\TestCase;
+
+class AcademyV3Test extends TestCase
+{
+    use MakesUsers, RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seedRoles();
+    }
+
+    private function studentInCourse(): array
+    {
+        $course = Course::create(['title' => 'C', 'track' => 'sales', 'level' => 'beginner', 'status' => 'published']);
+        $user = $this->userWithRole('student');
+        $candidate = Candidate::factory()->create(['email' => strtolower($user->email), 'user_id' => $user->id]);
+        $enrollment = Enrollment::create(['candidate_id' => $candidate->id, 'course_id' => $course->id, 'status' => 'enrolled', 'enrolled_at' => now()]);
+
+        return [$course, $user, $candidate, $enrollment];
+    }
+
+    public function test_scheduling_session_emails_active_students_with_ics(): void
+    {
+        Notification::fake();
+        $hr = $this->userWithRole('hr');
+        [$course, $user, $candidate, $enrollment] = $this->studentInCourse();
+
+        // dropped student should NOT get the invite
+        $droppedCand = Candidate::factory()->create();
+        Enrollment::create(['candidate_id' => $droppedCand->id, 'course_id' => $course->id, 'status' => 'dropped']);
+
+        $this->actingAs($hr)->post(route('admin.courses.sessions.store', $course), [
+            'title' => 'Live Q&A', 'session_at' => now()->addDays(3)->format('Y-m-d\TH:i'), 'duration_minutes' => 60,
+        ])->assertRedirect();
+
+        Notification::assertSentTo($candidate, SessionScheduled::class);
+        Notification::assertNotSentTo($droppedCand, SessionScheduled::class);
+    }
+
+    public function test_student_downloads_session_ics(): void
+    {
+        [$course, $user, $candidate, $enrollment] = $this->studentInCourse();
+        $session = $course->sessions()->create(['title' => 'Workshop', 'session_at' => now()->addDays(2), 'duration_minutes' => 45]);
+
+        $response = $this->actingAs($user)->get(route('learn.session.ics', [$enrollment, $session]));
+        $response->assertOk();
+        $this->assertStringContainsString('text/calendar', $response->headers->get('content-type'));
+        $this->assertStringContainsString('BEGIN:VCALENDAR', $response->getContent());
+        $this->assertStringContainsString('Workshop', $response->getContent());
+
+        // foreign session → 404; other student → 403
+        $otherCourse = Course::create(['title' => 'X', 'track' => 'general', 'status' => 'published']);
+        $foreign = $otherCourse->sessions()->create(['title' => 'F', 'session_at' => now()->addDay(), 'duration_minutes' => 60]);
+        $this->actingAs($user)->get(route('learn.session.ics', [$enrollment, $foreign]))->assertNotFound();
+
+        $other = $this->userWithRole('student');
+        Candidate::factory()->create(['email' => strtolower($other->email), 'user_id' => $other->id]);
+        $this->actingAs($other)->get(route('learn.session.ics', [$enrollment, $session]))->assertForbidden();
+    }
+
+    public function test_admin_manages_cohorts(): void
+    {
+        $hr = $this->userWithRole('hr');
+        $course = Course::create(['title' => 'C', 'track' => 'sales', 'status' => 'published']);
+
+        $this->actingAs($hr)->post(route('admin.courses.cohorts.store', $course), [
+            'name' => 'Feb intake', 'starts_at' => '2026-02-01', 'ends_at' => '2026-03-01', 'capacity' => 15,
+        ])->assertRedirect();
+        $cohort = CourseCohort::first();
+        $this->assertNotNull($cohort);
+        $this->assertSame(15, $cohort->capacity);
+
+        $this->actingAs($hr)->put(route('admin.courses.cohorts.update', [$course, $cohort]), [
+            'name' => 'Feb intake v2', 'capacity' => 10,
+        ])->assertRedirect();
+        $this->assertSame('Feb intake v2', $cohort->fresh()->name);
+        $this->assertSame(10, $cohort->fresh()->capacity);
+
+        // ends_at before starts_at → validation error
+        $this->actingAs($hr)->put(route('admin.courses.cohorts.update', [$course, $cohort]), [
+            'name' => 'X', 'starts_at' => '2026-03-10', 'ends_at' => '2026-03-01',
+        ])->assertSessionHasErrors('ends_at');
+
+        $this->actingAs($hr)->delete(route('admin.courses.cohorts.destroy', [$course, $cohort]))->assertRedirect();
+        $this->assertDatabaseMissing('course_cohorts', ['id' => $cohort->id]);
+    }
+
+    public function test_public_enrollment_with_cohort_and_capacity(): void
+    {
+        $course = Course::create(['title' => 'Sales', 'track' => 'sales', 'status' => 'published']);
+        $cohort = $course->cohorts()->create(['name' => 'Full cohort', 'capacity' => 1]);
+        $open = $course->cohorts()->create(['name' => 'Open cohort', 'capacity' => 5]);
+
+        // fill the small cohort
+        $other = Candidate::factory()->create();
+        Enrollment::create(['candidate_id' => $other->id, 'course_id' => $course->id, 'cohort_id' => $cohort->id, 'status' => 'enrolled']);
+
+        // form shows open cohorts only
+        $this->get(route('academy.enroll', $course))
+            ->assertOk()->assertSee('Open cohort')->assertDontSee('Full cohort');
+
+        // enroll in open cohort → stored
+        $this->post(route('academy.enroll.submit', $course), [
+            'first_name' => 'New', 'last_name' => 'Student', 'email' => 'new@x.com', 'cohort_id' => $open->id,
+        ])->assertRedirect(route('academy.enrolled'));
+        $this->assertDatabaseHas('enrollments', ['cohort_id' => $open->id, 'status' => 'applied']);
+
+        // full cohort → bounced back with error
+        $this->post(route('academy.enroll.submit', $course), [
+            'first_name' => 'Another', 'last_name' => 'Person', 'email' => 'another@x.com', 'cohort_id' => $cohort->id,
+        ])->assertSessionHasErrors('cohort_id');
+
+        // cohort from a different course → 422
+        $otherCourse = Course::create(['title' => 'Y', 'track' => 'general', 'status' => 'published']);
+        $foreign = $otherCourse->cohorts()->create(['name' => 'F']);
+        $this->post(route('academy.enroll.submit', $course), [
+            'first_name' => 'Sneaky', 'last_name' => 'User', 'email' => 'sneaky@x.com', 'cohort_id' => $foreign->id,
+        ])->assertStatus(422);
+    }
+
+    public function test_admin_enrollment_page_shows_attendance_and_cohort(): void
+    {
+        $hr = $this->userWithRole('hr');
+        [$course, $user, $candidate, $enrollment] = $this->studentInCourse();
+        $cohort = $course->cohorts()->create(['name' => 'Jan intake']);
+        $enrollment->update(['cohort_id' => $cohort->id]);
+        $session = $course->sessions()->create(['title' => 'Kickoff call', 'session_at' => now()->subDay(), 'duration_minutes' => 60]);
+        $session->attendance()->create(['enrollment_id' => $enrollment->id, 'attended' => true]);
+
+        $this->actingAs($hr)->get(route('admin.enrollments.show', $enrollment))
+            ->assertOk()
+            ->assertSee('Jan intake')
+            ->assertSee('Kickoff call')
+            ->assertSee('Attended');
+    }
+
+    public function test_analytics_shows_academy_funnel(): void
+    {
+        $hr = $this->userWithRole('hr');
+        [$course, $user, $candidate, $enrollment] = $this->studentInCourse();
+
+        // certified + auto-matched → counts in funnel
+        $course->lessons()->create(['title' => 'L', 'type' => 'text', 'position' => 1]);
+        foreach ($course->lessons as $l) {
+            $enrollment->lessonProgress()->create(['lesson_id' => $l->id, 'completed_at' => now()]);
+        }
+        $enrollment->recalcProgress();
+        $enrollment->certify();
+
+        $this->actingAs($hr)->get(route('admin.analytics'))
+            ->assertOk()
+            ->assertSee('Academy → Placement Funnel')
+            ->assertSee('Certified');
+    }
+}

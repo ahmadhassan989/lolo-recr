@@ -209,6 +209,59 @@
                     </div>
                 </div>
 
+                {{-- Cohorts --}}
+                <div class="rounded-xl bg-white p-6 shadow-ark-sm" x-data="{ showAdd: false }">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-semibold text-slate-900">Cohorts ({{ $course->cohorts->count() }})</h3>
+                        <button type="button" @click="showAdd = !showAdd" class="rounded-md bg-ark-navy px-3 py-1.5 text-xs font-semibold text-white shadow-ark-sm">+ New cohort</button>
+                    </div>
+                    <p class="mt-1 text-xs text-slate-400">Named intakes with optional dates + seat capacity. Students pick one on the public enrollment form.</p>
+
+                    <div x-show="showAdd" x-cloak class="mt-4 rounded-lg border border-ark-divider bg-ark-bg/50 p-4" x-transition>
+                        <form method="POST" action="{{ route('admin.courses.cohorts.store', $course) }}" class="grid gap-3 sm:grid-cols-2">
+                            @csrf
+                            <input name="name" placeholder="e.g. January 2026 intake" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                            <div><label class="block text-xs text-slate-500">Starts</label><input type="date" name="starts_at" class="mt-1 w-full rounded border-slate-300 text-sm"></div>
+                            <div><label class="block text-xs text-slate-500">Ends</label><input type="date" name="ends_at" class="mt-1 w-full rounded border-slate-300 text-sm"></div>
+                            <input type="number" name="capacity" placeholder="Seats (blank = unlimited)" min="1" class="rounded border-slate-300 text-sm">
+                            <div class="flex items-end"><x-primary-button>Add cohort</x-primary-button></div>
+                        </form>
+                    </div>
+
+                    <ul class="mt-4 divide-y divide-slate-100">
+                        @forelse ($course->cohorts as $cohort)
+                            <li class="flex items-center justify-between gap-3 py-3" x-data="{ edit: false }">
+                                <div>
+                                    <p class="font-medium text-slate-800">{{ $cohort->name }}</p>
+                                    <p class="text-xs text-slate-400">
+                                        @if($cohort->starts_at) {{ $cohort->starts_at->format('M j, Y') }} @else — @endif → @if($cohort->ends_at) {{ $cohort->ends_at->format('M j, Y') }} @else open @endif
+                                        · {{ $cohort->seatsTaken() }} enrolled
+                                        @if($cohort->capacity) · {{ $cohort->seatsLeft() }}/{{ $cohort->capacity }} seats left @endif
+                                        @if(! $cohort->isOpen()) · <span class="font-semibold text-rose-500">closed</span> @endif
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" @click="edit = !edit" class="text-xs font-semibold text-ark-navy hover:underline">Edit</button>
+                                    <form method="POST" action="{{ route('admin.courses.cohorts.destroy', [$course, $cohort]) }}" onsubmit="return confirm('Delete this cohort? Enrollments keep their course link.')">
+                                        @csrf @method('DELETE')
+                                        <button class="text-xs font-semibold text-rose-600 hover:underline">Delete</button>
+                                    </form>
+                                </div>
+                                <form x-show="edit" x-cloak method="POST" action="{{ route('admin.courses.cohorts.update', [$course, $cohort]) }}" class="mt-3 grid w-full gap-3 rounded-lg border border-slate-100 bg-slate-50 p-4 sm:grid-cols-2">
+                                    @csrf @method('PUT')
+                                    <input name="name" value="{{ $cohort->name }}" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                                    <div><label class="block text-xs text-slate-500">Starts</label><input type="date" name="starts_at" value="{{ $cohort->starts_at?->format('Y-m-d') }}" class="mt-1 w-full rounded border-slate-300 text-sm"></div>
+                                    <div><label class="block text-xs text-slate-500">Ends</label><input type="date" name="ends_at" value="{{ $cohort->ends_at?->format('Y-m-d') }}" class="mt-1 w-full rounded border-slate-300 text-sm"></div>
+                                    <input type="number" name="capacity" value="{{ $cohort->capacity }}" placeholder="Seats" min="1" class="rounded border-slate-300 text-sm">
+                                    <div class="flex items-end"><x-primary-button>Save cohort</x-primary-button></div>
+                                </form>
+                            </li>
+                        @empty
+                            <li class="py-6 text-center text-sm text-slate-400">No cohorts — enrollments go to the open roster.</li>
+                        @endforelse
+                    </ul>
+                </div>
+
                 {{-- Live sessions --}}
                 <div class="rounded-xl bg-white p-6 shadow-ark-sm" x-data="{ showAdd: false }">
                     <div class="flex items-center justify-between">

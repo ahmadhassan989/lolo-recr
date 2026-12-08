@@ -23,8 +23,9 @@
                             @if ($enrollment->certified_at) · certified {{ $enrollment->certified_at->format('M j, Y') }} ({{ $enrollment->certificate_no }}) @endif
                         </p>
                         <p class="mt-1 text-xs text-slate-400">
-                            Student account: {{ $enrollment->candidate->user_id ? 'active' : 'not created' }} ·
-                            <a href="{{ route('candidates.show', $enrollment->candidate_id) }}" class="text-ark-navy hover:underline">candidate profile</a>
+                            Student account: {{ $enrollment->candidate->user_id ? 'active' : 'not created' }}
+                            @if ($enrollment->cohort) · cohort: <strong class="text-slate-600">{{ $enrollment->cohort->name }}</strong> @endif
+                            · <a href="{{ route('candidates.show', $enrollment->candidate_id) }}" class="text-ark-navy hover:underline">candidate profile</a>
                         </p>
                     </div>
                     <div class="w-48">
@@ -71,6 +72,23 @@
                     @endforeach
                 </ul>
             </div>
+
+            @if ($enrollment->course->sessions->isNotEmpty())
+                <div class="rounded-xl bg-white p-6 shadow-ark-sm">
+                    <h3 class="font-semibold text-slate-900">Session attendance</h3>
+                    <ul class="mt-3 divide-y divide-slate-100 text-sm">
+                        @foreach ($enrollment->course->sessions as $session)
+                            @php $att = $enrollment->sessionAttendance->firstWhere('course_session_id', $session->id); @endphp
+                            <li class="flex items-center justify-between py-2.5">
+                                <span class="text-slate-700">{{ $session->title }} <span class="text-xs text-slate-400">{{ $session->session_at->format('M j, H:i') }}</span></span>
+                                <span class="text-xs font-semibold {{ $att?->attended ? 'text-emerald-600' : ($session->isPast() ? 'text-rose-500' : 'text-slate-400') }}">
+                                    {{ $att?->attended ? 'Attended' : ($session->isPast() ? 'Missed' : 'Upcoming') }}
+                                </span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             @if ($enrollment->course->quizzes->isNotEmpty())
                 <div class="rounded-xl bg-white p-6 shadow-ark-sm">

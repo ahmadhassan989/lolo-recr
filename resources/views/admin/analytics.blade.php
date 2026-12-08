@@ -71,6 +71,37 @@
             </div>
 
             <div class="rounded-xl bg-white p-6 shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-slate-800">Academy → Placement Funnel</h2>
+                    <a href="{{ route('admin.enrollments.index') }}" class="text-sm font-semibold text-ark-navy hover:underline">Enrollments</a>
+                </div>
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                    <div class="rounded-lg border border-ark-divider bg-ark-bg/50 p-4 text-center">
+                        <p class="text-xs font-semibold uppercase text-slate-500">Students</p>
+                        <p class="text-2xl font-bold text-slate-800 mt-2">{{ $academyFunnel['enrolled'] }}</p>
+                    </div>
+                    <div class="rounded-lg border border-emerald-200 bg-emerald-50/50 p-4 text-center">
+                        <p class="text-xs font-semibold uppercase text-emerald-600">Certified</p>
+                        <p class="text-2xl font-bold text-emerald-700 mt-2">{{ $academyFunnel['certified'] }}</p>
+                    </div>
+                    <div class="rounded-lg border border-sky-200 bg-sky-50/50 p-4 text-center">
+                        <p class="text-xs font-semibold uppercase text-sky-600">Job-matched</p>
+                        <p class="text-2xl font-bold text-sky-700 mt-2">{{ $academyFunnel['matched'] }}</p>
+                    </div>
+                    <div class="rounded-lg border border-violet-200 bg-violet-50/50 p-4 text-center">
+                        <p class="text-xs font-semibold uppercase text-violet-600">Hired</p>
+                        <p class="text-2xl font-bold text-violet-700 mt-2">{{ $academyFunnel['hired'] }}</p>
+                    </div>
+                </div>
+                @if ($academyFunnel['certified'] > 0)
+                    <p class="mt-3 text-xs text-slate-400">
+                        {{ round($academyFunnel['hired'] / $academyFunnel['certified'] * 100) }}% of certified graduates hired ·
+                        {{ round($academyFunnel['certified'] / max(1, $academyFunnel['enrolled']) * 100) }}% certification rate
+                    </p>
+                @endif
+            </div>
+
+            <div class="rounded-xl bg-white p-6 shadow">
                 <h2 class="text-lg font-semibold text-slate-800 mb-4">Top Skills</h2>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 text-sm">

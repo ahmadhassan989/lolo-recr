@@ -53,7 +53,9 @@ class AcademyController extends Controller
     {
         abort_unless($course->isPublished(), 404);
 
-        return view('public.academy.enroll', compact('course'));
+        $openCohorts = $course->cohorts()->withCount(['enrollments as active_count' => fn ($q) => $q->where('status', '!=', 'dropped')])->get()->filter->isOpen();
+
+        return view('public.academy.enroll', compact('course', 'openCohorts'));
     }
 
     /**
@@ -69,9 +71,20 @@ class AcademyController extends Controller
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
+            'cohort_id' => ['nullable', 'integer', 'exists:course_cohorts,id'],
             'resume' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
             'motivation' => ['nullable', 'string'],
         ]);
+
+        // Cohort capacity check (only cohorts belonging to this course)
+        $cohort = null;
+        if (! empty($validated['cohort_id'])) {
+            $cohort = $course->cohorts()->find($validated['cohort_id']);
+            abort_if(! $cohort, 422);
+            if (! $cohort->isOpen()) {
+                return back()->withInput()->withErrors(['cohort_id' => 'This cohort is full or has ended — pick another one.']);
+            }
+        }
 
         $candidate = Candidate::firstOrNew(['email' => strtolower($validated['email'])]);
         $candidate->fill([
@@ -89,7 +102,7 @@ class AcademyController extends Controller
 
         $enrollment = Enrollment::firstOrCreate(
             ['candidate_id' => $candidate->id, 'course_id' => $course->id],
-            ['status' => 'applied']
+            ['status' => 'applied', 'cohort_id' => $cohort?->id]
         );
 
         if ($enrollment->wasRecentlyCreated) {

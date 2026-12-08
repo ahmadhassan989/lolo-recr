@@ -42,6 +42,21 @@
                     <input type="text" id="phone" name="phone" value="{{ old('phone') }}" autocomplete="tel">
                 </div>
             </div>
+            @if (($openCohorts ?? collect())->isNotEmpty())
+                <div class="field">
+                    <label for="cohort_id">{{ __('careers.academy_cohort') }} <span class="optional">{{ __('careers.optional') }}</span></label>
+                    <select id="cohort_id" name="cohort_id" class="file-input">
+                        <option value="">{{ __('careers.academy_cohort_any') }}</option>
+                        @foreach ($openCohorts as $cohort)
+                            <option value="{{ $cohort->id }}" @selected(old('cohort_id') == $cohort->id)>
+                                {{ $cohort->name }}
+                                @if ($cohort->starts_at) — {{ __('careers.academy_cohort_starts') }} {{ $cohort->starts_at->format('M j, Y') }} @endif
+                                @if ($cohort->seatsLeft() !== null) ({{ $cohort->seatsLeft() }} {{ __('careers.academy_seats_left') }}) @endif
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            @endif
             <div class="field">
                 <label for="resume">{{ __('careers.resume') }} <span class="optional">{{ __('careers.resume_hint') }}</span></label>
                 <input type="file" id="resume" name="resume" accept=".pdf,.doc,docx" class="file-input">

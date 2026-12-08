@@ -12,7 +12,7 @@ class Enrollment extends Model
     public const STATUSES = ['applied', 'enrolled', 'in_progress', 'completed', 'certified', 'dropped'];
 
     protected $fillable = [
-        'candidate_id', 'course_id', 'status', 'progress', 'final_grade',
+        'candidate_id', 'course_id', 'cohort_id', 'status', 'progress', 'final_grade',
         'enrolled_at', 'completed_at', 'certified_at', 'certificate_no',
     ];
 
@@ -30,6 +30,11 @@ class Enrollment extends Model
     public function course()
     {
         return $this->belongsTo(Course::class);
+    }
+
+    public function cohort()
+    {
+        return $this->belongsTo(CourseCohort::class, 'cohort_id');
     }
 
     public function lessonProgress()

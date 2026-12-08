@@ -359,8 +359,17 @@ class DemoDataSeeder extends Seeder
             $en->certify($admin->id);
         }
 
-        // Live sessions — one past (attended), two upcoming
+        // Cohorts — current intake (limited seats) + upcoming
         $salesCourse = $courses[2];
+        $janIntake = $salesCourse->cohorts()->create([
+            'name' => 'January 2026 intake', 'starts_at' => now()->subWeek(), 'ends_at' => now()->addWeeks(3), 'capacity' => 20,
+        ]);
+        $salesCourse->cohorts()->create([
+            'name' => 'March 2026 intake', 'starts_at' => now()->addMonths(2), 'ends_at' => now()->addMonths(3), 'capacity' => 20,
+        ]);
+        $en1->update(['cohort_id' => $janIntake->id]);
+
+        // Live sessions — one past (attended), two upcoming
         $past = $salesCourse->sessions()->create([
             'title' => 'Kickoff — pipeline & goals', 'session_at' => now()->subDays(10)->setTime(18, 0),
             'duration_minutes' => 60, 'instructor' => 'Karim Azar', 'meeting_url' => 'https://meet.google.com/arkan-sales-00',

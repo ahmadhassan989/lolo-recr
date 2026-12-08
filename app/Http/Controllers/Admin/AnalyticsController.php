@@ -74,6 +74,7 @@ class AnalyticsController extends Controller
             ->toArray();
 
         $teamPerformance = $this->teamPerformance();
+        $academyFunnel = $this->academyFunnel();
 
         return view('admin.analytics', [
             'totalCandidates' => $totalCandidates,
@@ -85,6 +86,7 @@ class AnalyticsController extends Controller
             'interviewStats' => $interviewStats->toArray(),
             'pipelineStats' => $pipelineStats,
             'teamPerformance' => $teamPerformance,
+            'academyFunnel' => $academyFunnel,
             'filters' => [
                 'from' => $request->input('from'),
                 'to' => $request->input('to'),
@@ -191,6 +193,29 @@ class AnalyticsController extends Controller
                 'hires' => $hireCounts[$user->id] ?? 0,
             ];
         })->toArray();
+    }
+
+    /**
+     * Academy → placement funnel: students in, certified, auto-matched to jobs, hired.
+     *
+     * @return array{enrolled: int, certified: int, matched: int, hired: int}
+     */
+    protected function academyFunnel(): array
+    {
+        $enrolled = \App\Models\Enrollment::where('status', '!=', 'dropped')->count();
+        $certified = \App\Models\Enrollment::where('status', 'certified')->count();
+
+        $matchedIds = Application::query()
+            ->whereNotNull('enrollment_id')
+            ->distinct()
+            ->pluck('enrollment_id');
+
+        return [
+            'enrolled' => $enrolled,
+            'certified' => $certified,
+            'matched' => $matchedIds->count(),
+            'hired' => Application::whereNotNull('enrollment_id')->where('status', 'hired')->count(),
+        ];
     }
 
     protected static function monthExpr(string $column): string

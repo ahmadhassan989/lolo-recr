@@ -103,6 +103,9 @@
                                     @else
                                         <span class="rounded-md bg-ark-soft px-3 py-1 text-xs font-semibold text-ark-navy">Upcoming</span>
                                     @endif
+                                    @if (! $session->isPast())
+                                        <a href="{{ route('learn.session.ics', [$enrollment, $session]) }}" class="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50" title="Add to calendar">+ Calendar</a>
+                                    @endif
                                     @if ($session->meeting_url && ! $session->isPast())
                                         <a href="{{ $session->meeting_url }}" target="_blank" class="rounded-md bg-ark-navy px-3 py-1.5 text-xs font-semibold text-white hover:bg-ark-ink">Join</a>
                                     @endif

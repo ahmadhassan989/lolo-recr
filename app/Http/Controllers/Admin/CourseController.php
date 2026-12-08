@@ -44,7 +44,7 @@ class CourseController extends Controller
 
     public function edit(Course $course): View
     {
-        $course->load(['lessons', 'quizzes.questions', 'sessions.attendance']);
+        $course->load(['lessons', 'quizzes.questions', 'sessions.attendance', 'cohorts']);
 
         return view('admin.academy.courses.form', compact('course'));
     }
@@ -177,9 +177,16 @@ class CourseController extends Controller
 
     public function storeSession(Request $request, Course $course): RedirectResponse
     {
-        $course->sessions()->create($this->validatedSession($request));
+        $session = $course->sessions()->create($this->validatedSession($request));
 
-        return back()->with('success', 'Session scheduled.');
+        // Invite every active student — email with .ics attachment
+        $course->enrollments()
+            ->whereIn('status', ['enrolled', 'in_progress', 'completed'])
+            ->with('candidate')
+            ->get()
+            ->each(fn ($enrollment) => $enrollment->candidate->notify(new \App\Notifications\SessionScheduled($session)));
+
+        return back()->with('success', 'Session scheduled — invites sent to active students.');
     }
 
     public function updateSession(Request $request, Course $course, \App\Models\CourseSession $session): RedirectResponse
@@ -231,6 +238,41 @@ class CourseController extends Controller
         }
 
         return back()->with('success', 'Attendance saved.');
+    }
+
+    // ---- Cohorts ----
+
+    public function storeCohort(Request $request, Course $course): RedirectResponse
+    {
+        $course->cohorts()->create($this->validatedCohort($request));
+
+        return back()->with('success', 'Cohort added.');
+    }
+
+    public function updateCohort(Request $request, Course $course, \App\Models\CourseCohort $cohort): RedirectResponse
+    {
+        abort_if($cohort->course_id !== $course->id, 404);
+        $cohort->update($this->validatedCohort($request));
+
+        return back()->with('success', 'Cohort updated.');
+    }
+
+    public function destroyCohort(Course $course, \App\Models\CourseCohort $cohort): RedirectResponse
+    {
+        abort_if($cohort->course_id !== $course->id, 404);
+        $cohort->delete();
+
+        return back()->with('success', 'Cohort removed.');
+    }
+
+    protected function validatedCohort(Request $request): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'starts_at' => ['nullable', 'date'],
+            'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
+            'capacity' => ['nullable', 'integer', 'min:1', 'max:1000'],
+        ]);
     }
 
     protected function validatedSession(Request $request): array

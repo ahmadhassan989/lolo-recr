@@ -42,7 +42,7 @@ class EnrollmentController extends Controller
 
     public function show(Enrollment $enrollment): View
     {
-        $enrollment->load(['candidate', 'course.lessons', 'course.quizzes', 'lessonProgress', 'quizAttempts']);
+        $enrollment->load(['candidate', 'course.lessons', 'course.quizzes', 'course.sessions', 'cohort', 'lessonProgress', 'quizAttempts', 'sessionAttendance']);
 
         return view('admin.academy.enrollments.show', compact('enrollment'));
     }
