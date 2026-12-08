@@ -43,6 +43,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'applications.view',
                 'applications.manage',
                 'applications.update',
+                'analytics.view',
                 'offers.view',
                 'offers.manage',
                 'jobs.view',

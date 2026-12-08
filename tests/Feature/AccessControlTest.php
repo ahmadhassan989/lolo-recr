@@ -95,6 +95,8 @@ class AccessControlTest extends TestCase
         $this->actingAs($hr)->get(route('candidates.index'))->assertOk();
         $this->actingAs($hr)->get(route('applications.show', $ownApp))->assertOk();
         $this->actingAs($hr)->get(route('applications.show', $otherApp))->assertForbidden();
+        $this->actingAs($hr)->get(route('admin.analytics'))->assertOk();
+        $this->actingAs($hr)->get(route('admin.reports.recruiters'))->assertOk();
     }
 
     public function test_super_admin_can_access_everything(): void
