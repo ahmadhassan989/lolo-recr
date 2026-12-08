@@ -55,11 +55,12 @@
         @php
             $deptLabel = $job->department ?: __('careers.general_dept');
             $tint = abs(crc32($deptLabel)) % 6;
+            $mono = mb_substr(preg_replace('/^[اأإآ]ل/u', '', trim($deptLabel)), 0, 1) ?: mb_substr(trim($deptLabel), 0, 1);
             $typeLabel = $job->employment_type ? (__('careers.type_'.$job->employment_type) !== 'careers.type_'.$job->employment_type ? __('careers.type_'.$job->employment_type) : str_replace('_', ' ', Str::title($job->employment_type))) : null;
         @endphp
         <article class="job-card">
             <div class="job-card-head">
-                <span class="job-mono tint-{{ $tint }}" aria-hidden="true">{{ mb_substr(trim($deptLabel), 0, 1) }}</span>
+                <span class="job-mono tint-{{ $tint }}" aria-hidden="true">{{ $mono }}</span>
                 <div class="job-head-txt">
                     <h3 class="job-title"><a href="{{ route('careers.show', $job) }}" class="stretched-link">{{ $job->title }}</a></h3>
                     <p class="job-sub">

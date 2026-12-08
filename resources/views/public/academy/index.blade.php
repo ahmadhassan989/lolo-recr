@@ -47,10 +47,11 @@
         @php
             $trackLabel = __('careers.academy_track_'.$course->track);
             $tint = abs(crc32($course->track)) % 6;
+            $mono = mb_substr(preg_replace('/^[اأإآ]ل/u', '', trim($trackLabel)), 0, 1) ?: mb_substr(trim($trackLabel), 0, 1);
         @endphp
         <article class="job-card">
             <div class="job-card-head">
-                <span class="job-mono tint-{{ $tint }}" aria-hidden="true">{{ mb_substr(trim($trackLabel), 0, 1) }}</span>
+                <span class="job-mono tint-{{ $tint }}" aria-hidden="true">{{ $mono }}</span>
                 <div class="job-head-txt">
                     <h3 class="job-title"><a href="{{ route('academy.show', $course) }}" class="stretched-link">{{ $course->title }}</a></h3>
                     <p class="job-sub">
