@@ -47,7 +47,7 @@
             <ul class="job-meta">
                 <li>{{ $job->location ?? __('careers.remote') }}</li>
                 @if ($job->salary_range)
-                    <li>{{ $job->salary_range }}</li>
+                    <li><span dir="ltr">{{ $job->salary_range }}</span></li>
                 @endif
                 @if ($job->deadline)
                     <li class="{{ $job->deadline->diffInDays(now()) <= 7 ? 'meta-urgent' : '' }}">

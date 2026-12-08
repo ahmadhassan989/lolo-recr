@@ -49,7 +49,7 @@
                     <li><span>{{ __('careers.type') }}</span><strong>{{ __('careers.type_'.$job->employment_type) !== 'careers.type_'.$job->employment_type ? __('careers.type_'.$job->employment_type) : str_replace('_', ' ', Str::title($job->employment_type)) }}</strong></li>
                 @endif
                 @if ($job->salary_range)
-                    <li><span>{{ __('careers.salary') }}</span><strong>{{ $job->salary_range }}</strong></li>
+                    <li><span>{{ __('careers.salary') }}</span><strong dir="ltr">{{ $job->salary_range }}</strong></li>
                 @endif
                 @if ($job->deadline)
                     <li><span>{{ __('careers.apply_by') }}</span><strong class="{{ $job->deadline->diffInDays(now()) <= 7 ? 'meta-urgent' : '' }}">{{ $job->deadline->format('M j, Y') }}</strong></li>
