@@ -19,7 +19,7 @@
                             <div class="mt-3 flex flex-wrap gap-2">
                                 @forelse($user->getRoleNames() as $role)
                                     <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                                        {{ ucfirst(str_replace('_', ' ', $role)) }}
+                                        {{ \App\Support\EnumLabel::of($role) }}
                                     </span>
                                 @empty
                                     <span class="text-xs text-slate-400">{{ __('admin.no_role_assigned') }}</span>
@@ -66,7 +66,7 @@
                                     <div class="flex items-center justify-between">
                                         <div>
                                             <p class="font-medium text-slate-800">{{ $project->title }}</p>
-                                            <p class="text-xs text-slate-500">{{ ucfirst($project->pivot->role ?? 'member') }} • {{ $project->applications_count }} applications</p>
+                                            <p class="text-xs text-slate-500">{{ \App\Support\EnumLabel::of($project->pivot->role ?? 'member') }} • {{ $project->applications_count }} {{ __('admin.applications') }}</p>
                                         </div>
                                         <a href="{{ route('projects.show', $project) }}" class="text-sm font-semibold text-slate-700 hover:text-slate-900">
                                             {{ __('admin.view') }}
@@ -90,7 +90,7 @@
                                     <div class="flex items-center justify-between">
                                         <div>
                                             <p class="font-medium text-slate-800">{{ $project->title }}</p>
-                                            <p class="text-xs text-slate-500 uppercase">{{ $project->status }} • {{ $project->applications_count }} applications</p>
+                                            <p class="text-xs text-slate-500 uppercase">{{ $project->status }} • {{ $project->applications_count }} {{ __('admin.applications') }}</p>
                                         </div>
                                         <a href="{{ route('projects.show', $project) }}" class="text-sm font-semibold text-slate-700 hover:text-slate-900">
                                             {{ __('admin.view') }}

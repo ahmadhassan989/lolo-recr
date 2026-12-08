@@ -24,7 +24,7 @@
                         <select name="status" class="w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                             <option value="">{{ __('admin.all') }}</option>
                             @foreach (['applied','screening','interview','offer','hired','rejected'] as $status)
-                                <option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucfirst($status) }}</option>
+                                <option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ \App\Support\EnumLabel::of($status) }}</option>
                             @endforeach
                         </select>
                     </div>

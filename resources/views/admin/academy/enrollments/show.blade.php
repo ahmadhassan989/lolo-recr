@@ -41,7 +41,7 @@
                     @if ($enrollment->isPaid())
                         <div class="mt-4 flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3">
                             <span class="text-sm font-semibold text-emerald-800">
-                                Paid {{ number_format((float) $enrollment->amount_paid, 2) }} via {{ ucfirst($enrollment->payment_method) }} — {{ $enrollment->paid_at->format('M j, Y H:i') }}
+                                {{ __('admin.enum_paid') }} {{ number_format((float) $enrollment->amount_paid, 2) }} {{ __('admin.enum_via') }} {{ \App\Support\EnumLabel::of($enrollment->payment_method) }} — {{ $enrollment->paid_at->format('M j, Y H:i') }}
                             </span>
                             @if ($enrollment->payment_note)
                                 <span class="text-xs text-emerald-600">{{ $enrollment->payment_note }}</span>

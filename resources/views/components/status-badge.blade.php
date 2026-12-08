@@ -31,6 +31,6 @@
     ];
     $cls = $map[strtolower((string) $status)] ?? 'bg-slate-100 text-slate-700';
     $key = 'careers.badge_'.strtolower((string) $status);
-    $text = $label ?? (trans()->has($key) ? __($key) : ucfirst(str_replace('_', ' ', (string) $status)));
+    $text = $label ?? (trans()->has($key) ? __($key) : \App\Support\EnumLabel::of($status));
 @endphp
 <span {{ $attributes->merge(['class' => 'inline-flex rounded-full px-2 py-1 text-xs font-semibold '.$cls]) }}>{{ $text }}</span>

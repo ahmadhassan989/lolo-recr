@@ -30,7 +30,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($roles as $role)
                             <tr>
-                                <td class="px-4 py-3 font-medium text-slate-800">{{ ucfirst(str_replace('_', ' ', $role->name)) }}</td>
+                                <td class="px-4 py-3 font-medium text-slate-800">{{ \App\Support\EnumLabel::of($role->name) }}</td>
                                 <td class="px-4 py-3 text-slate-600">{{ $role->permissions_count }}</td>
                                 <td class="px-4 py-3 text-right">
                                     <a href="{{ route('admin.roles.edit', $role) }}" class="text-sm font-semibold text-slate-700 hover:text-slate-900">

@@ -37,7 +37,7 @@
                         <header class="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-white rounded-t-xl">
                             <div class="flex items-center gap-2">
                                 <span class="h-2.5 w-2.5 rounded-full {{ $columnStyles[$status]['bar'] }}"></span>
-                                <h3 class="text-sm font-bold text-slate-800">{{ ucfirst($status) }}</h3>
+                                <h3 class="text-sm font-bold text-slate-800">{{ \App\Support\EnumLabel::of($status) }}</h3>
                             </div>
                             <span class="kanban-count rounded-full px-2.5 py-0.5 text-xs font-bold {{ $columnStyles[$status]['count'] }}">{{ $columns[$status]->count() }}</span>
                         </header>

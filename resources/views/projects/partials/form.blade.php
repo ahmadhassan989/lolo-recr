@@ -72,7 +72,7 @@
         >
             @foreach (['open' => 'Open', 'closed' => 'Closed'] as $value => $label)
                 <option value="{{ $value }}" @selected(old('status', $project->status ?? 'open') === $value)>
-                    {{ $label }}
+                    {{ \App\Support\EnumLabel::of($value) }}
                 </option>
             @endforeach
         </select>

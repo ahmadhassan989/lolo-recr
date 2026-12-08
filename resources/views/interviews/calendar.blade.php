@@ -63,7 +63,7 @@
                                     <span class="mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-sky-600 text-white' : ($day->month !== $month->month ? 'text-slate-400' : 'text-slate-600') }}">{{ $day->day }}</span>
                                     <div class="space-y-1">
                                         @foreach ($dayInterviews as $interview)
-                                            <a href="{{ route('candidates.show', $interview->candidate) }}" class="block rounded border px-1.5 py-1 text-[11px] leading-tight {{ $typeStyles[$interview->type] ?? 'bg-slate-100 text-slate-700 border-slate-200' }} {{ $interview->result === 'failed' ? 'opacity-50 line-through' : '' }}" title="{{ $interview->candidate->first_name }} {{ $interview->candidate->last_name }} · {{ ucfirst($interview->type) }}{{ $interview->interviewer ? ' · '.$interview->interviewer : '' }}">
+                                            <a href="{{ route('candidates.show', $interview->candidate) }}" class="block rounded border px-1.5 py-1 text-[11px] leading-tight {{ $typeStyles[$interview->type] ?? 'bg-slate-100 text-slate-700 border-slate-200' }} {{ $interview->result === 'failed' ? 'opacity-50 line-through' : '' }}" title="{{ $interview->candidate->first_name }} {{ $interview->candidate->last_name }} · {{ \App\Support\EnumLabel::of($interview->type) }}{{ $interview->interviewer ? ' · '.$interview->interviewer : '' }}">
                                                 <span class="font-bold">{{ $interview->interview_date->format('H:i') }}</span>
                                                 {{ $interview->candidate->first_name }} {{ Str::limit($interview->candidate->last_name, 8) }}
                                             </a>
@@ -94,7 +94,7 @@
                                     </div>
                                     <div class="min-w-0">
                                         <p class="truncate text-sm font-semibold text-slate-800">{{ $interview->candidate->first_name }} {{ $interview->candidate->last_name }}</p>
-                                        <p class="text-xs text-slate-500">{{ $interview->interview_date->format('H:i') }} · {{ ucfirst($interview->type) }}{{ $interview->interviewer ? ' · '.$interview->interviewer : '' }}</p>
+                                        <p class="text-xs text-slate-500">{{ $interview->interview_date->format('H:i') }} · {{ \App\Support\EnumLabel::of($interview->type) }}{{ $interview->interviewer ? ' · '.$interview->interviewer : '' }}</p>
                                     </div>
                                 </a>
                             @empty

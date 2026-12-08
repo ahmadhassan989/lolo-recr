@@ -93,7 +93,7 @@
                                     <select name="status" class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500">
                                         @foreach (['applied', 'screening', 'interview', 'offer', 'hired', 'rejected'] as $status)
                                             <option value="{{ $status }}" @selected(old('status', $application->status) === $status)>
-                                                {{ ucfirst($status) }}
+                                                {{ \App\Support\EnumLabel::of($status) }}
                                             </option>
                                         @endforeach
                                     </select>

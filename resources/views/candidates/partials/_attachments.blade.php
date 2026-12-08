@@ -31,7 +31,7 @@
                     >
                         @foreach (['cv' => 'CV / Resume', 'certificate' => 'Certificate', 'id' => 'Identification', 'other' => 'Other'] as $value => $label)
                             <option value="{{ $value }}" @selected(old('type', 'other') === $value)>
-                                {{ $label }}
+                                {{ \App\Support\EnumLabel::of($value) }}
                             </option>
                         @endforeach
                     </select>
@@ -67,7 +67,7 @@
                                 {{ $attachment->file_name }}
                             </a>
                         </td>
-                        <td class="px-4 py-3 text-gray-600">{{ ucfirst($attachment->type) }}</td>
+                        <td class="px-4 py-3 text-gray-600">{{ \App\Support\EnumLabel::of($attachment->type) }}</td>
                         <td class="px-4 py-3 text-gray-600">{{ $attachment->created_at->format('M d, Y') }}</td>
                         <td class="px-4 py-3 text-gray-600">{{ $attachment->uploader?->name ?? '—' }}</td>
                         <td class="px-4 py-3 text-right">

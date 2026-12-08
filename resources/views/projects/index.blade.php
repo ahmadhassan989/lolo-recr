@@ -36,7 +36,7 @@
                         <select name="status" class="w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                             <option value="">{{ __('admin.all') }}</option>
                             @foreach (['open' => 'Open', 'closed' => 'Closed'] as $value => $label)
-                                <option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ $label }}</option>
+                                <option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ \App\Support\EnumLabel::of($value) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -100,7 +100,7 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     <span class="inline-flex rounded-full px-2 py-1 text-xs font-semibold {{ $project->status === 'open' ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-700' }}">
-                                        {{ ucfirst($project->status) }}
+                                        {{ \App\Support\EnumLabel::of($project->status) }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-gray-600">{{ $project->applications_count }}</td>

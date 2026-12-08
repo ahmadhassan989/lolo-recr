@@ -81,7 +81,7 @@
             <option value="">{{ __('admin.select_gender') }}</option>
             @foreach (['male' => 'Male', 'female' => 'Female', 'other' => 'Other'] as $value => $label)
                 <option value="{{ $value }}" @selected(old('gender', $candidate->gender ?? '') === $value)>
-                    {{ $label }}
+                    {{ \App\Support\EnumLabel::of($value) }}
                 </option>
             @endforeach
         </select>
@@ -171,7 +171,7 @@
         >
             @foreach (['active' => 'Active', 'archived' => 'Archived', 'blacklisted' => 'Blacklisted'] as $value => $label)
                 <option value="{{ $value }}" @selected(old('status', $candidate->status ?? 'active') === $value)>
-                    {{ $label }}
+                    {{ \App\Support\EnumLabel::of($value) }}
                 </option>
             @endforeach
         </select>

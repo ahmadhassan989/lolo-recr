@@ -36,7 +36,7 @@
                         <select name="status" class="w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                             <option value="">{{ __('admin.all') }}</option>
                             @foreach (['open' => 'Open', 'draft' => 'Draft', 'closed' => 'Closed'] as $value => $label)
-                                <option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ ucfirst($label) }}</option>
+                                <option value="{{ $value }}" @selected(($filters['status'] ?? '') === $value)>{{ \App\Support\EnumLabel::of($value) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -45,7 +45,7 @@
                         <select name="employment_type" class="w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                             <option value="">{{ __('admin.all') }}</option>
                             @foreach (['full_time','part_time','contract','internship'] as $type)
-                                <option value="{{ $type }}" @selected(($filters['employment_type'] ?? '') === $type)>{{ ucfirst(str_replace('_',' ', $type)) }}</option>
+                                <option value="{{ $type }}" @selected(($filters['employment_type'] ?? '') === $type)>{{ \App\Support\EnumLabel::of($type) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -80,7 +80,7 @@
                                 <td class="px-6 py-4 text-gray-600">{{ $job->department ?? '—' }}</td>
                                 <td class="px-6 py-4 text-gray-600">{{ $job->project->title ?? '—' }}</td>
                                 <td class="px-6 py-4 text-gray-600">
-                                    {{ ucfirst(str_replace('_', ' ', $job->employment_type)) }}
+                                    {{ \App\Support\EnumLabel::of($job->employment_type) }}
                                 </td>
                                 <td class="px-6 py-4 text-gray-600">
                                     {{ optional($job->deadline)->format('M d, Y') ?? '—' }}

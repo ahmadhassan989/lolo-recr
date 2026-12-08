@@ -29,7 +29,7 @@
                     </div>
                     <div>
                         <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.employment_type') }}</dt>
-                        <dd class="text-gray-700">{{ ucfirst(str_replace('_', ' ', $job->employment_type)) }}</dd>
+                        <dd class="text-gray-700">{{ \App\Support\EnumLabel::of($job->employment_type) }}</dd>
                     </div>
                     <div>
                         <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.salary_range') }}</dt>

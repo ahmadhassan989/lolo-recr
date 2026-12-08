@@ -47,7 +47,7 @@
                             <option value="">{{ __('admin.all_statuses') }}</option>
                             @foreach (['active' => 'Active', 'archived' => 'Archived', 'blacklisted' => 'Blacklisted'] as $value => $label)
                                 <option value="{{ $value }}" @selected(request('status') === $value)>
-                                    {{ $label }}
+                                    {{ \App\Support\EnumLabel::of($value) }}
                                 </option>
                             @endforeach
                         </select>

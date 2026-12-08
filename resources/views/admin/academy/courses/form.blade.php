@@ -45,7 +45,7 @@
                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Level</label>
                         <select name="level" class="w-full rounded border-slate-300 text-sm">
                             @foreach (['beginner', 'intermediate', 'advanced'] as $v)
-                                <option value="{{ $v }}" @selected(old('level', $course->level ?? 'beginner') === $v)>{{ ucfirst($v) }}</option>
+                                <option value="{{ $v }}" @selected(old('level', $course->level ?? 'beginner') === $v)>{{ \App\Support\EnumLabel::of($v) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -53,7 +53,7 @@
                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Status</label>
                         <select name="status" class="w-full rounded border-slate-300 text-sm">
                             @foreach (['draft', 'published', 'archived'] as $v)
-                                <option value="{{ $v }}" @selected(old('status', $course->status ?? 'draft') === $v)>{{ ucfirst($v) }}</option>
+                                <option value="{{ $v }}" @selected(old('status', $course->status ?? 'draft') === $v)>{{ \App\Support\EnumLabel::of($v) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -155,7 +155,7 @@
                                     <input name="title_en" dir="ltr" value="{{ $lesson->title_en }}" placeholder="English title" class="rounded border-slate-300 text-sm">
                                     <select name="type" class="rounded border-slate-300 text-sm">
                                         @foreach (['video', 'text', 'file'] as $t)
-                                            <option value="{{ $t }}" @selected($lesson->type === $t)>{{ ucfirst($t) }}</option>
+                                            <option value="{{ $t }}" @selected($lesson->type === $t)>{{ \App\Support\EnumLabel::of($t) }}</option>
                                         @endforeach
                                     </select>
                                     <div class="flex gap-2">

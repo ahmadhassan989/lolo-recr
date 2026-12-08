@@ -61,7 +61,7 @@
                 <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
                     @forelse ($pipelineStats as $status => $count)
                         <div class="rounded-lg border border-slate-200 p-4 text-center">
-                            <p class="text-xs font-semibold uppercase text-slate-500">{{ ucfirst($status) }}</p>
+                            <p class="text-xs font-semibold uppercase text-slate-500">{{ \App\Support\EnumLabel::of($status) }}</p>
                             <p class="text-2xl font-bold text-slate-800 mt-2">{{ $count }}</p>
                         </div>
                     @empty
@@ -146,7 +146,7 @@
                             @forelse ($teamPerformance as $member)
                                 <tr>
                                     <td class="px-4 py-3 font-medium text-slate-800">{{ $member['name'] }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ ucfirst(str_replace('_', ' ', $member['role'])) }}</td>
+                                    <td class="px-4 py-3 text-slate-600">{{ \App\Support\EnumLabel::of($member['role']) }}</td>
                                     <td class="px-4 py-3 text-slate-600">{{ $member['projects'] }}</td>
                                     <td class="px-4 py-3 text-slate-600">{{ $member['candidates'] }}</td>
                                     <td class="px-4 py-3 text-slate-600">{{ $member['hires'] }}</td>

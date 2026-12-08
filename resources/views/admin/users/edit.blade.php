@@ -36,7 +36,7 @@
                         <select id="role" name="role" class="w-full rounded border border-slate-300 px-3 py-2 focus:border-slate-500 focus:ring-slate-500">
                             <option value="">{{ __('admin.select_role') }}</option>
                             @foreach ($roles as $role)
-                                <option value="{{ $role }}" @selected($user->hasRole($role))>{{ ucfirst(str_replace('_', ' ', $role)) }}</option>
+                                <option value="{{ $role }}" @selected($user->hasRole($role))>{{ \App\Support\EnumLabel::of($role) }}</option>
                             @endforeach
                         </select>
                         @error('role')

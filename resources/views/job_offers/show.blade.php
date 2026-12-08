@@ -66,7 +66,7 @@
                             <select name="status" class="rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500">
                                 @foreach (['pending', 'accepted', 'declined', 'expired'] as $status)
                                     <option value="{{ $status }}" @selected($offer->status === $status)>
-                                        {{ ucfirst($status) }}
+                                        {{ \App\Support\EnumLabel::of($status) }}
                                     </option>
                                 @endforeach
                             </select>

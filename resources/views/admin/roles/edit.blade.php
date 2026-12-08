@@ -3,7 +3,7 @@
         <div class="flex items-center justify-between">
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    {{ ucfirst(str_replace('_', ' ', $role->name)) }} Permissions
+                    {{ \App\Support\EnumLabel::of($role->name) }} Permissions
                 </h2>
                 <p class="text-sm text-gray-500">{{ __('admin.toggle_the_permissions_granted_to_this_role') }}</p>
             </div>

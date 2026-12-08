@@ -10,13 +10,13 @@
                     <select name="track" class="rounded border border-slate-300 px-3 py-2 text-sm">
                         <option value="">All tracks</option>
                         @foreach (['development', 'marketing', 'sales', 'general'] as $t)
-                            <option value="{{ $t }}" @selected(($filters['track'] ?? '') === $t)>{{ ucfirst($t) }}</option>
+                            <option value="{{ $t }}" @selected(($filters['track'] ?? '') === $t)>{{ \App\Support\EnumLabel::of($t) }}</option>
                         @endforeach
                     </select>
                     <select name="status" class="rounded border border-slate-300 px-3 py-2 text-sm">
                         <option value="">All statuses</option>
                         @foreach (['draft', 'published', 'archived'] as $s)
-                            <option value="{{ $s }}" @selected(($filters['status'] ?? '') === $s)>{{ ucfirst($s) }}</option>
+                            <option value="{{ $s }}" @selected(($filters['status'] ?? '') === $s)>{{ \App\Support\EnumLabel::of($s) }}</option>
                         @endforeach
                     </select>
                     <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow-ark-sm">Filter</button>
@@ -45,7 +45,7 @@
                                     <a href="{{ route('admin.courses.edit', $course) }}" class="font-semibold text-slate-800 hover:text-ark-navy">{{ $course->title }}</a>
                                     <p class="text-xs text-slate-400">{{ $course->level }} · {{ $course->duration_weeks }}w @if($course->instructor_name) · {{ $course->instructor_name }} @endif</p>
                                 </td>
-                                <td class="px-5 py-3">{{ ucfirst($course->track) }}</td>
+                                <td class="px-5 py-3">{{ \App\Support\EnumLabel::of($course->track) }}</td>
                                 <td class="px-5 py-3">{{ $course->lessons_count }}</td>
                                 <td class="px-5 py-3">{{ $course->enrollments_count }}</td>
                                 <td class="px-5 py-3"><x-status-badge :status="$course->status" /></td>

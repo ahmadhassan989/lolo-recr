@@ -36,7 +36,7 @@
                     >
                         @foreach (['hr' => 'HR Screen', 'technical' => 'Technical', 'final' => 'Final'] as $value => $label)
                             <option value="{{ $value }}" @selected(old('type', 'hr') === $value)>
-                                {{ $label }}
+                                {{ \App\Support\EnumLabel::of($value) }}
                             </option>
                         @endforeach
                     </select>
@@ -49,7 +49,7 @@
                     >
                         @foreach (['pending' => 'Pending', 'passed' => 'Passed', 'failed' => 'Failed'] as $value => $label)
                             <option value="{{ $value }}" @selected(old('result', 'pending') === $value)>
-                                {{ $label }}
+                                {{ \App\Support\EnumLabel::of($value) }}
                             </option>
                         @endforeach
                     </select>
@@ -107,7 +107,7 @@
                         <td class="px-4 py-3 text-gray-600">
                             {{ $interview->project?->title ?? '—' }}
                         </td>
-                        <td class="px-4 py-3 text-gray-600">{{ ucfirst($interview->type) }}</td>
+                        <td class="px-4 py-3 text-gray-600">{{ \App\Support\EnumLabel::of($interview->type) }}</td>
                         <td class="px-4 py-3">
                             <span class="inline-flex rounded-full px-2 py-1 text-xs font-semibold
                                 @class([
@@ -115,7 +115,7 @@
                                     'bg-green-100 text-green-700' => $interview->result === 'passed',
                                     'bg-rose-100 text-rose-700' => $interview->result === 'failed',
                                 ])">
-                                {{ ucfirst($interview->result) }}
+                                {{ \App\Support\EnumLabel::of($interview->result) }}
                             </span>
                         </td>
                         <td class="px-4 py-3 text-gray-600">{{ $interview->interviewer ?? '—' }}</td>
@@ -179,7 +179,7 @@
                                         >
                                             @foreach (['hr' => 'HR Screen', 'technical' => 'Technical', 'final' => 'Final'] as $value => $label)
                                                 <option value="{{ $value }}" @selected(old('type', $interview->type) === $value)>
-                                                    {{ $label }}
+                                                    {{ \App\Support\EnumLabel::of($value) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -192,7 +192,7 @@
                                         >
                                             @foreach (['pending' => 'Pending', 'passed' => 'Passed', 'failed' => 'Failed'] as $value => $label)
                                                 <option value="{{ $value }}" @selected(old('result', $interview->result) === $value)>
-                                                    {{ $label }}
+                                                    {{ \App\Support\EnumLabel::of($value) }}
                                                 </option>
                                             @endforeach
                                         </select>

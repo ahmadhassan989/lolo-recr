@@ -31,7 +31,7 @@
                                 <td class="px-4 py-3 text-slate-600">
                                     @forelse ($project->team as $member)
                                         <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 mr-2 mb-2">
-                                            {{ $member->user->name }} – {{ ucfirst($member->role) }}
+                                            {{ $member->user->name }} – {{ \App\Support\EnumLabel::of($member->role) }}
                                         </span>
                                     @empty
                                         <span class="text-slate-400 text-sm">No team assigned</span>

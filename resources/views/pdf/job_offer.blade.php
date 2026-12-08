@@ -19,7 +19,7 @@
     <p><strong>Salary:</strong> {{ $offer->salary ? number_format($offer->salary, 2) : '—' }} {{ $offer->currency }}</p>
     <p><strong>Start Date:</strong> {{ optional($offer->start_date)->format('M d, Y') ?? '—' }}</p>
     <p><strong>Contract Duration:</strong> {{ $offer->contract_duration ?? '—' }}</p>
-    <p><strong>Status:</strong> {{ ucfirst($offer->status) }}</p>
+    <p><strong>Status:</strong> {{ \App\Support\EnumLabel::of($offer->status) }}</p>
     <p><strong>Notes:</strong> {{ $offer->notes ?? '—' }}</p>
 
     <hr>

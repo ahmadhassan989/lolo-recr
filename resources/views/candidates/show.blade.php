@@ -104,7 +104,7 @@
                                                 'bg-rose-100 text-rose-700' => $offer->status === 'declined',
                                                 'bg-gray-200 text-gray-700' => $offer->status === 'expired',
                                             ])">
-                                            {{ $offer->status }}
+                                            {{ \App\Support\EnumLabel::of($offer->status) }}
                                         </span>
                                     </td>
                                     <td class="px-4 py-3 text-right">
@@ -143,7 +143,7 @@
                 <div class="rounded-xl bg-white p-6 shadow space-y-3">
                     <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.profile') }}</h2>
                     <p><span class="font-medium text-gray-700">{{ __('admin.experience_e3ce') }}</span> {{ $candidate->experience_years }} years</p>
-                    <p><span class="font-medium text-gray-700">{{ __('admin.gender_caa5') }}</span> {{ ucfirst($candidate->gender ?? '—') }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.gender_caa5') }}</span> {{ $candidate->gender ? \App\Support\EnumLabel::of($candidate->gender) : '—' }}</p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.birth_date_350f') }}</span> {{ optional($candidate->birth_date)->format('M d, Y') ?? '—' }}</p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.nationality_10c0') }}</span> {{ $candidate->nationality ?? '—' }}</p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.education') }}</span> {{ $candidate->education_level ?? '—' }}</p>
@@ -226,7 +226,7 @@
                                     </td>
                                     <td class="px-6 py-4">
                                         <span class="inline-flex rounded-full px-2 py-1 text-xs font-semibold bg-slate-100 text-slate-700">
-                                            {{ ucfirst($application->status) }}
+                                            {{ \App\Support\EnumLabel::of($application->status) }}
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->format('M d, Y') }}</td>

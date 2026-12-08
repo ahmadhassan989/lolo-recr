@@ -16,7 +16,7 @@
                 <select name="status" class="rounded border-slate-300 text-sm">
                     <option value="">All statuses</option>
                     @foreach (['applied', 'enrolled', 'in_progress', 'completed', 'certified', 'dropped'] as $s)
-                        <option value="{{ $s }}" @selected(($filters['status'] ?? '') === $s)>{{ str_replace('_', ' ', ucfirst($s)) }}</option>
+                        <option value="{{ $s }}" @selected(($filters['status'] ?? '') === $s)>{{ \App\Support\EnumLabel::of($s) }}</option>
                     @endforeach
                 </select>
                 <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow-ark-sm">Filter</button>

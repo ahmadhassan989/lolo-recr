@@ -137,7 +137,7 @@
                 'internship' => 'Internship',
             ] as $value => $label)
                 <option value="{{ $value }}" @selected(old('employment_type', $job->employment_type ?? 'full_time') === $value)>
-                    {{ $label }}
+                    {{ \App\Support\EnumLabel::of($value) }}
                 </option>
             @endforeach
         </select>
@@ -172,7 +172,7 @@
         >
             @foreach (['open' => 'Open', 'draft' => 'Draft', 'closed' => 'Closed'] as $value => $label)
                 <option value="{{ $value }}" @selected(old('status', $job->status ?? 'open') === $value)>
-                    {{ $label }}
+                    {{ \App\Support\EnumLabel::of($value) }}
                 </option>
             @endforeach
         </select>

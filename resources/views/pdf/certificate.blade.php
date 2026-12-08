@@ -33,7 +33,7 @@
         <div class="name">{{ $enrollment->candidate->first_name }} {{ $enrollment->candidate->last_name }}</div>
 
         <p class="course">for successfully completing <strong>{{ $enrollment->course->title }}</strong></p>
-        <p class="subtitle" style="margin-bottom:0">{{ ucfirst($enrollment->course->track) }} track · {{ $enrollment->course->lessons->count() }} lessons · {{ $enrollment->course->duration_weeks }} weeks</p>
+        <p class="subtitle" style="margin-bottom:0">{{ \App\Support\EnumLabel::of($enrollment->course->track) }} track · {{ $enrollment->course->lessons->count() }} lessons · {{ $enrollment->course->duration_weeks }} weeks</p>
 
         <table class="details" cellpadding="0" cellspacing="0">
             <tr>
