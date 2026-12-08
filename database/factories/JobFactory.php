@@ -28,7 +28,7 @@ class JobFactory extends Factory
             'requirements' => fake()->paragraph(3),
             'skills' => implode(', ', fake()->words(5)),
             'employment_type' => fake()->randomElement($employmentTypes),
-            'salary_range' => '$' . fake()->numberBetween(60, 150) . 'k',
+            'salary_range' => '$'.fake()->numberBetween(60, 150).'k',
             'deadline' => fake()->dateTimeBetween('+15 days', '+90 days'),
             'status' => fake()->randomElement($statuses),
             'created_by' => $creatorId,

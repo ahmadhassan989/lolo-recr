@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Candidate;
 use App\Models\CandidateLog;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class CandidateRatingController extends Controller
 {
@@ -28,7 +28,7 @@ class CandidateRatingController extends Controller
             'candidate_id' => $candidate->id,
             'action' => 'Updated rating',
             'performed_by' => $request->user()->id,
-            'notes' => 'Set rating to ' . $candidate->rating,
+            'notes' => 'Set rating to '.$candidate->rating,
         ]);
 
         return back()->with('status', 'Candidate rating updated.');

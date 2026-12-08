@@ -22,6 +22,12 @@
         'hr' => 'bg-blue-100 text-blue-700',
         'technical' => 'bg-violet-100 text-violet-700',
         'final' => 'bg-teal-100 text-teal-700',
+        'enrolled' => 'bg-blue-100 text-blue-700',
+        'in_progress' => 'bg-violet-100 text-violet-700',
+        'completed' => 'bg-teal-100 text-teal-700',
+        'certified' => 'bg-green-100 text-green-700',
+        'dropped' => 'bg-slate-200 text-slate-600',
+        'published' => 'bg-green-100 text-green-700',
     ];
     $cls = $map[strtolower((string) $status)] ?? 'bg-slate-100 text-slate-700';
 @endphp

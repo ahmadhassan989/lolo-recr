@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\CandidateLog;
+use App\Models\Course;
+use App\Models\Enrollment;
+use App\Models\User;
+use App\Notifications\CourseCertified;
+use App\Notifications\EnrollmentApproved;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class EnrollmentController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $enrollments = Enrollment::query()
+            ->with(['candidate', 'course'])
+            ->when($request->filled('course_id'), fn ($q) => $q->where('course_id', $request->course_id))
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $term = '%'.$request->string('q')->trim().'%';
+                $q->whereHas('candidate', fn ($c) => $c->where('first_name', 'like', $term)
+                    ->orWhere('last_name', 'like', $term)
+                    ->orWhere('email', 'like', $term));
+            })
+            ->latest()
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('admin.academy.enrollments.index', [
+            'enrollments' => $enrollments,
+            'courses' => Course::orderBy('title')->get(['id', 'title']),
+            'filters' => $request->only('course_id', 'status', 'q'),
+        ]);
+    }
+
+    public function show(Enrollment $enrollment): View
+    {
+        $enrollment->load(['candidate', 'course.lessons', 'course.quizzes', 'lessonProgress', 'quizAttempts']);
+
+        return view('admin.academy.enrollments.show', compact('enrollment'));
+    }
+
+    /**
+     * Approve an applied enrollment: activate it and (if needed) create the
+     * student's login account linked to their candidate profile.
+     */
+    public function approve(Enrollment $enrollment): RedirectResponse
+    {
+        abort_unless($enrollment->status === 'applied', 422);
+
+        $candidate = $enrollment->candidate;
+        $tempPassword = null;
+
+        if (! $candidate->user_id) {
+            $user = User::where('email', strtolower($candidate->email))->first();
+            if (! $user) {
+                $tempPassword = Str::random(10);
+                $user = User::create([
+                    'name' => trim($candidate->first_name.' '.$candidate->last_name),
+                    'email' => strtolower($candidate->email),
+                    'password' => bcrypt($tempPassword),
+                ]);
+                $user->assignRole('student');
+            }
+            $candidate->forceFill(['user_id' => $user->id])->save();
+        }
+
+        $enrollment->update(['status' => 'enrolled', 'enrolled_at' => now()]);
+
+        CandidateLog::create([
+            'candidate_id' => $candidate->id,
+            'action' => 'Enrollment approved: '.$enrollment->course->title,
+            'performed_by' => Auth::id(),
+        ]);
+
+        try {
+            $candidate->notify(new EnrollmentApproved($enrollment, $tempPassword));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return back()->with('success', 'Enrollment approved — student can start learning.');
+    }
+
+    public function drop(Enrollment $enrollment): RedirectResponse
+    {
+        abort_if($enrollment->status === 'certified', 422);
+
+        $enrollment->update(['status' => 'dropped']);
+
+        CandidateLog::create([
+            'candidate_id' => $enrollment->candidate_id,
+            'action' => 'Enrollment dropped: '.$enrollment->course->title,
+            'performed_by' => Auth::id(),
+        ]);
+
+        return back()->with('success', 'Enrollment dropped.');
+    }
+
+    public function certify(Enrollment $enrollment): RedirectResponse
+    {
+        if (! $enrollment->certify(Auth::id())) {
+            return back()->with('error', 'Student has not completed all lessons and quizzes yet.');
+        }
+
+        try {
+            $enrollment->candidate->notify(new CourseCertified($enrollment->refresh()));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return back()->with('success', 'Certified — graduate is now in the talent pool as placement ready.');
+    }
+}

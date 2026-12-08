@@ -10,7 +10,7 @@
     <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
         <a href="{{ route($homeRoute) }}" class="flex items-center gap-2.5 text-ark-navy">
             <img src="{{ asset('brand/arkan-logo.png') }}" alt="Arkan" class="h-9 w-9 object-contain">
-            <span class="text-lg font-semibold tracking-tight">{{ config('app.name', 'Lolo Recruiting') }}</span>
+            <span class="text-lg font-semibold tracking-tight">{{ config('app.name', 'Arkan Academy') }}</span>
         </a>
         @if ($isMobile)
             <button @click="sidebarOpen = false" class="rounded-md p-1.5 text-slate-500 hover:text-slate-800">

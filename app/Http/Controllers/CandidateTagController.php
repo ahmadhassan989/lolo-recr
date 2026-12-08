@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Candidate;
 use App\Models\CandidateLog;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class CandidateTagController extends Controller
 {
@@ -27,7 +27,7 @@ class CandidateTagController extends Controller
             'candidate_id' => $candidate->id,
             'action' => 'Updated tags',
             'performed_by' => $request->user()->id,
-            'notes' => 'Tags synced: ' . $candidate->tags()->pluck('name')->implode(', '),
+            'notes' => 'Tags synced: '.$candidate->tags()->pluck('name')->implode(', '),
         ]);
 
         return back()->with('status', 'Tags updated.');

@@ -1,0 +1,117 @@
+<?php
+
+namespace App\Http\Controllers\Public;
+
+use App\Http\Controllers\Controller;
+use App\Models\Candidate;
+use App\Models\CandidateLog;
+use App\Models\Course;
+use App\Models\Enrollment;
+use App\Notifications\EnrollmentReceived;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class AcademyController extends Controller
+{
+    /**
+     * Public course catalog.
+     */
+    public function index(Request $request): View
+    {
+        $published = Course::query()->where('status', 'published')->withCount('lessons');
+
+        $courses = (clone $published)
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $term = '%'.$request->string('q')->trim().'%';
+                $query->where(function ($q) use ($term) {
+                    $q->where('title', 'like', $term)
+                        ->orWhere('summary', 'like', $term)
+                        ->orWhere('skills', 'like', $term);
+                });
+            })
+            ->when($request->filled('track'), fn ($query) => $query->where('track', $request->track))
+            ->orderByDesc('created_at')
+            ->paginate(9)
+            ->withQueryString();
+
+        $tracks = (clone $published)->distinct()->orderBy('track')->pluck('track');
+
+        return view('public.academy.index', compact('courses', 'tracks'));
+    }
+
+    public function show(Course $course): View
+    {
+        abort_unless($course->isPublished(), 404);
+
+        $course->load('lessons');
+
+        return view('public.academy.show', compact('course'));
+    }
+
+    public function enrollForm(Course $course): View
+    {
+        abort_unless($course->isPublished(), 404);
+
+        return view('public.academy.enroll', compact('course'));
+    }
+
+    /**
+     * Enroll a student — same find-or-create candidate pattern as job applications.
+     * The student IS a candidate from day one; graduation later feeds the pipeline.
+     */
+    public function submitEnrollment(Request $request, Course $course): RedirectResponse
+    {
+        abort_unless($course->isPublished(), 404);
+
+        $validated = $request->validate([
+            'first_name' => ['required', 'string', 'max:255'],
+            'last_name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'resume' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
+            'motivation' => ['nullable', 'string'],
+        ]);
+
+        $candidate = Candidate::firstOrNew(['email' => strtolower($validated['email'])]);
+        $candidate->fill([
+            'first_name' => $validated['first_name'],
+            'last_name' => $validated['last_name'],
+            'phone' => $validated['phone'] ?? $candidate->phone,
+        ]);
+
+        if ($request->hasFile('resume')) {
+            $candidate->cv_file = $request->file('resume')->store('resumes', 'public');
+        }
+        $candidate->status = $candidate->status ?? 'active';
+        $candidate->source = $candidate->source ?: 'Arkan Academy';
+        $candidate->save();
+
+        $enrollment = Enrollment::firstOrCreate(
+            ['candidate_id' => $candidate->id, 'course_id' => $course->id],
+            ['status' => 'applied']
+        );
+
+        if ($enrollment->wasRecentlyCreated) {
+            CandidateLog::create([
+                'candidate_id' => $candidate->id,
+                'action' => 'Enrolled in '.$course->title,
+                'performed_by' => null,
+                'notes' => 'Enrollment #'.$enrollment->id.($validated['motivation'] ?? '' ? ' — '.$validated['motivation'] : ''),
+            ]);
+
+            try {
+                $candidate->notify(new EnrollmentReceived($enrollment));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+
+        return redirect()->route('academy.enrolled');
+    }
+
+    public function enrolled(): View
+    {
+        return view('public.academy.enrolled');
+    }
+}

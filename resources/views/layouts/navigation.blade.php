@@ -1,11 +1,13 @@
 @php
     $homeRoute = match (true) {
+        Auth::user()->hasRole('student') => 'learn.index',
         Auth::user()->can('projects.view') => 'projects.index',
         Auth::user()->can('candidates.view') => 'candidates.index',
         default => 'applications.index',
     };
 
     $navItems = [
+        ['label' => 'My Learning', 'route' => 'learn.index', 'match' => 'learn.*', 'role' => 'student'],
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'can' => 'projects.view'],
         ['label' => 'Projects', 'route' => 'projects.index', 'match' => 'projects.*', 'can' => 'projects.view'],
         ['label' => 'Candidates', 'route' => 'candidates.index', 'match' => 'candidates.*', 'can' => 'candidates.view'],
@@ -16,6 +18,8 @@
         ['label' => 'Job Offers', 'route' => 'job-offers.index', 'match' => 'job-offers.*', 'can' => 'offers.view'],
         ['label' => 'Analytics', 'route' => 'admin.analytics', 'match' => 'admin.analytics', 'can' => 'analytics.view'],
         ['label' => 'Reports', 'route' => 'admin.reports.recruiters', 'match' => 'admin.reports.*', 'can' => 'analytics.view'],
+        ['label' => 'Academy Courses', 'route' => 'admin.courses.index', 'match' => 'admin.courses.*', 'can' => 'academy.view'],
+        ['label' => 'Enrollments', 'route' => 'admin.enrollments.index', 'match' => 'admin.enrollments.*', 'can' => 'academy.view'],
     ];
 
     $adminItems = [

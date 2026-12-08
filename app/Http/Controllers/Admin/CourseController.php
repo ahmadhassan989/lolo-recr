@@ -1,0 +1,210 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Course;
+use App\Models\Lesson;
+use App\Models\Quiz;
+use App\Models\QuizQuestion;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+
+class CourseController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $courses = Course::query()
+            ->withCount(['lessons', 'enrollments'])
+            ->when($request->filled('track'), fn ($q) => $q->where('track', $request->track))
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin.academy.courses.index', ['courses' => $courses, 'filters' => $request->only('track', 'status')]);
+    }
+
+    public function create(): View
+    {
+        return view('admin.academy.courses.form', ['course' => new Course]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $course = Course::create($this->validated($request) + ['created_by' => Auth::id()]);
+        if ($request->hasFile('cover')) {
+            $course->update(['cover_path' => $request->file('cover')->store('course-covers', 'public')]);
+        }
+
+        return redirect()->route('admin.courses.edit', $course)->with('success', 'Course created — now add lessons.');
+    }
+
+    public function edit(Course $course): View
+    {
+        $course->load(['lessons', 'quizzes.questions']);
+
+        return view('admin.academy.courses.form', compact('course'));
+    }
+
+    public function update(Request $request, Course $course): RedirectResponse
+    {
+        $course->update($this->validated($request, $course));
+        if ($request->hasFile('cover')) {
+            $course->update(['cover_path' => $request->file('cover')->store('course-covers', 'public')]);
+        }
+
+        return back()->with('success', 'Course updated.');
+    }
+
+    public function destroy(Course $course): RedirectResponse
+    {
+        $course->delete();
+
+        return redirect()->route('admin.courses.index')->with('success', 'Course deleted.');
+    }
+
+    // ---- Lessons ----
+
+    public function storeLesson(Request $request, Course $course): RedirectResponse
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'type' => ['required', 'in:video,text,file'],
+            'content' => ['nullable', 'string'],
+            'video_url' => ['nullable', 'url', 'max:500'],
+            'duration_minutes' => ['nullable', 'integer', 'min:1', 'max:600'],
+            'position' => ['nullable', 'integer', 'min:0'],
+            'is_preview' => ['nullable', 'boolean'],
+        ]);
+
+        $data['position'] = $data['position'] ?? ($course->lessons()->max('position') ?? 0) + 1;
+        $data['is_preview'] = $request->boolean('is_preview');
+        $course->lessons()->create($data);
+
+        return back()->with('success', 'Lesson added.');
+    }
+
+    public function updateLesson(Request $request, Course $course, Lesson $lesson): RedirectResponse
+    {
+        abort_if($lesson->course_id !== $course->id, 404);
+
+        $lesson->update($request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'type' => ['required', 'in:video,text,file'],
+            'content' => ['nullable', 'string'],
+            'video_url' => ['nullable', 'url', 'max:500'],
+            'duration_minutes' => ['nullable', 'integer', 'min:1', 'max:600'],
+            'position' => ['nullable', 'integer', 'min:0'],
+            'is_preview' => ['nullable', 'boolean'],
+        ]) + ['is_preview' => $request->boolean('is_preview')]);
+
+        return back()->with('success', 'Lesson updated.');
+    }
+
+    public function destroyLesson(Course $course, Lesson $lesson): RedirectResponse
+    {
+        abort_if($lesson->course_id !== $course->id, 404);
+        $lesson->delete();
+
+        return back()->with('success', 'Lesson removed.');
+    }
+
+    // ---- Quizzes ----
+
+    public function storeQuiz(Request $request, Course $course): RedirectResponse
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'pass_score' => ['required', 'integer', 'min:1', 'max:100'],
+            'lesson_id' => ['nullable', 'exists:lessons,id'],
+            'questions' => ['required', 'array', 'min:1'],
+            'questions.*.question' => ['required', 'string'],
+            'questions.*.options' => ['required', 'array', 'min:2'],
+            'questions.*.options.*' => ['required', 'string'],
+            'questions.*.correct_option' => ['required', 'integer', 'min:0'],
+        ]);
+
+        $quiz = $course->quizzes()->create([
+            'title' => $data['title'],
+            'pass_score' => $data['pass_score'],
+            'lesson_id' => $data['lesson_id'] ?? null,
+        ]);
+
+        $this->syncQuestions($quiz, $data['questions']);
+
+        return back()->with('success', 'Quiz added.');
+    }
+
+    public function updateQuiz(Request $request, Course $course, Quiz $quiz): RedirectResponse
+    {
+        abort_if($quiz->course_id !== $course->id, 404);
+
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'pass_score' => ['required', 'integer', 'min:1', 'max:100'],
+            'lesson_id' => ['nullable', 'exists:lessons,id'],
+            'questions' => ['required', 'array', 'min:1'],
+            'questions.*.question' => ['required', 'string'],
+            'questions.*.options' => ['required', 'array', 'min:2'],
+            'questions.*.options.*' => ['required', 'string'],
+            'questions.*.correct_option' => ['required', 'integer', 'min:0'],
+        ]);
+
+        $quiz->update([
+            'title' => $data['title'],
+            'pass_score' => $data['pass_score'],
+            'lesson_id' => $data['lesson_id'] ?? null,
+        ]);
+
+        $quiz->questions()->delete();
+        $this->syncQuestions($quiz, $data['questions']);
+
+        return back()->with('success', 'Quiz updated.');
+    }
+
+    public function destroyQuiz(Course $course, Quiz $quiz): RedirectResponse
+    {
+        abort_if($quiz->course_id !== $course->id, 404);
+        $quiz->delete();
+
+        return back()->with('success', 'Quiz removed.');
+    }
+
+    protected function syncQuestions(Quiz $quiz, array $questions): void
+    {
+        foreach ($questions as $i => $q) {
+            $options = array_values(array_filter($q['options'], fn ($o) => trim((string) $o) !== ''));
+            if (count($options) < 2) {
+                continue;
+            }
+            QuizQuestion::create([
+                'quiz_id' => $quiz->id,
+                'question' => $q['question'],
+                'options' => $options,
+                'correct_option' => min((int) $q['correct_option'], count($options) - 1),
+                'position' => $i + 1,
+            ]);
+        }
+    }
+
+    protected function validated(Request $request, ?Course $course = null): array
+    {
+        return $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'track' => ['required', 'in:development,marketing,sales,general'],
+            'level' => ['required', 'in:beginner,intermediate,advanced'],
+            'summary' => ['nullable', 'string', 'max:300'],
+            'description' => ['nullable', 'string'],
+            'outcomes' => ['nullable', 'string'],
+            'skills' => ['nullable', 'string', 'max:500'],
+            'instructor_name' => ['nullable', 'string', 'max:255'],
+            'duration_weeks' => ['nullable', 'integer', 'min:1', 'max:104'],
+            'price' => ['nullable', 'numeric', 'min:0'],
+            'status' => ['required', 'in:draft,published,archived'],
+            'cover' => ['nullable', 'image', 'max:2048'],
+        ]);
+    }
+}

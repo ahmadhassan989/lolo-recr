@@ -103,6 +103,20 @@ a{color:inherit;text-decoration:none}
 .track-status{display:grid;gap:8px}
 .track-status p{margin:0;color:var(--ink-soft);font-size:.93rem}
 
+.how-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:0 auto 30px}
+.how-step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.how-num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.how-step p{margin:0;font-size:.87rem;color:var(--ink-soft);line-height:1.45}
+.course-summary{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.5}
+.course-lede{font-size:1.05rem;color:var(--ink-soft);margin:0 0 8px}
+.syllabus{list-style:none;margin:0;padding:0;counter-reset:lesson}
+.syllabus li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:lesson}
+.syllabus li:last-child{border-bottom:0}
+.syllabus li::before{content:counter(lesson);flex:none;width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent-dark);font-size:.78rem;font-weight:700;display:grid;place-items:center;align-self:center}
+.syllabus-title{flex:1;font-weight:600;font-size:.93rem}
+.syllabus-meta{color:var(--muted);font-size:.82rem;white-space:nowrap}
+@media (max-width:720px){.how-strip{grid-template-columns:1fr}}
+
 .site-footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;color:var(--muted);font-size:.86rem;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;align-items:center}
 .footer-arkan{display:inline-flex;align-items:center;gap:7px;color:var(--accent-bright);font-weight:600;font-size:.8rem;letter-spacing:.4px;text-transform:uppercase}
 .footer-arkan img{height:18px;width:18px;object-fit:contain}

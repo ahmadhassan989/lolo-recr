@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\AnalyticsController;
+use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EnrollmentController;
 use App\Http\Controllers\Admin\ProjectTeamController;
 use App\Http\Controllers\Admin\RecruiterPerformanceController;
 use App\Http\Controllers\Admin\ReportsExportController;
@@ -15,8 +17,10 @@ use App\Http\Controllers\CandidateTagController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\JobOfferController;
+use App\Http\Controllers\LearnController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\Public\AcademyController;
 use App\Http\Controllers\Public\CareersController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +33,12 @@ Route::middleware('locale')->group(function () {
     Route::get('/careers/{job}', [CareersController::class, 'show'])->name('careers.show');
     Route::get('/careers/{job}/apply', [CareersController::class, 'applyForm'])->name('careers.apply');
     Route::post('/careers/{job}/apply', [CareersController::class, 'submitApplication'])->name('careers.submit');
+
+    Route::get('/academy', [AcademyController::class, 'index'])->name('academy.index');
+    Route::get('/academy/enrolled', [AcademyController::class, 'enrolled'])->name('academy.enrolled');
+    Route::get('/academy/{course}', [AcademyController::class, 'show'])->name('academy.show');
+    Route::get('/academy/{course}/enroll', [AcademyController::class, 'enrollForm'])->name('academy.enroll');
+    Route::post('/academy/{course}/enroll', [AcademyController::class, 'submitEnrollment'])->name('academy.enroll.submit');
 });
 
 Route::middleware(['auth'])->group(function () {
@@ -54,6 +64,14 @@ Route::middleware(['auth'])->group(function () {
     Route::post('candidates/{candidate}/attachments', [AttachmentController::class, 'store'])->name('attachments.store');
     Route::get('attachments/{attachment}/download', [AttachmentController::class, 'download'])->name('attachments.download');
     Route::delete('attachments/{attachment}', [AttachmentController::class, 'destroy'])->name('attachments.destroy');
+
+    // Student portal — enrolled candidates learning through courses
+    Route::get('learn', [LearnController::class, 'index'])->name('learn.index');
+    Route::get('learn/{enrollment}', [LearnController::class, 'course'])->name('learn.course');
+    Route::get('learn/{enrollment}/lessons/{lesson}', [LearnController::class, 'lesson'])->name('learn.lesson');
+    Route::post('learn/{enrollment}/lessons/{lesson}/complete', [LearnController::class, 'completeLesson'])->name('learn.lesson.complete');
+    Route::get('learn/{enrollment}/quizzes/{quiz}', [LearnController::class, 'quiz'])->name('learn.quiz');
+    Route::post('learn/{enrollment}/quizzes/{quiz}', [LearnController::class, 'submitQuiz'])->name('learn.quiz.submit');
 
     Route::get('admin/dashboard', [DashboardController::class, 'index'])
         ->name('admin.dashboard');
@@ -92,6 +110,30 @@ Route::middleware(['auth'])->group(function () {
                 ->parameters(['project-teams' => 'project'])
                 ->only(['index', 'edit', 'update']);
         });
+
+    // Academy admin — courses, lessons, quizzes, enrollments
+    Route::middleware('can:academy.view')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('courses', [CourseController::class, 'index'])->name('courses.index');
+        Route::get('courses/{course}/edit', [CourseController::class, 'edit'])->name('courses.edit');
+        Route::get('enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
+        Route::get('enrollments/{enrollment}', [EnrollmentController::class, 'show'])->name('enrollments.show');
+    });
+
+    Route::middleware('can:academy.manage')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('courses/create', [CourseController::class, 'create'])->name('courses.create');
+        Route::post('courses', [CourseController::class, 'store'])->name('courses.store');
+        Route::put('courses/{course}', [CourseController::class, 'update'])->name('courses.update');
+        Route::delete('courses/{course}', [CourseController::class, 'destroy'])->name('courses.destroy');
+        Route::post('courses/{course}/lessons', [CourseController::class, 'storeLesson'])->name('courses.lessons.store');
+        Route::put('courses/{course}/lessons/{lesson}', [CourseController::class, 'updateLesson'])->name('courses.lessons.update');
+        Route::delete('courses/{course}/lessons/{lesson}', [CourseController::class, 'destroyLesson'])->name('courses.lessons.destroy');
+        Route::post('courses/{course}/quizzes', [CourseController::class, 'storeQuiz'])->name('courses.quizzes.store');
+        Route::put('courses/{course}/quizzes/{quiz}', [CourseController::class, 'updateQuiz'])->name('courses.quizzes.update');
+        Route::delete('courses/{course}/quizzes/{quiz}', [CourseController::class, 'destroyQuiz'])->name('courses.quizzes.destroy');
+        Route::post('enrollments/{enrollment}/approve', [EnrollmentController::class, 'approve'])->name('enrollments.approve');
+        Route::post('enrollments/{enrollment}/drop', [EnrollmentController::class, 'drop'])->name('enrollments.drop');
+        Route::post('enrollments/{enrollment}/certify', [EnrollmentController::class, 'certify'])->name('enrollments.certify');
+    });
 
     Route::get('job-offers', [JobOfferController::class, 'index'])
         ->middleware('can:offers.view')

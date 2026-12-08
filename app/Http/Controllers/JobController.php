@@ -20,7 +20,7 @@ class JobController extends Controller
         $jobs = Job::query()
             ->with(['project', 'creator'])
             ->when($request->filled('search'), function ($query) use ($request) {
-                $term = '%' . trim($request->input('search')) . '%';
+                $term = '%'.trim($request->input('search')).'%';
                 $query->where(function ($inner) use ($term) {
                     $inner->where('title', 'like', $term)
                         ->orWhere('department', 'like', $term);

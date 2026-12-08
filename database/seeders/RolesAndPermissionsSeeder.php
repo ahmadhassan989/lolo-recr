@@ -27,6 +27,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'offers.manage',
             'jobs.view',
             'jobs.manage',
+            'academy.view',
+            'academy.manage',
         ];
 
         foreach ($permissions as $permission) {
@@ -48,6 +50,8 @@ class RolesAndPermissionsSeeder extends Seeder
                 'offers.manage',
                 'jobs.view',
                 'jobs.manage',
+                'academy.view',
+                'academy.manage',
             ],
             'recruiter' => [
                 'candidates.view',
@@ -62,5 +66,7 @@ class RolesAndPermissionsSeeder extends Seeder
         foreach ($rolePermissions as $role => $rolePermissionList) {
             Role::findOrCreate($role, 'web')->syncPermissions($rolePermissionList);
         }
+
+        Role::findOrCreate('student', 'web');
     }
 }

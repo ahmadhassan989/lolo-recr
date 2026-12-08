@@ -104,4 +104,20 @@ class Candidate extends Model
     {
         return $this->hasMany(JobOffer::class)->latest();
     }
+
+    /**
+     * @return HasMany<Enrollment>
+     */
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class)->latest();
+    }
+
+    /**
+     * @return BelongsTo<User, Candidate>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

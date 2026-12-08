@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Application;
 use App\Models\Candidate;
+use App\Models\Enrollment;
 use App\Models\Job;
 use App\Models\JobOffer;
 use App\Models\Project;
@@ -32,6 +33,13 @@ class DemoDataSeeder extends Seeder
             \App\Models\Job::class,
             \App\Models\ProjectUser::class,
             \App\Models\Project::class,
+            \App\Models\QuizAttempt::class,
+            \App\Models\QuizQuestion::class,
+            \App\Models\Quiz::class,
+            \App\Models\LessonProgress::class,
+            \App\Models\Enrollment::class,
+            \App\Models\Lesson::class,
+            \App\Models\Course::class,
         ] as $model) {
             $model::truncate();
         }
@@ -217,6 +225,138 @@ class DemoDataSeeder extends Seeder
                 'status' => $status, 'created_by' => $admin->id,
                 'created_at' => now()->addDays($days),
             ]);
+        }
+
+        $this->seedAcademy($admin, $candidates);
+    }
+
+    /**
+     * Arkan Academy demo: 3 published courses (one per track), each with
+     * lessons + a final quiz, plus enrollments at every pipeline stage
+     * including two certified graduates already in the hiring pool.
+     */
+    protected function seedAcademy(User $admin, $candidates): void
+    {
+        $mk = function (array $c, array $lessons, array $quiz) use ($admin) {
+            $course = \App\Models\Course::create($c + ['status' => 'published', 'created_by' => $admin->id]);
+            foreach ($lessons as $i => [$title, $type, $mins, $preview]) {
+                $course->lessons()->create([
+                    'title' => $title, 'type' => $type, 'duration_minutes' => $mins,
+                    'position' => $i + 1, 'is_preview' => $preview,
+                    'video_url' => $type === 'video' ? 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' : null,
+                    'content' => $type !== 'video' ? fake()->paragraphs(3, true) : fake()->sentence(12),
+                ]);
+            }
+            $quizModel = $course->quizzes()->create(['title' => $quiz['title'], 'pass_score' => $quiz['pass']]);
+            foreach ($quiz['questions'] as $i => [$q, $opts, $correct]) {
+                $quizModel->questions()->create(['question' => $q, 'options' => $opts, 'correct_option' => $correct, 'position' => $i + 1]);
+            }
+
+            return $course;
+        };
+
+        $courses = collect([
+            $mk([
+                'title' => 'Real Estate Development Fundamentals', 'track' => 'development', 'level' => 'beginner',
+                'summary' => 'Land to launch: feasibility, permits, financing and delivery of residential projects.',
+                'description' => "A practical introduction to how real estate projects are conceived, financed and delivered in Jordan and the Gulf.\n\nBuilt for people entering the industry — no prior development experience required.",
+                'outcomes' => "Read a feasibility study and spot its risks\nUnderstand permits, zoning and the approvals path\nBreak down a project's capital stack\nFollow a project from land purchase to handover",
+                'skills' => 'Feasibility Analysis, Zoning & Permits, Capital Stack, Project Delivery',
+                'instructor_name' => 'Eng. Sami Dajani', 'duration_weeks' => 6, 'price' => 0,
+            ], [
+                ['How real estate projects are born', 'video', 18, true],
+                ['Feasibility studies that survive contact with reality', 'video', 24, false],
+                ['Zoning, permits and approvals', 'text', 15, false],
+                ['Financing structures and the capital stack', 'video', 22, false],
+                ['Delivery, handover and post-launch', 'text', 14, false],
+            ], [
+                'title' => 'Development Fundamentals — Final Assessment', 'pass' => 70,
+                'questions' => [
+                    ['What is the primary purpose of a feasibility study?', ['To market the project', 'To test if a project is viable before committing capital', 'To design the building', 'To hire contractors'], 1],
+                    ['What does "capital stack" describe?', ['The floors of a building', 'The layers of financing in a project', 'The construction schedule', 'The sales strategy'], 1],
+                    ['Which typically comes first in a development timeline?', ['Marketing campaign', 'Handover', 'Land acquisition and zoning review', 'Facility management'], 2],
+                ],
+            ]),
+            $mk([
+                'title' => 'Real Estate Marketing that Sells', 'track' => 'marketing', 'level' => 'intermediate',
+                'summary' => 'Position projects, generate qualified leads, and run launches that convert.',
+                'description' => 'A hands-on marketing program built around real launches: positioning, channels, budgets and lead handoff to sales.',
+                'outcomes' => "Write a positioning statement for a project\nPlan a launch budget across paid channels\nMeasure lead quality, not just volume\nBuild the marketing→sales handoff",
+                'skills' => 'Positioning, Launch Planning, Lead Generation, Marketing Analytics',
+                'instructor_name' => 'Lina Karam', 'duration_weeks' => 5, 'price' => 150,
+            ], [
+                ['Positioning: why most project ads fail', 'video', 20, true],
+                ['The launch plan: channels and budget split', 'video', 26, false],
+                ['Content that sells property, not likes', 'text', 16, false],
+                ['Lead qualification and the sales handoff', 'video', 19, false],
+            ], [
+                'title' => 'Marketing Final Assessment', 'pass' => 70,
+                'questions' => [
+                    ['A good positioning statement primarily defines…', ['The logo and colors', 'Who the project is for and why it wins', 'The ad spend', 'The floor plans'], 1],
+                    ['The most important launch metric is…', ['Impressions', 'Qualified leads delivered to sales', 'Social followers', 'Website visits'], 1],
+                ],
+            ]),
+            $mk([
+                'title' => 'Real Estate Sales Masterclass', 'track' => 'sales', 'level' => 'beginner',
+                'summary' => 'Prospecting, discovery, objection handling and closing — built for property sales.',
+                'description' => 'From first call to signed contract: the complete sales motion for off-plan and ready properties.',
+                'outcomes' => "Run a structured discovery call\nHandle price and timing objections\nPresent payment plans confidently\nClose and document the sale",
+                'skills' => 'Discovery Calls, Objection Handling, Negotiation, Closing, CRM',
+                'instructor_name' => 'Karim Azar', 'duration_weeks' => 4, 'price' => 0,
+            ], [
+                ['The sales motion: from lead to signature', 'video', 17, true],
+                ['Discovery calls that uncover real motivation', 'video', 21, false],
+                ['Objection handling: price, timing, trust', 'video', 23, false],
+                ['Payment plans and financing conversations', 'text', 14, false],
+                ['Closing, contracts and handover to after-sales', 'video', 18, false],
+            ], [
+                'title' => 'Sales Masterclass — Final Assessment', 'pass' => 70,
+                'questions' => [
+                    ['The goal of a discovery call is to…', ['Pitch the property features', 'Understand the buyer\'s motivation and constraints', 'Close the deal', 'Discuss commissions'], 1],
+                    ['When a buyer says "it\'s too expensive", the best first move is…', ['Offer a discount', 'Ask what they\'re comparing it against', 'End the call', 'Send a brochure'], 1],
+                    ['A sale is officially closed when…', ['The buyer likes the property', 'The contract is signed and documented', 'The viewing is done', 'The price is quoted'], 1],
+                ],
+            ]),
+        ]);
+
+        // Demo student account (login: student@lolo.test / password)
+        \Spatie\Permission\Models\Role::findOrCreate('student', 'web');
+        $studentUser = User::firstOrCreate(
+            ['email' => 'student@lolo.test'],
+            ['name' => 'Ahmad Saleh', 'password' => bcrypt('password'), 'email_verified_at' => now()]
+        );
+        $studentUser->assignRole('student');
+        $studentCand = Candidate::factory()->create([
+            'first_name' => 'Ahmad', 'last_name' => 'Saleh',
+            'email' => 'student@lolo.test', 'source' => 'Arkan Academy',
+            'skills' => 'Communication, Excel', 'user_id' => $studentUser->id,
+            'created_by' => $admin->id,
+        ]);
+
+        // Student mid-course: 3/5 lessons done, quiz not yet passed
+        $en1 = Enrollment::create(['candidate_id' => $studentCand->id, 'course_id' => $courses[2]->id, 'status' => 'enrolled', 'enrolled_at' => now()->subDays(6)]);
+        foreach ($courses[2]->lessons->take(3) as $lesson) {
+            $en1->lessonProgress()->create(['lesson_id' => $lesson->id, 'completed_at' => now()->subDays(fake()->numberBetween(1, 5))]);
+        }
+        $en1->recalcProgress();
+
+        // Applied — waiting for approval
+        $appliedCand = $candidates->firstWhere('first_name', 'Mira');
+        Enrollment::create(['candidate_id' => $appliedCand->id, 'course_id' => $courses[1]->id, 'status' => 'applied']);
+
+        // Two certified graduates — now in the talent pool
+        foreach ([[$candidates->firstWhere('first_name', 'Dana'), 1, 82], [$candidates->firstWhere('first_name', 'Tala'), 2, 90]] as [$cand, $ci, $grade]) {
+            $course = $courses[$ci];
+            $en = Enrollment::create(['candidate_id' => $cand->id, 'course_id' => $course->id, 'status' => 'enrolled', 'enrolled_at' => now()->subDays(40)]);
+            foreach ($course->lessons as $lesson) {
+                $en->lessonProgress()->create(['lesson_id' => $lesson->id, 'completed_at' => now()->subDays(fake()->numberBetween(8, 30))]);
+            }
+            $en->recalcProgress();
+            foreach ($course->quizzes as $quiz) {
+                $en->quizAttempts()->create(['quiz_id' => $quiz->id, 'score' => $grade, 'passed' => true, 'attempted_at' => now()->subDays(7)]);
+            }
+            $en->refresh();
+            $en->certify($admin->id);
         }
     }
 }

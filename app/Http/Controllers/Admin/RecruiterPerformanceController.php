@@ -9,8 +9,8 @@ use App\Models\Interview;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class RecruiterPerformanceController extends Controller
@@ -43,7 +43,7 @@ class RecruiterPerformanceController extends Controller
         [$from, $to] = $this->resolveDateRange($request);
 
         $performance = $this->buildPerformanceCollection($from, $to);
-        $filename = 'recruiter_performance_' . now()->format('Ymd_His') . '.csv';
+        $filename = 'recruiter_performance_'.now()->format('Ymd_His').'.csv';
 
         return response()->streamDownload(function () use ($performance) {
             $out = fopen('php://output', 'w');

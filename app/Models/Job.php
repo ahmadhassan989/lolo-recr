@@ -32,7 +32,8 @@ class Job extends Model
         'status',
         'created_by',
     ];
-    protected $table = "tbljobs";
+
+    protected $table = 'tbljobs';
 
     /**
      * @var array<string, string>

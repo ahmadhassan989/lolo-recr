@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ProjectController extends Controller
@@ -23,7 +23,7 @@ class ProjectController extends Controller
             ->with(['teamLead'])
             ->withCount('applications')
             ->when($request->filled('search'), function ($query) use ($request) {
-                $search = '%' . trim($request->input('search')) . '%';
+                $search = '%'.trim($request->input('search')).'%';
                 $query->where(function ($inner) use ($search) {
                     $inner->where('title', 'like', $search)
                         ->orWhere('department', 'like', $search);

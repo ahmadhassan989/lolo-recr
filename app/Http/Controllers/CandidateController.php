@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Candidate;
-use App\Models\Tag;
 use App\Models\Project;
-use Illuminate\Http\Request;
+use App\Models\Tag;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -29,10 +29,10 @@ class CandidateController extends Controller
                 $search = trim((string) $request->input('search', '')),
                 function ($query) use ($search) {
                     $query->where(function ($inner) use ($search) {
-                        $inner->where('first_name', 'like', '%' . $search . '%')
-                            ->orWhere('last_name', 'like', '%' . $search . '%')
-                            ->orWhere('email', 'like', '%' . $search . '%')
-                            ->orWhere('skills', 'like', '%' . $search . '%');
+                        $inner->where('first_name', 'like', '%'.$search.'%')
+                            ->orWhere('last_name', 'like', '%'.$search.'%')
+                            ->orWhere('email', 'like', '%'.$search.'%')
+                            ->orWhere('skills', 'like', '%'.$search.'%');
                     });
                 }
             )
@@ -166,7 +166,7 @@ class CandidateController extends Controller
         $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:candidates,email,' . $candidate->id],
+            'email' => ['required', 'email', 'max:255', 'unique:candidates,email,'.$candidate->id],
             'phone' => ['nullable', 'string', 'max:50'],
             'cv_file' => ['nullable', 'string', 'max:255'],
             'linkedin_url' => ['nullable', 'url', 'max:255'],

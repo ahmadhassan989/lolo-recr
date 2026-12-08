@@ -15,6 +15,7 @@
         </a>
         <nav class="header-nav">
             <a href="{{ route('home') }}">{{ __('careers.nav_positions') }}</a>
+            <a href="{{ route('academy.index') }}">{{ __('careers.nav_academy') }}</a>
             <a href="{{ route('careers.track') }}">{{ __('careers.nav_track') }}</a>
             @php
                 $toggleLocale = app()->getLocale() === 'ar' ? 'en' : 'ar';

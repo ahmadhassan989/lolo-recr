@@ -6,8 +6,8 @@ use App\Models\Attachment;
 use App\Models\Candidate;
 use App\Models\CandidateLog;
 use App\Services\CvParserService;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -50,7 +50,7 @@ class AttachmentController extends Controller
             $updates = [];
             $updatedFields = [];
 
-            if (!empty($parsed['skills'])) {
+            if (! empty($parsed['skills'])) {
                 $existingSkills = collect(explode(',', (string) $candidate->skills))->map(fn ($skill) => trim($skill))->filter();
                 $parsedSkills = collect(explode(',', (string) $parsed['skills']))->map(fn ($skill) => trim($skill))->filter();
 
@@ -62,17 +62,17 @@ class AttachmentController extends Controller
                 }
             }
 
-            if (!empty($parsed['experience_years']) && (int) $parsed['experience_years'] > (int) $candidate->experience_years) {
+            if (! empty($parsed['experience_years']) && (int) $parsed['experience_years'] > (int) $candidate->experience_years) {
                 $updates['experience_years'] = (int) $parsed['experience_years'];
                 $updatedFields[] = 'experience_years';
             }
 
-            if (!empty($parsed['education_level']) && empty($candidate->education_level)) {
+            if (! empty($parsed['education_level']) && empty($candidate->education_level)) {
                 $updates['education_level'] = $parsed['education_level'];
                 $updatedFields[] = 'education_level';
             }
 
-            if (!empty($updates)) {
+            if (! empty($updates)) {
                 $candidate->fill($updates)->save();
             }
 
@@ -82,7 +82,7 @@ class AttachmentController extends Controller
                 'performed_by' => $request->user()->id,
                 'notes' => empty($updatedFields)
                     ? 'CV parsed; no profile updates applied.'
-                    : 'Updated fields: ' . implode(', ', $updatedFields),
+                    : 'Updated fields: '.implode(', ', $updatedFields),
             ]);
         }
 
