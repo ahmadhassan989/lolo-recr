@@ -52,19 +52,23 @@
 
 <div class="jobs-grid" id="jobs">
     @forelse ($jobs as $job)
+        @php
+            $deptLabel = $job->department ?: __('careers.general_dept');
+            $tint = abs(crc32($deptLabel)) % 6;
+            $typeLabel = $job->employment_type ? (__('careers.type_'.$job->employment_type) !== 'careers.type_'.$job->employment_type ? __('careers.type_'.$job->employment_type) : str_replace('_', ' ', Str::title($job->employment_type))) : null;
+        @endphp
         <article class="job-card">
-            <div class="job-card-top">
-                @if ($job->department)
-                    <span class="badge">{{ $job->department }}</span>
-                @endif
-                @if ($job->employment_type)
-                    <span class="badge badge-muted">{{ __('careers.type_'.$job->employment_type) !== 'careers.type_'.$job->employment_type ? __('careers.type_'.$job->employment_type) : str_replace('_', ' ', Str::title($job->employment_type)) }}</span>
-                @endif
-                @if ($job->created_at)
-                    <span class="job-posted">{{ __('careers.posted', ['time' => $job->created_at->diffForHumans()]) }}</span>
-                @endif
+            <div class="job-card-head">
+                <span class="job-mono tint-{{ $tint }}" aria-hidden="true">{{ mb_substr(trim($deptLabel), 0, 1) }}</span>
+                <div class="job-head-txt">
+                    <h3 class="job-title"><a href="{{ route('careers.show', $job) }}" class="stretched-link">{{ $job->title }}</a></h3>
+                    <p class="job-sub">
+                        <span class="tint-text-{{ $tint }} fw-700">{{ $deptLabel }}</span>
+                        @if ($typeLabel)<span class="sep">·</span><span>{{ $typeLabel }}</span>@endif
+                        @if ($job->created_at)<span class="sep">·</span><span>{{ __('careers.posted', ['time' => $job->created_at->diffForHumans()]) }}</span>@endif
+                    </p>
+                </div>
             </div>
-            <h3 class="job-title"><a href="{{ route('careers.show', $job) }}" class="stretched-link">{{ $job->title }}</a></h3>
             <ul class="job-meta">
                 <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>{{ $job->location ?? __('careers.remote') }}</li>
                 @if ($job->deadline)
@@ -75,10 +79,14 @@
                 @endif
             </ul>
             @if ($job->skills)
+                @php $skillList = array_values(array_filter(array_map('trim', preg_split('/[,\n]+/', $job->skills)))); @endphp
                 <div class="skill-chips">
-                    @foreach (array_slice(array_filter(array_map('trim', preg_split('/[,\n]+/', $job->skills))), 0, 4) as $skill)
+                    @foreach (array_slice($skillList, 0, 3) as $skill)
                         <span class="chip">{{ $skill }}</span>
                     @endforeach
+                    @if (count($skillList) > 3)
+                        <span class="chip chip-more">+{{ count($skillList) - 3 }}</span>
+                    @endif
                 </div>
             @endif
             <div class="job-card-foot">

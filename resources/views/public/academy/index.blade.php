@@ -44,15 +44,22 @@
 
 <div class="jobs-grid" id="courses">
     @forelse ($courses as $course)
+        @php
+            $trackLabel = __('careers.academy_track_'.$course->track);
+            $tint = abs(crc32($course->track)) % 6;
+        @endphp
         <article class="job-card">
-            <div class="job-card-top">
-                <span class="badge">{{ __('careers.academy_track_'.$course->track) }}</span>
-                <span class="badge badge-muted">{{ __('careers.academy_level_'.$course->level) }}</span>
-                @if ((float) $course->price === 0.0)
-                    <span class="badge badge-free">{{ __('careers.academy_free') }}</span>
-                @endif
+            <div class="job-card-head">
+                <span class="job-mono tint-{{ $tint }}" aria-hidden="true">{{ mb_substr(trim($trackLabel), 0, 1) }}</span>
+                <div class="job-head-txt">
+                    <h3 class="job-title"><a href="{{ route('academy.show', $course) }}" class="stretched-link">{{ $course->title }}</a></h3>
+                    <p class="job-sub">
+                        <span class="tint-text-{{ $tint }} fw-700">{{ $trackLabel }}</span>
+                        <span class="sep">·</span><span>{{ __('careers.academy_level_'.$course->level) }}</span>
+                        @if ((float) $course->price === 0.0)<span class="sep">·</span><span class="free-tag">{{ __('careers.academy_free') }}</span>@endif
+                    </p>
+                </div>
             </div>
-            <h3 class="job-title"><a href="{{ route('academy.show', $course) }}" class="stretched-link">{{ $course->title }}</a></h3>
             @if ($course->summary)
                 <p class="course-summary">{{ $course->summary }}</p>
             @endif
@@ -64,10 +71,14 @@
                 @endif
             </ul>
             @if ($course->skills)
+                @php $courseSkills = $course->skillsList(); @endphp
                 <div class="skill-chips">
-                    @foreach (array_slice($course->skillsList(), 0, 4) as $skill)
+                    @foreach (array_slice($courseSkills, 0, 3) as $skill)
                         <span class="chip">{{ $skill }}</span>
                     @endforeach
+                    @if (count($courseSkills) > 3)
+                        <span class="chip chip-more">+{{ count($courseSkills) - 3 }}</span>
+                    @endif
                 </div>
             @endif
             <div class="job-card-foot">

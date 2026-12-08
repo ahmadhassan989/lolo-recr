@@ -14,6 +14,7 @@ return [
     'hero_cta_jobs' => 'Browse positions',
     'hero_cta_academy' => 'Explore the academy',
     'card_apply' => 'Apply now',
+    'general_dept' => 'General',
     'posted' => 'Posted :time',
     'how_1' => 'Browse openings and apply in under 2 minutes',
     'how_2' => 'Our hiring team reviews and reaches out',
