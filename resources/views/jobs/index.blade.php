@@ -19,7 +19,7 @@
                 </p>
                 @can('jobs.manage')
                     <a href="{{ route('jobs.create') }}"
-                       class="inline-flex items-center rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-700">
+                       class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-ink">
                         New Job Post
                     </a>
                 @endcan
@@ -51,7 +51,7 @@
                     </div>
                     <div class="md:col-span-4 flex justify-end gap-3">
                         <a href="{{ route('jobs.index') }}" class="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">Reset</a>
-                        <button class="rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Apply</button>
+                        <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">Apply</button>
                     </div>
                 </form>
             </div>
@@ -105,11 +105,10 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr>
-                                <td colspan="7" class="px-6 py-4 text-center text-gray-500">
-                                    No job posts found.
-                                </td>
-                            </tr>
+                            <x-empty-row colspan="7" title="No job posts yet"
+                                hint="Post your first job — it goes live on the public careers page."
+                                :action="auth()->user()->can('jobs.manage') ? route('jobs.create') : null"
+                                actionLabel="Post a job" />
                         @endforelse
                     </tbody>
                 </table>

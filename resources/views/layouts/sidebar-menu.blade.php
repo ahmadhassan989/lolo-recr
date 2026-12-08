@@ -38,7 +38,7 @@
                         $active = request()->routeIs($item['match']);
                     @endphp
                     <a href="{{ route($item['route']) }}"
-                        class="flex items-center rounded-lg px-3 py-2 text-sm font-medium {{ $active ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                        class="flex items-center rounded-lg px-3 py-2 text-sm font-medium {{ $active ? 'bg-ark-navy text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
                         {{ $item['label'] }}
                     </a>
                 @endif
@@ -55,7 +55,7 @@
                         $active = request()->routeIs($item['match']);
                     @endphp
                     <a href="{{ route($item['route']) }}"
-                        class="flex items-center rounded-lg px-3 py-2 text-sm font-medium {{ $active ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                        class="flex items-center rounded-lg px-3 py-2 text-sm font-medium {{ $active ? 'bg-ark-navy text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
                         {{ $item['label'] }}
                     </a>
                 @endforeach

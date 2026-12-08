@@ -19,7 +19,7 @@
                 </p>
                 @can('create', App\Models\Project::class)
                     <a href="{{ route('projects.create') }}"
-                       class="inline-flex items-center rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
+                       class="inline-flex items-center rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-ink focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
                         New Project
                     </a>
                 @endcan
@@ -60,7 +60,7 @@
                     </div>
                     <div class="md:col-span-4 flex gap-3 justify-end">
                         <a href="{{ route('projects.index') }}" class="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">Reset</a>
-                        <button class="rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Apply</button>
+                        <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">Apply</button>
                     </div>
                 </form>
             </div>
@@ -125,11 +125,10 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr>
-                                <td colspan="7" class="px-6 py-4 text-center text-gray-500">
-                                    No projects found.
-                                </td>
-                            </tr>
+                            <x-empty-row colspan="7" title="No projects yet"
+                                hint="Create a hiring project to group jobs and assign the team."
+                                :action="auth()->user()->can('projects.create') ? route('projects.create') : null"
+                                actionLabel="New project" />
                         @endforelse
                     </tbody>
                 </table>

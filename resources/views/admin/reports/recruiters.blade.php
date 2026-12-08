@@ -31,7 +31,7 @@
                     >
                 </div>
                 <div class="flex items-center gap-3">
-                    <button type="submit" class="mt-4 inline-flex items-center rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+                    <button type="submit" class="mt-4 inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
                         Apply
                     </button>
                     <a href="{{ route('admin.reports.recruiters') }}" class="mt-4 text-sm text-gray-600 hover:text-gray-800">

@@ -10,7 +10,7 @@
             <div class="rounded-2xl bg-white p-6 shadow-sm">
                 <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div class="flex items-center gap-4">
-                        <div class="flex h-16 w-16 items-center justify-center rounded-full bg-slate-900 text-2xl font-semibold text-white">
+                        <div class="flex h-16 w-16 items-center justify-center rounded-full bg-ark-navy text-2xl font-semibold text-white">
                             {{ strtoupper(substr($user->name, 0, 1)) }}
                         </div>
                         <div>

@@ -1,18 +1,18 @@
 @extends('layouts.public')
 
-@section('title', 'Open Positions')
+@section('title', __('careers.nav_positions'))
 
 @section('content')
 <section class="hero">
-    <h1>Join Our Team</h1>
-    <p class="hero-sub">{{ $jobs->total() }} open {{ Str::plural('position', $jobs->total()) }} — find the one that fits you.</p>
+    <h1>{{ __('careers.hero_title') }}</h1>
+    <p class="hero-sub">{{ __('careers.hero_sub', ['count' => $jobs->total()]) }}</p>
 </section>
 
 <form method="GET" action="{{ route('careers.index') }}" class="filters">
-    <input type="search" name="q" value="{{ request('q') }}" placeholder="Search title, skill or department…" class="filter-search">
+    <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('careers.search_placeholder') }}" class="filter-search">
     @if ($departments->isNotEmpty())
         <select name="department" class="filter-select">
-            <option value="">All departments</option>
+            <option value="">{{ __('careers.all_departments') }}</option>
             @foreach ($departments as $department)
                 <option value="{{ $department }}" @selected(request('department') === $department)>{{ $department }}</option>
             @endforeach
@@ -20,15 +20,15 @@
     @endif
     @if ($types->isNotEmpty())
         <select name="type" class="filter-select">
-            <option value="">Any type</option>
+            <option value="">{{ __('careers.any_type') }}</option>
             @foreach ($types as $type)
-                <option value="{{ $type }}" @selected(request('type') === $type)>{{ str_replace('_', ' ', Str::title($type)) }}</option>
+                <option value="{{ $type }}" @selected(request('type') === $type)>{{ __('careers.type_'.$type) !== 'careers.type_'.$type ? __('careers.type_'.$type) : str_replace('_', ' ', Str::title($type)) }}</option>
             @endforeach
         </select>
     @endif
-    <button type="submit" class="btn btn-primary">Search</button>
+    <button type="submit" class="btn btn-primary">{{ __('careers.search') }}</button>
     @if (request()->hasAny(['q', 'department', 'type']))
-        <a href="{{ route('careers.index') }}" class="filter-clear">Clear</a>
+        <a href="{{ route('careers.index') }}" class="filter-clear">{{ __('careers.clear') }}</a>
     @endif
 </form>
 
@@ -40,18 +40,18 @@
                     <span class="badge">{{ $job->department }}</span>
                 @endif
                 @if ($job->employment_type)
-                    <span class="badge badge-muted">{{ str_replace('_', ' ', Str::title($job->employment_type)) }}</span>
+                    <span class="badge badge-muted">{{ __('careers.type_'.$job->employment_type) !== 'careers.type_'.$job->employment_type ? __('careers.type_'.$job->employment_type) : str_replace('_', ' ', Str::title($job->employment_type)) }}</span>
                 @endif
             </div>
             <h3 class="job-title"><a href="{{ route('careers.show', $job) }}">{{ $job->title }}</a></h3>
             <ul class="job-meta">
-                <li>{{ $job->location ?? 'Remote' }}</li>
+                <li>{{ $job->location ?? __('careers.remote') }}</li>
                 @if ($job->salary_range)
                     <li>{{ $job->salary_range }}</li>
                 @endif
                 @if ($job->deadline)
                     <li class="{{ $job->deadline->diffInDays(now()) <= 7 ? 'meta-urgent' : '' }}">
-                        Closes {{ $job->deadline->format('M j') }}
+                        {{ __('careers.closes', ['date' => $job->deadline->format('M j')]) }}
                     </li>
                 @endif
             </ul>
@@ -62,12 +62,12 @@
                     @endforeach
                 </div>
             @endif
-            <a href="{{ route('careers.show', $job) }}" class="btn btn-ghost">View position &rarr;</a>
+            <a href="{{ route('careers.show', $job) }}" class="btn btn-ghost"><span class="arrow-next">{{ __('careers.view_position') }}</span></a>
         </article>
     @empty
         <div class="empty-state">
-            <h3>No positions match your search</h3>
-            <p>Try different keywords or <a href="{{ route('careers.index') }}">browse all openings</a>.</p>
+            <h3>{{ __('careers.empty_title') }}</h3>
+            <p>{!! __('careers.empty_hint', ['url' => route('careers.index')]) !!}</p>
         </div>
     @endforelse
 </div>

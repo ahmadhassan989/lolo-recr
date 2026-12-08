@@ -35,6 +35,51 @@ class InterviewScheduled extends Notification
             $message->line('**Notes:** '.$this->interview->notes);
         }
 
-        return $message->line('Please reply to this email to confirm your attendance.');
+        $message->line('Please reply to this email to confirm your attendance.')
+            ->attachData($this->buildIcs(), 'interview-'.$this->interview->id.'.ics', [
+                'mime' => 'text/calendar; charset=UTF-8; method=REQUEST',
+            ]);
+
+        return $message;
+    }
+
+    /**
+     * Build a minimal iCalendar (.ics) invite for the interview.
+     */
+    protected function buildIcs(): string
+    {
+        $start = $this->interview->interview_date;
+        $end = $start->copy()->addHour();
+        $escape = fn (?string $value) => str_replace(
+            ['\\', ',', ';', "\r\n", "\n"],
+            ['\\\\', '\,', '\;', ' ', '\n'],
+            (string) $value
+        );
+
+        $summary = $escape(ucfirst($this->interview->type).' interview — '.config('app.name'));
+        $description = $escape('Interviewer: '.($this->interview->interviewer ?? '—')
+            .($this->interview->notes ? ' | Notes: '.$this->interview->notes : ''));
+
+        return implode("\r\n", [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//'.config('app.name').'//Interview//EN',
+            'METHOD:REQUEST',
+            'BEGIN:VEVENT',
+            'UID:interview-'.$this->interview->id.'@'.parse_url(config('app.url'), PHP_URL_HOST),
+            'DTSTAMP:'.$start->copy()->utc()->format('Ymd\THis\Z'),
+            'DTSTART:'.$start->copy()->utc()->format('Ymd\THis\Z'),
+            'DTEND:'.$end->copy()->utc()->format('Ymd\THis\Z'),
+            'SUMMARY:'.$summary,
+            'DESCRIPTION:'.$description,
+            'STATUS:CONFIRMED',
+            'BEGIN:VALARM',
+            'TRIGGER:-PT30M',
+            'ACTION:DISPLAY',
+            'DESCRIPTION:Interview reminder',
+            'END:VALARM',
+            'END:VEVENT',
+            'END:VCALENDAR',
+        ]);
     }
 }

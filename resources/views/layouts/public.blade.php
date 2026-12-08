@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,16 +14,21 @@
             <span class="brand-name">{{ config('app.name') }}</span>
         </a>
         <nav class="header-nav">
-            <a href="{{ route('home') }}">Open Positions</a>
-            <a href="{{ route('careers.track') }}">Track Application</a>
+            <a href="{{ route('home') }}">{{ __('careers.nav_positions') }}</a>
+            <a href="{{ route('careers.track') }}">{{ __('careers.nav_track') }}</a>
+            @php
+                $toggleLocale = app()->getLocale() === 'ar' ? 'en' : 'ar';
+                $toggleUrl = request()->fullUrlWithQuery(['lang' => $toggleLocale]);
+            @endphp
+            <a href="{{ $toggleUrl }}" class="lang-toggle">{{ $toggleLocale === 'ar' ? 'العربية' : 'EN' }}</a>
             @auth
-                <a href="{{ route('profile.edit') }}">Profile</a>
+                <a href="{{ route('profile.edit') }}">{{ __('careers.nav_profile') }}</a>
                 <form method="POST" action="{{ route('logout') }}" class="logout-form">
                     @csrf
-                    <button type="submit" class="nav-cta">Logout</button>
+                    <button type="submit" class="nav-cta">{{ __('careers.nav_logout') }}</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="nav-cta">Team Login</a>
+                <a href="{{ route('login') }}" class="nav-cta">{{ __('careers.nav_login') }}</a>
             @endauth
         </nav>
     </div>
@@ -33,7 +38,7 @@
 </main>
 <footer class="site-footer">
     <span>&copy; {{ date('Y') }} {{ config('app.name') }}</span>
-    <span class="footer-note">All applications are reviewed by our hiring team.</span>
+    <span class="footer-note">{{ __('careers.footer_note') }}</span>
 </footer>
 </body>
 </html>

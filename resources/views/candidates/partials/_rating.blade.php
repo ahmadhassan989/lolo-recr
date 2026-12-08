@@ -12,7 +12,7 @@
                     <option value="{{ $i }}" @selected($candidate->rating === $i)>{{ $i }} ★</option>
                 @endfor
             </select>
-            <button type="submit" class="inline-flex items-center rounded bg-slate-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">
+            <button type="submit" class="inline-flex items-center rounded bg-ark-navy px-3 py-1.5 text-sm font-semibold text-white hover:bg-ark-ink">
                 Save
             </button>
         </div>

@@ -66,7 +66,7 @@
 
                 @can('jobs.manage')
                     <div class="flex gap-3 pt-4">
-                        <a href="{{ route('jobs.edit', $job) }}" class="inline-flex items-center rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+                        <a href="{{ route('jobs.edit', $job) }}" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
                             Edit Job
                         </a>
                         <form action="{{ route('jobs.destroy', $job) }}" method="POST" onsubmit="return confirm('Delete this job post?');">

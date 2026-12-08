@@ -28,7 +28,7 @@
                         <a href="{{ route('jobs.show', $job) }}" class="inline-flex items-center rounded border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50">
                             Cancel
                         </a>
-                        <button type="submit" class="inline-flex items-center rounded bg-slate-800 px-4 py-2 text-white hover:bg-slate-700">
+                        <button type="submit" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-white hover:bg-ark-ink">
                             Update Job
                         </button>
                     </div>

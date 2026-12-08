@@ -7,7 +7,7 @@
                 </h2>
                 <p class="text-sm text-gray-500">Super Admins can assign roles here.</p>
             </div>
-            <a href="{{ route('admin.users.create') }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-800">
+            <a href="{{ route('admin.users.create') }}" class="rounded-lg bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-navy">
                 + New User
             </a>
         </div>

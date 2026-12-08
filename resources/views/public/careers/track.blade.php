@@ -1,25 +1,25 @@
 @extends('layouts.public')
 
-@section('title', 'Track Your Application')
+@section('title', __('careers.track_title'))
 
 @section('content')
 @php
     $statusInfo = [
-        'applied' => ['label' => 'Received', 'desc' => 'Your application is in — our team will review it soon.', 'cls' => 'badge'],
-        'screening' => ['label' => 'Under review', 'desc' => 'Your profile is being screened by our hiring team.', 'cls' => 'badge badge-review'],
-        'interview' => ['label' => 'Interview stage', 'desc' => 'You are being considered for interviews — check your email for details.', 'cls' => 'badge badge-warn'],
-        'offer' => ['label' => 'Offer stage', 'desc' => 'An offer is being prepared or has been sent — check your email.', 'cls' => 'badge badge-offer'],
-        'hired' => ['label' => 'Hired', 'desc' => 'Congratulations — you got the role!', 'cls' => 'badge badge-success'],
-        'rejected' => ['label' => 'Not moving forward', 'desc' => 'Unfortunately we are not proceeding with your application this time. Thanks for your interest.', 'cls' => 'badge badge-danger'],
+        'applied' => ['label' => __('careers.status_received'), 'desc' => __('careers.status_received_desc'), 'cls' => 'badge'],
+        'screening' => ['label' => __('careers.status_screening'), 'desc' => __('careers.status_screening_desc'), 'cls' => 'badge badge-review'],
+        'interview' => ['label' => __('careers.status_interview'), 'desc' => __('careers.status_interview_desc'), 'cls' => 'badge badge-warn'],
+        'offer' => ['label' => __('careers.status_offer'), 'desc' => __('careers.status_offer_desc'), 'cls' => 'badge badge-offer'],
+        'hired' => ['label' => __('careers.status_hired'), 'desc' => __('careers.status_hired_desc'), 'cls' => 'badge badge-success'],
+        'rejected' => ['label' => __('careers.status_rejected'), 'desc' => __('careers.status_rejected_desc'), 'cls' => 'badge badge-danger'],
     ];
 @endphp
 
-<a href="{{ route('careers.index') }}" class="back-link">&larr; All positions</a>
+<a href="{{ route('careers.index') }}" class="back-link"><span class="arrow-back">{{ __('careers.back_all') }}</span></a>
 
 <div class="apply-layout">
     <div class="form-card">
-        <h1>Track your application</h1>
-        <p class="form-sub">Enter the email you applied with and the reference from your confirmation email.</p>
+        <h1>{{ __('careers.track_title') }}</h1>
+        <p class="form-sub">{{ __('careers.track_sub') }}</p>
 
         @if ($errors->any())
             <div class="alert-error">
@@ -35,28 +35,28 @@
             @csrf
             <div class="field-row">
                 <div class="field">
-                    <label for="email">Email</label>
+                    <label for="email">{{ __('careers.track_email') }}</label>
                     <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email">
                 </div>
                 <div class="field">
-                    <label for="reference">Application reference</label>
-                    <input type="text" id="reference" name="reference" value="{{ old('reference') }}" placeholder="e.g. 42" required>
+                    <label for="reference">{{ __('careers.track_reference') }}</label>
+                    <input type="text" id="reference" name="reference" value="{{ old('reference') }}" placeholder="{{ __('careers.track_reference_hint') }}" required>
                 </div>
             </div>
-            <button class="btn btn-primary btn-block">Check status</button>
+            <button class="btn btn-primary btn-block">{{ __('careers.track_button') }}</button>
         </form>
 
         @if ($lookupFailed)
             <div class="alert-error" style="margin-top:20px">
-                We couldn't find an application with those details — double-check the email and reference number from your confirmation email.
+                {{ __('careers.track_not_found') }}
             </div>
         @endif
 
         @if ($application)
             @php $info = $statusInfo[$application->status] ?? $statusInfo['applied']; @endphp
             <div class="track-result">
-                <p class="track-job">{{ $application->job->title ?? 'Your application' }}</p>
-                <p class="track-meta">Applied {{ $application->created_at->format('M j, Y') }} · Ref #{{ $application->id }}</p>
+                <p class="track-job">{{ $application->job->title ?? __('careers.thanks_track') }}</p>
+                <p class="track-meta">{{ __('careers.track_applied', ['date' => $application->created_at->format('M j, Y'), 'id' => $application->id]) }}</p>
                 <div class="track-status">
                     <span class="{{ $info['cls'] }}">{{ $info['label'] }}</span>
                     <p>{{ $info['desc'] }}</p>

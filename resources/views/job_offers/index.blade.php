@@ -39,7 +39,7 @@
                     </div>
                     <div class="md:col-span-4 flex justify-end gap-3">
                         <a href="{{ route('job-offers.index') }}" class="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">Reset</a>
-                        <button class="rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Apply</button>
+                        <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">Apply</button>
                     </div>
                 </form>
 
@@ -78,11 +78,10 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr>
-                                <td colspan="7" class="px-6 py-4 text-center text-gray-500">
-                                    No job offers found.
-                                </td>
-                            </tr>
+                            <x-empty-row colspan="7" title="No offers yet"
+                                hint="Create an offer when a candidate reaches the offer stage."
+                                :action="auth()->user()->can('offers.manage') ? route('job-offers.create') : null"
+                                actionLabel="New offer" />
                         @endforelse
                     </tbody>
                 </table>

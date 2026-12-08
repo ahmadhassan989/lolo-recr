@@ -130,6 +130,19 @@ class PublicCareersTest extends TestCase
         $this->assertSame(2, Application::where('candidate_id', $candidate->id)->count());
     }
 
+    public function test_careers_page_supports_arabic_locale(): void
+    {
+        Job::factory()->create(['status' => 'open']);
+
+        $response = $this->get(route('careers.index', ['lang' => 'ar']));
+        $response->assertOk()
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('انضم إلى فريقنا');
+
+        $this->get(route('careers.index'))->assertOk()
+            ->assertSee('dir="rtl"', false);
+    }
+
     public function test_track_lookup_handles_non_numeric_reference(): void
     {
         $response = $this->post(route('careers.track.submit'), [

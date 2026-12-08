@@ -83,7 +83,7 @@
     <a href="{{ route('projects.index') }}" class="inline-flex items-center px-4 py-2 rounded border border-gray-300 text-gray-700 hover:bg-gray-50">
         Cancel
     </a>
-    <button type="submit" class="inline-flex items-center px-4 py-2 bg-slate-800 text-white rounded hover:bg-slate-700">
+    <button type="submit" class="inline-flex items-center px-4 py-2 bg-ark-navy text-white rounded hover:bg-ark-ink">
         {{ $isEdit ? 'Update Project' : 'Create Project' }}
     </button>
 </div>

@@ -56,7 +56,7 @@
                 </div>
 
                 <div class="flex flex-wrap gap-3 pt-4">
-                    <a href="{{ route('job-offers.export', $offer) }}" class="inline-flex items-center rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+                    <a href="{{ route('job-offers.export', $offer) }}" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
                         ⬇️ Export PDF
                     </a>
                     @can('offers.manage')

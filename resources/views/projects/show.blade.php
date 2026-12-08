@@ -22,7 +22,7 @@
                 <div class="flex items-center gap-3">
                     @can('projects.manage')
                         <a href="{{ route('projects.edit', $project) }}"
-                           class="inline-flex items-center rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
+                           class="inline-flex items-center rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-ink focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
                             Edit Project
                         </a>
                         <form action="{{ route('projects.destroy', $project) }}" method="POST" class="inline-flex items-center">

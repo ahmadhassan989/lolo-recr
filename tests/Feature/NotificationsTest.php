@@ -78,6 +78,21 @@ class NotificationsTest extends TestCase
         Notification::assertSentTo($candidate, InterviewScheduled::class);
     }
 
+    public function test_interview_mail_attaches_ics_invite(): void
+    {
+        $candidate = Candidate::factory()->create();
+        $interview = $candidate->interviews()->create([
+            'interview_date' => now()->addDays(3), 'interviewer' => 'HR', 'type' => 'hr', 'result' => 'pending',
+        ]);
+
+        $mail = (new InterviewScheduled($interview))->toMail($candidate);
+
+        $this->assertCount(1, $mail->rawAttachments);
+        $this->assertSame('interview-'.$interview->id.'.ics', $mail->rawAttachments[0]['name']);
+        $this->assertStringContainsString('BEGIN:VCALENDAR', $mail->rawAttachments[0]['data']);
+        $this->assertStringContainsString('DTSTART:', $mail->rawAttachments[0]['data']);
+    }
+
     public function test_offer_store_notifies_candidate(): void
     {
         Notification::fake();

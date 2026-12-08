@@ -14,6 +14,18 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                ark: {
+                    navy: '#25304b',
+                    ink: '#1a2236',
+                    primary: '#9ca5c4',
+                    pink: '#fcc9ce',
+                    soft: '#e3e8f4',
+                    muted: '#53607b',
+                    divider: '#cbd1e1',
+                    bg: '#f4f6fb',
+                },
+            },
         },
     },
 

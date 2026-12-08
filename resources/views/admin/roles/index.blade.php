@@ -13,7 +13,7 @@
     <div class="py-6">
         <div class="max-w-5xl mx-auto space-y-6 sm:px-6 lg:px-8">
             <div class="flex justify-end">
-                <a href="{{ route('admin.roles.create') }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-800">
+                <a href="{{ route('admin.roles.create') }}" class="rounded-lg bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-navy">
                     + New Role
                 </a>
             </div>

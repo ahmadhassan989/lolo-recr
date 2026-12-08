@@ -33,7 +33,7 @@
                 @endforeach
             </select>
             <p class="text-xs text-gray-500">Hold Ctrl/Cmd to select multiple tags.</p>
-            <button type="submit" class="inline-flex items-center rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+            <button type="submit" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
                 Sync Tags
             </button>
         </form>

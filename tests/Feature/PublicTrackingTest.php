@@ -42,11 +42,11 @@ class PublicTrackingTest extends TestCase
         $this->post(route('careers.track.submit'), [
             'email' => 'other@example.com',
             'reference' => (string) $application->id,
-        ])->assertOk()->assertSee('couldn\'t find', false);
+        ])->assertOk()->assertViewHas('lookupFailed', true);
 
         $this->post(route('careers.track.submit'), [
             'email' => 'real@example.com',
             'reference' => '99999',
-        ])->assertOk()->assertSee('couldn\'t find', false);
+        ])->assertOk()->assertViewHas('lookupFailed', true);
     }
 }

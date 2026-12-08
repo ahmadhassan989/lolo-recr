@@ -41,7 +41,7 @@
                         <a href="{{ route('admin.roles.index') }}" class="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">
                             Cancel
                         </a>
-                        <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+                        <button type="submit" class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-navy">
                             Create Role
                         </button>
                     </div>

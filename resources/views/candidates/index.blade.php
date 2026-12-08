@@ -19,7 +19,7 @@
                 </p>
                 @can('candidates.manage')
                     <a href="{{ route('candidates.create') }}"
-                       class="inline-flex items-center rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
+                       class="inline-flex items-center rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-ink focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
                         New Candidate
                     </a>
                 @endcan
@@ -75,7 +75,7 @@
                 </div>
 
                 <div class="mt-4 flex items-center gap-3">
-                    <button type="submit" class="inline-flex items-center rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+                    <button type="submit" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
                         Apply Filters
                     </button>
                     @if (request()->filled('search') || request()->filled('status') || request()->filled('min_exp'))
@@ -160,11 +160,10 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr>
-                                <td colspan="8" class="px-6 py-4 text-center text-gray-500">
-                                    No candidates match the current filters.
-                                </td>
-                            </tr>
+                            <x-empty-row colspan="8" title="No candidates match the current filters"
+                                hint="Try different filters, or add a candidate manually."
+                                :action="auth()->user()->can('candidates.manage') ? route('candidates.create') : null"
+                                actionLabel="Add candidate" />
                         @endforelse
                     </tbody>
                 </table>

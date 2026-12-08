@@ -21,7 +21,7 @@
                     </div>
                     <div class="flex gap-3">
                         <a href="{{ route('admin.analytics') }}" class="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">Reset</a>
-                        <button class="rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Update</button>
+                        <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">Update</button>
                     </div>
                 </form>
             </div>

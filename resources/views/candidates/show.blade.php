@@ -41,7 +41,7 @@
                 <div class="flex items-center gap-3">
                     @can('candidates.manage')
                         <a href="{{ route('candidates.edit', $candidate) }}"
-                           class="inline-flex items-center rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
+                           class="inline-flex items-center rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow hover:bg-ark-ink focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2">
                             Edit Candidate
                         </a>
                         <form action="{{ route('candidates.destroy', $candidate) }}" method="POST" class="inline-flex items-center">
@@ -71,7 +71,7 @@
                     <h3 class="text-lg font-semibold text-slate-800">Job Offers</h3>
                     @can('offers.manage')
                         <a href="{{ route('job-offers.create', ['candidate_id' => $candidate->id]) }}"
-                           class="inline-flex items-center rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+                           class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
                             New Job Offer
                         </a>
                     @endcan
