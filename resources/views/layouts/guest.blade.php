@@ -17,12 +17,13 @@
     <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-ark-bg">
             <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+                <a href="/" class="flex items-center gap-3">
+                    <img src="{{ asset('brand/arkan-logo.png') }}" alt="Arkan" class="h-16 w-16 object-contain">
+                    <span class="text-xl font-semibold text-ark-navy tracking-tight">{{ config('app.name') }}</span>
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-6 bg-white border border-ark-navy overflow-hidden sm:rounded-lg" style="box-shadow: 4px 4px 0 #25304b;">
                 {{ $slot }}
             </div>
         </div>

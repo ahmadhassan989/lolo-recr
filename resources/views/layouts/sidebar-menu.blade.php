@@ -8,9 +8,9 @@
 
 <div class="flex h-full flex-col bg-white">
     <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-        <a href="{{ route($homeRoute) }}" class="flex items-center gap-2 text-slate-800">
-            <x-application-logo class="h-8 w-auto fill-current text-slate-900" />
-            <span class="text-lg font-semibold">{{ config('app.name', 'Lolo Recruiting') }}</span>
+        <a href="{{ route($homeRoute) }}" class="flex items-center gap-2.5 text-ark-navy">
+            <img src="{{ asset('brand/arkan-logo.png') }}" alt="Arkan" class="h-9 w-9 object-contain">
+            <span class="text-lg font-semibold tracking-tight">{{ config('app.name', 'Lolo Recruiting') }}</span>
         </a>
         @if ($isMobile)
             <button @click="sidebarOpen = false" class="rounded-md p-1.5 text-slate-500 hover:text-slate-800">
@@ -46,7 +46,7 @@
         </div>
 
         @if ($user->hasRole('super_admin') && ! empty($adminItems))
-            <div class="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <div class="mt-6 text-xs font-semibold uppercase tracking-wide text-ark-primary">
                 Admin
             </div>
             <div class="mt-2 space-y-1">
@@ -72,6 +72,10 @@
                 @csrf
                 <button type="submit" class="text-slate-600 hover:text-slate-900">Logout</button>
             </form>
+        </div>
+        <div class="mt-3 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-widest text-ark-primary">
+            <img src="{{ asset('brand/arkan-logo.png') }}" alt="" class="h-3.5 w-3.5 object-contain opacity-70">
+            <span>by Arkan Al-Barq</span>
         </div>
     </div>
 </div>

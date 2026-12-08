@@ -10,15 +10,33 @@ use App\Models\Project;
 use App\Models\ProjectUser;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Curated demo data for client presentations.
- * Run after base seeders: php artisan db:seed --class=DemoDataSeeder
+ * Wipes business tables first so it can run on top of any previous data.
+ * Run: php artisan db:seed --class=DemoDataSeeder
  */
 class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
+        Schema::disableForeignKeyConstraints();
+        foreach ([
+            \App\Models\CandidateLog::class,
+            \App\Models\Attachment::class,
+            \App\Models\Interview::class,
+            \App\Models\Application::class,
+            \App\Models\JobOffer::class,
+            \App\Models\Candidate::class,
+            \App\Models\Job::class,
+            \App\Models\ProjectUser::class,
+            \App\Models\Project::class,
+        ] as $model) {
+            $model::truncate();
+        }
+        Schema::enableForeignKeyConstraints();
+
         $admin = User::where('email', 'super_admin@lolo.test')->first() ?? User::first();
         $hr = User::where('email', 'hr@lolo.test')->first();
         $recruiter = User::where('email', 'recruiter@lolo.test')->first();

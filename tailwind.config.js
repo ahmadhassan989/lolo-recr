@@ -12,7 +12,11 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"Space Grotesk"', 'Alexandria', ...defaultTheme.fontFamily.sans],
+            },
+            boxShadow: {
+                ark: '4px 4px 0 #25304b',
+                'ark-sm': '3px 3px 0 #9ca5c4',
             },
             colors: {
                 ark: {

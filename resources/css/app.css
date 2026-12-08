@@ -1,3 +1,27 @@
+@font-face {
+    font-family: 'Space Grotesk';
+    src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Alexandria';
+    src: url('/fonts/alexandria-arabic.woff2') format('woff2');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Alexandria';
+    src: url('/fonts/alexandria-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF;
+    font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html[lang='ar'] body {
+    font-family: 'Alexandria', ui-sans-serif, system-ui, sans-serif;
+}

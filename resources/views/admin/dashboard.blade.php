@@ -7,7 +7,7 @@
 
     <div class="py-6">
         <div class="max-w-7xl mx-auto space-y-6 sm:px-6 lg:px-8">
-            <div class="rounded-xl bg-white p-4 shadow">
+            <div class="rounded-xl bg-white p-4 shadow-ark-sm">
                 <form method="GET" class="flex flex-col gap-4 sm:flex-row sm:items-end">
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">From</label>
@@ -25,19 +25,19 @@
             </div>
 
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                <div class="rounded-xl bg-white p-6 text-center shadow">
+                <div class="rounded-xl bg-white p-6 text-center shadow-ark-sm">
                     <h3 class="text-sm font-medium text-gray-500">Total Candidates</h3>
                     <p class="mt-2 text-2xl font-bold text-slate-800">{{ $stats['candidates'] }}</p>
                 </div>
-                <div class="rounded-xl bg-white p-6 text-center shadow">
+                <div class="rounded-xl bg-white p-6 text-center shadow-ark-sm">
                     <h3 class="text-sm font-medium text-gray-500">Open Projects</h3>
                     <p class="mt-2 text-2xl font-bold text-slate-800">{{ $stats['open_projects'] }}</p>
                 </div>
-                <div class="rounded-xl bg-white p-6 text-center shadow">
+                <div class="rounded-xl bg-white p-6 text-center shadow-ark-sm">
                     <h3 class="text-sm font-medium text-gray-500">Applications</h3>
                     <p class="mt-2 text-2xl font-bold text-slate-800">{{ $stats['applications'] }}</p>
                 </div>
-                <div class="rounded-xl bg-white p-6 text-center shadow">
+                <div class="rounded-xl bg-white p-6 text-center shadow-ark-sm">
                     <h3 class="text-sm font-medium text-gray-500">Hired</h3>
                     <p class="mt-2 text-2xl font-bold text-slate-800">{{ $stats['hired'] }}</p>
                 </div>
@@ -56,7 +56,7 @@
                 $grandTotal = max(1, (int) $funnel->sum());
             @endphp
 
-            <div class="rounded-xl bg-white p-6 shadow">
+            <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm font-semibold text-slate-800">Pipeline funnel</h3>
                     <a href="{{ route('applications.board') }}" class="text-sm text-slate-600 hover:text-slate-900">Open board →</a>
@@ -76,7 +76,7 @@
             </div>
 
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <div class="rounded-xl bg-white p-6 shadow">
+                <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                     <h3 class="text-sm font-semibold text-slate-800 mb-1">Needs action</h3>
                     <p class="text-xs text-slate-500 mb-4">Applications idle &gt; 7 days</p>
                     <ul class="space-y-3">
@@ -99,7 +99,7 @@
                     </ul>
                 </div>
 
-                <div class="rounded-xl bg-white p-6 shadow">
+                <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-sm font-semibold text-slate-800">Upcoming interviews</h3>
                         <a href="{{ route('interviews.calendar') }}" class="text-xs text-slate-600 hover:text-slate-900">Calendar →</a>
@@ -124,7 +124,7 @@
                     </ul>
                 </div>
 
-                <div class="rounded-xl bg-white p-6 shadow">
+                <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-sm font-semibold text-slate-800">Pending offers</h3>
                         <a href="{{ route('job-offers.index') }}" class="text-xs text-slate-600 hover:text-slate-900">All offers →</a>
@@ -147,7 +147,7 @@
                 </div>
             </div>
 
-            <div class="rounded-xl bg-white p-6 shadow">
+            <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                 <h3 class="text-sm font-semibold text-slate-800 mb-4">Applications — last 12 months</h3>
                 <div class="flex items-end gap-2 h-36">
                     @foreach ($chart as $bar)

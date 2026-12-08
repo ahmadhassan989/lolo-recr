@@ -39,6 +39,7 @@
 <footer class="site-footer">
     <span>&copy; {{ date('Y') }} {{ config('app.name') }}</span>
     <span class="footer-note">{{ __('careers.footer_note') }}</span>
+    <span class="footer-arkan"><img src="{{ asset('brand/arkan-logo.png') }}" alt="Arkan">Powered by Arkan Al-Barq</span>
 </footer>
 </body>
 </html>
