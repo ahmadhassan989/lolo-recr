@@ -46,6 +46,14 @@ class AcademyLearningTest extends TestCase
         return [$course, $user, $enrollment, $l1, $l2, $quiz];
     }
 
+    public function test_student_login_lands_on_learn_portal(): void
+    {
+        $user = $this->userWithRole('student');
+
+        $this->post('/login', ['email' => $user->email, 'password' => 'password'])
+            ->assertRedirect(route('learn.index'));
+    }
+
     public function test_student_sees_their_enrollments(): void
     {
         [$course, $user, $enrollment] = $this->enrolledStudent();

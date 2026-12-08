@@ -31,9 +31,11 @@ class AuthenticatedSessionController extends Controller
         $user = $request->user();
 
         $homeRoute = match (true) {
+            $user->hasRole('student') => 'learn.index',
             $user->can('projects.view') => 'projects.index',
             $user->can('candidates.view') => 'candidates.index',
-            default => 'applications.index',
+            $user->can('applications.view') => 'applications.index',
+            default => 'learn.index',
         };
 
         return redirect()->intended(route($homeRoute, absolute: false));
