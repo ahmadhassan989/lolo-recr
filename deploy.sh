@@ -26,8 +26,8 @@ tar -czf /tmp/deploy.tgz $FILES public/build
 echo "==> Uploading to $SSH"
 scp /tmp/deploy.tgz "$SSH:tmp_deploy/deploy.tgz"
 
-echo "==> Extracting + clearing caches"
-ssh "$SSH" "cd $APP && tar -xzf ~/tmp_deploy/deploy.tgz && php artisan view:clear && php artisan config:clear && php artisan route:clear && php artisan cache:clear"
+echo "==> Extracting + migrating + clearing caches"
+ssh "$SSH" "cd $APP && tar -xzf ~/tmp_deploy/deploy.tgz && php artisan migrate --force && php artisan view:clear && php artisan config:clear && php artisan route:clear && php artisan cache:clear"
 
 git rev-parse HEAD > "$REF"
 echo "==> Deployed $(git rev-parse --short HEAD) (base was $BASE)"

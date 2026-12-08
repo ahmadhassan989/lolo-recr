@@ -29,6 +29,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'jobs.manage',
             'academy.view',
             'academy.manage',
+            'instructor.portal',
         ];
 
         foreach ($permissions as $permission) {
@@ -67,6 +68,7 @@ class RolesAndPermissionsSeeder extends Seeder
             Role::findOrCreate($role, 'web')->syncPermissions($rolePermissionList);
         }
 
+        Role::findOrCreate('instructor', 'web')->syncPermissions(['instructor.portal']);
         Role::findOrCreate('student', 'web');
     }
 }

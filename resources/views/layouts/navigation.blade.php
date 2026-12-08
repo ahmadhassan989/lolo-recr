@@ -1,6 +1,7 @@
 @php
     $homeRoute = match (true) {
         Auth::user()->hasRole('student') => 'learn.index',
+        Auth::user()->hasRole('instructor') => 'instructor.dashboard',
         Auth::user()->can('projects.view') => 'projects.index',
         Auth::user()->can('candidates.view') => 'candidates.index',
         default => 'applications.index',

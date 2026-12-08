@@ -361,6 +361,16 @@ class DemoDataSeeder extends Seeder
             ]),
         ]);
 
+        // Demo instructor account (login: instructor@lolo.test / password)
+        // Owns the first two courses — full self-service via /instructor.
+        $instructorUser = User::firstOrCreate(
+            ['email' => 'instructor@lolo.test'],
+            ['name' => 'Eng. Sami Dajani', 'password' => bcrypt('password'), 'email_verified_at' => now()]
+        );
+        $instructorUser->assignRole('instructor');
+        $courses[0]->update(['instructor_id' => $instructorUser->id]);
+        $courses[1]->update(['instructor_id' => $instructorUser->id]);
+
         // Demo student account (login: student@lolo.test / password)
         \Spatie\Permission\Models\Role::findOrCreate('student', 'web');
         $studentUser = User::firstOrCreate(

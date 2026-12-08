@@ -17,6 +17,7 @@ class CourseController extends Controller
     public function index(Request $request): View
     {
         $courses = Course::query()
+            ->when(! $request->user()->can('academy.manage'), fn ($q) => $q->where('instructor_id', $request->user()->id))
             ->withCount(['lessons', 'enrollments'])
             ->when($request->filled('track'), fn ($q) => $q->where('track', $request->track))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
@@ -24,34 +25,54 @@ class CourseController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.academy.courses.index', ['courses' => $courses, 'filters' => $request->only('track', 'status')]);
+        return view('admin.academy.courses.index', $this->ctx() + ['courses' => $courses, 'filters' => $request->only('track', 'status')]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('admin.academy.courses.form', ['course' => new Course]);
+        return view('admin.academy.courses.form', $this->ctx() + [
+            'course' => new Course,
+            'instructors' => $this->instructors($request),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
-        $course = Course::create($this->validated($request) + ['created_by' => Auth::id()]);
+        $data = $this->validated($request);
+        if (! $request->user()->can('academy.manage')) {
+            $data['instructor_id'] = $request->user()->id;
+            $data['status'] = 'draft';
+            $data['instructor_name'] = $data['instructor_name'] ?? $request->user()->name;
+        }
+
+        $course = Course::create($data + ['created_by' => Auth::id()]);
         if ($request->hasFile('cover')) {
             $course->update(['cover_path' => $request->file('cover')->store('course-covers', 'public')]);
         }
 
-        return redirect()->route('admin.courses.edit', $course)->with('success', 'Course created — now add lessons.');
+        return redirect()->route($this->ctxName().'.courses.edit', $course)->with('success', 'Course created — now add lessons.');
     }
 
     public function edit(Course $course): View
     {
+        $this->authorizeCourse($course);
         $course->load(['lessons', 'quizzes.questions', 'sessions.attendance', 'cohorts']);
 
-        return view('admin.academy.courses.form', compact('course'));
+        return view('admin.academy.courses.form', $this->ctx() + compact('course') + [
+            'instructors' => $this->instructors(request()),
+        ]);
     }
 
     public function update(Request $request, Course $course): RedirectResponse
     {
-        $course->update($this->validated($request, $course));
+        $this->authorizeCourse($course);
+        $data = $this->validated($request, $course);
+        if (! $request->user()->can('academy.manage')) {
+            unset($data['status']);
+            $data['instructor_id'] = $request->user()->id;
+        }
+
+        $course->update($data);
         if ($request->hasFile('cover')) {
             $course->update(['cover_path' => $request->file('cover')->store('course-covers', 'public')]);
         }
@@ -61,15 +82,17 @@ class CourseController extends Controller
 
     public function destroy(Course $course): RedirectResponse
     {
+        $this->authorizeCourse($course);
         $course->delete();
 
-        return redirect()->route('admin.courses.index')->with('success', 'Course deleted.');
+        return redirect()->route($this->ctxName().'.courses.index')->with('success', 'Course deleted.');
     }
 
     // ---- Lessons ----
 
     public function storeLesson(Request $request, Course $course): RedirectResponse
     {
+        $this->authorizeCourse($course);
         $data = $request->validate([
             'title_ar' => ['required', 'string', 'max:255'],
             'title_en' => ['nullable', 'string', 'max:255'],
@@ -91,6 +114,7 @@ class CourseController extends Controller
 
     public function updateLesson(Request $request, Course $course, Lesson $lesson): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($lesson->course_id !== $course->id, 404);
 
         $lesson->update($request->validate([
@@ -110,6 +134,7 @@ class CourseController extends Controller
 
     public function destroyLesson(Course $course, Lesson $lesson): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($lesson->course_id !== $course->id, 404);
         $lesson->delete();
 
@@ -120,6 +145,7 @@ class CourseController extends Controller
 
     public function storeQuiz(Request $request, Course $course): RedirectResponse
     {
+        $this->authorizeCourse($course);
         $data = $request->validate([
             'title_ar' => ['required', 'string', 'max:255'],
             'title_en' => ['nullable', 'string', 'max:255'],
@@ -149,6 +175,7 @@ class CourseController extends Controller
 
     public function updateQuiz(Request $request, Course $course, Quiz $quiz): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($quiz->course_id !== $course->id, 404);
 
         $data = $request->validate([
@@ -181,6 +208,7 @@ class CourseController extends Controller
 
     public function destroyQuiz(Course $course, Quiz $quiz): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($quiz->course_id !== $course->id, 404);
         $quiz->delete();
 
@@ -191,6 +219,7 @@ class CourseController extends Controller
 
     public function storeSession(Request $request, Course $course): RedirectResponse
     {
+        $this->authorizeCourse($course);
         $session = $course->sessions()->create($this->validatedSession($request));
 
         // Invite every active student — email with .ics attachment
@@ -205,6 +234,7 @@ class CourseController extends Controller
 
     public function updateSession(Request $request, Course $course, \App\Models\CourseSession $session): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($session->course_id !== $course->id, 404);
         $session->update($this->validatedSession($request));
 
@@ -213,6 +243,7 @@ class CourseController extends Controller
 
     public function destroySession(Course $course, \App\Models\CourseSession $session): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($session->course_id !== $course->id, 404);
         $session->delete();
 
@@ -221,6 +252,7 @@ class CourseController extends Controller
 
     public function roster(Course $course, \App\Models\CourseSession $session): View
     {
+        $this->authorizeCourse($course);
         abort_if($session->course_id !== $course->id, 404);
 
         $enrollments = $course->enrollments()
@@ -230,11 +262,12 @@ class CourseController extends Controller
 
         $attendance = $session->attendance()->get()->keyBy('enrollment_id');
 
-        return view('admin.academy.sessions.roster', compact('course', 'session', 'enrollments', 'attendance'));
+        return view('admin.academy.sessions.roster', $this->ctx() + compact('course', 'session', 'enrollments', 'attendance'));
     }
 
     public function markAttendance(Request $request, Course $course, \App\Models\CourseSession $session): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($session->course_id !== $course->id, 404);
 
         $attendedIds = collect($request->input('attended', []))->map(fn ($id) => (int) $id);
@@ -258,6 +291,7 @@ class CourseController extends Controller
 
     public function storeCohort(Request $request, Course $course): RedirectResponse
     {
+        $this->authorizeCourse($course);
         $course->cohorts()->create($this->validatedCohort($request));
 
         return back()->with('success', 'Cohort added.');
@@ -265,6 +299,7 @@ class CourseController extends Controller
 
     public function updateCohort(Request $request, Course $course, \App\Models\CourseCohort $cohort): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($cohort->course_id !== $course->id, 404);
         $cohort->update($this->validatedCohort($request));
 
@@ -273,6 +308,7 @@ class CourseController extends Controller
 
     public function destroyCohort(Course $course, \App\Models\CourseCohort $cohort): RedirectResponse
     {
+        $this->authorizeCourse($course);
         abort_if($cohort->course_id !== $course->id, 404);
         $cohort->delete();
 
@@ -340,10 +376,33 @@ class CourseController extends Controller
             'outcomes_en' => ['nullable', 'string'],
             'skills' => ['nullable', 'string', 'max:500'],
             'instructor_name' => ['nullable', 'string', 'max:255'],
+            'instructor_id' => ['nullable', 'integer', 'exists:users,id'],
             'duration_weeks' => ['nullable', 'integer', 'min:1', 'max:104'],
             'price' => ['nullable', 'numeric', 'min:0'],
-            'status' => ['required', 'in:draft,published,archived'],
+            'status' => [$request->user()->can('academy.manage') ? 'required' : 'nullable', 'in:draft,published,archived'],
             'cover' => ['nullable', 'image', 'max:2048'],
         ]);
+    }
+
+    protected function authorizeCourse(Course $course): void
+    {
+        abort_unless(Auth::user()->can('academy.manage') || $course->instructor_id === Auth::id(), 403);
+    }
+
+    protected function instructors(Request $request)
+    {
+        return $request->user()->can('academy.manage')
+            ? \App\Models\User::role('instructor')->orderBy('name')->get(['id', 'name'])
+            : collect();
+    }
+
+    protected function ctxName(): string
+    {
+        return request()->routeIs('instructor.*') ? 'instructor' : 'admin';
+    }
+
+    protected function ctx(): array
+    {
+        return ['ctx' => $this->ctxName()];
     }
 }

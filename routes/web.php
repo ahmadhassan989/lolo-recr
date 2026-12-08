@@ -146,6 +146,36 @@ Route::middleware(['auth', 'locale'])->group(function () {
         Route::post('enrollments/{enrollment}/certify', [EnrollmentController::class, 'certify'])->name('enrollments.certify');
     });
 
+    // Instructor portal — external instructor manages own courses (draft → admin publishes)
+    Route::middleware('can:instructor.portal')->prefix('instructor')->name('instructor.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Instructor\DashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('courses', [CourseController::class, 'index'])->name('courses.index');
+        Route::get('courses/create', [CourseController::class, 'create'])->name('courses.create');
+        Route::post('courses', [CourseController::class, 'store'])->name('courses.store');
+        Route::get('courses/{course}/edit', [CourseController::class, 'edit'])->name('courses.edit');
+        Route::put('courses/{course}', [CourseController::class, 'update'])->name('courses.update');
+        Route::delete('courses/{course}', [CourseController::class, 'destroy'])->name('courses.destroy');
+        Route::post('courses/{course}/lessons', [CourseController::class, 'storeLesson'])->name('courses.lessons.store');
+        Route::put('courses/{course}/lessons/{lesson}', [CourseController::class, 'updateLesson'])->name('courses.lessons.update');
+        Route::delete('courses/{course}/lessons/{lesson}', [CourseController::class, 'destroyLesson'])->name('courses.lessons.destroy');
+        Route::post('courses/{course}/quizzes', [CourseController::class, 'storeQuiz'])->name('courses.quizzes.store');
+        Route::put('courses/{course}/quizzes/{quiz}', [CourseController::class, 'updateQuiz'])->name('courses.quizzes.update');
+        Route::delete('courses/{course}/quizzes/{quiz}', [CourseController::class, 'destroyQuiz'])->name('courses.quizzes.destroy');
+        Route::post('courses/{course}/cohorts', [CourseController::class, 'storeCohort'])->name('courses.cohorts.store');
+        Route::put('courses/{course}/cohorts/{cohort}', [CourseController::class, 'updateCohort'])->name('courses.cohorts.update');
+        Route::delete('courses/{course}/cohorts/{cohort}', [CourseController::class, 'destroyCohort'])->name('courses.cohorts.destroy');
+        Route::post('courses/{course}/sessions', [CourseController::class, 'storeSession'])->name('courses.sessions.store');
+        Route::put('courses/{course}/sessions/{session}', [CourseController::class, 'updateSession'])->name('courses.sessions.update');
+        Route::delete('courses/{course}/sessions/{session}', [CourseController::class, 'destroySession'])->name('courses.sessions.destroy');
+        Route::get('courses/{course}/sessions/{session}/roster', [CourseController::class, 'roster'])->name('courses.sessions.roster');
+        Route::post('courses/{course}/sessions/{session}/attendance', [CourseController::class, 'markAttendance'])->name('courses.sessions.attendance');
+
+        Route::get('enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
+        Route::get('enrollments/{enrollment}', [EnrollmentController::class, 'show'])->name('enrollments.show');
+        Route::post('enrollments/{enrollment}/certify', [EnrollmentController::class, 'certify'])->name('enrollments.certify');
+    });
+
     Route::get('job-offers', [JobOfferController::class, 'index'])
         ->middleware('can:offers.view')
         ->name('job-offers.index');

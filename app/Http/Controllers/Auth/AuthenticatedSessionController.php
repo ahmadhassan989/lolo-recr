@@ -32,6 +32,7 @@ class AuthenticatedSessionController extends Controller
 
         $homeRoute = match (true) {
             $user->hasRole('student') => 'learn.index',
+            $user->hasRole('instructor') => 'instructor.dashboard',
             $user->can('projects.view') => 'projects.index',
             $user->can('candidates.view') => 'candidates.index',
             $user->can('applications.view') => 'applications.index',

@@ -17,7 +17,7 @@ class Course extends Model
     protected $fillable = [
         'title_ar', 'title_en', 'slug', 'track', 'level', 'summary_ar', 'summary_en',
         'description_ar', 'description_en', 'outcomes_ar', 'outcomes_en',
-        'skills', 'cover_path', 'instructor_name', 'duration_weeks', 'price',
+        'skills', 'cover_path', 'instructor_name', 'instructor_id', 'duration_weeks', 'price',
         'status', 'created_by',
     ];
 
@@ -88,6 +88,11 @@ class Course extends Model
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function instructor()
+    {
+        return $this->belongsTo(User::class, 'instructor_id');
     }
 
     public function getRouteKeyName(): string

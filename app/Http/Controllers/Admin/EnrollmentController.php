@@ -21,6 +21,7 @@ class EnrollmentController extends Controller
     {
         $enrollments = Enrollment::query()
             ->with(['candidate', 'course'])
+            ->when(! $request->user()->can('academy.manage'), fn ($q) => $q->whereHas('course', fn ($c) => $c->where('instructor_id', $request->user()->id)))
             ->when($request->filled('course_id'), fn ($q) => $q->where('course_id', $request->course_id))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
             ->when($request->filled('q'), function ($q) use ($request) {
@@ -34,17 +35,20 @@ class EnrollmentController extends Controller
             ->withQueryString();
 
         return view('admin.academy.enrollments.index', [
+            'ctx' => $this->ctxName(),
             'enrollments' => $enrollments,
-            'courses' => Course::orderBy('title_ar')->get(['id', 'title_ar', 'title_en']),
+            'courses' => Course::when(! $request->user()->can('academy.manage'), fn ($q) => $q->where('instructor_id', $request->user()->id))
+                ->orderBy('title_ar')->get(['id', 'title_ar', 'title_en']),
             'filters' => $request->only('course_id', 'status', 'q'),
         ]);
     }
 
     public function show(Enrollment $enrollment): View
     {
+        $this->authorizeEnrollment($enrollment);
         $enrollment->load(['candidate', 'course.lessons', 'course.quizzes', 'course.sessions', 'cohort', 'lessonProgress', 'quizAttempts', 'sessionAttendance']);
 
-        return view('admin.academy.enrollments.show', compact('enrollment'));
+        return view('admin.academy.enrollments.show', ['ctx' => $this->ctxName()] + compact('enrollment'));
     }
 
     /**
@@ -134,6 +138,8 @@ class EnrollmentController extends Controller
 
     public function certify(Enrollment $enrollment): RedirectResponse
     {
+        $this->authorizeEnrollment($enrollment);
+
         if (! $enrollment->certify(Auth::id())) {
             return back()->with('error', 'Student has not completed all lessons and quizzes yet.');
         }
@@ -145,5 +151,15 @@ class EnrollmentController extends Controller
         }
 
         return back()->with('success', 'Certified — graduate is now in the talent pool as placement ready.');
+    }
+
+    protected function authorizeEnrollment(Enrollment $enrollment): void
+    {
+        abort_unless(Auth::user()->can('academy.manage') || $enrollment->course->instructor_id === Auth::id(), 403);
+    }
+
+    protected function ctxName(): string
+    {
+        return request()->routeIs('instructor.*') ? 'instructor' : 'admin';
     }
 }
