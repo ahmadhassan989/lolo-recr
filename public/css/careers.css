@@ -187,3 +187,7 @@ a{color:inherit;text-decoration:none}
 [dir=rtl] .filter-clear{direction:ltr}
 [dir=rtl] .badge{letter-spacing:0}
 [dir=rtl] .nav-cta{letter-spacing:0}
+
+/* Flip arrows in RTL */
+.flip-rtl{display:inline-block}
+[dir=rtl] .flip-rtl{transform:scaleX(-1)}

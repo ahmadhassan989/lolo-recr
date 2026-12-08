@@ -8,14 +8,15 @@ use Illuminate\Support\Str;
 
 class Course extends Model
 {
-    use HasFactory;
+    use Concerns\HasLocalizedFields, HasFactory;
 
     public const STATUSES = ['draft', 'published', 'archived'];
 
     public const TRACKS = ['development', 'marketing', 'sales', 'general'];
 
     protected $fillable = [
-        'title', 'slug', 'track', 'level', 'summary', 'description', 'outcomes',
+        'title_ar', 'title_en', 'slug', 'track', 'level', 'summary_ar', 'summary_en',
+        'description_ar', 'description_en', 'outcomes_ar', 'outcomes_en',
         'skills', 'cover_path', 'instructor_name', 'duration_weeks', 'price',
         'status', 'created_by',
     ];
@@ -24,11 +25,31 @@ class Course extends Model
         'price' => 'decimal:2',
     ];
 
+    public function getTitleAttribute(): ?string
+    {
+        return $this->loc('title');
+    }
+
+    public function getSummaryAttribute(): ?string
+    {
+        return $this->loc('summary');
+    }
+
+    public function getDescriptionAttribute(): ?string
+    {
+        return $this->loc('description');
+    }
+
+    public function getOutcomesAttribute(): ?string
+    {
+        return $this->loc('outcomes');
+    }
+
     protected static function booted(): void
     {
         static::creating(function (Course $course) {
             if (empty($course->slug)) {
-                $base = Str::slug($course->title) ?: 'course';
+                $base = Str::slug($course->title_en ?: $course->title_ar) ?: 'course';
                 $slug = $base;
                 $i = 1;
                 while (static::where('slug', $slug)->exists()) {

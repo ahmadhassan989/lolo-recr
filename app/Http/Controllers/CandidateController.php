@@ -64,9 +64,9 @@ class CandidateController extends Controller
             ->withQueryString();
 
         $filterProjects = Project::query()
-            ->orderBy('title')
+            ->orderBy('title_ar')
             ->when($projectIds, fn ($query) => $query->whereIn('id', $projectIds->all()))
-            ->get(['id', 'title']);
+            ->get(['id', 'title_ar', 'title_en']);
 
         return view('candidates.index', compact('candidates', 'filterProjects'));
     }
@@ -140,7 +140,7 @@ class CandidateController extends Controller
             'jobOffers.creator',
         ]);
 
-        $projects = Project::orderBy('title')->get(['id', 'title']);
+        $projects = Project::orderBy('title')->get(['id', 'title_ar', 'title_en']);
         $allTags = Tag::orderBy('name')->get(['id', 'name']);
 
         return view('candidates.show', compact('candidate', 'projects', 'allTags'));

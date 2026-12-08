@@ -25,23 +25,23 @@ class AdminAcademyTest extends TestCase
         $hr = $this->userWithRole('hr');
 
         $this->actingAs($hr)->post(route('admin.courses.store'), [
-            'title' => 'Sales Basics', 'track' => 'sales', 'level' => 'beginner',
+            'title_ar' => 'Sales Basics', 'title_en' => 'Sales Basics', 'track' => 'sales', 'level' => 'beginner',
             'status' => 'published', 'duration_weeks' => 4, 'price' => 0,
         ])->assertRedirect();
 
-        $course = Course::where('title', 'Sales Basics')->firstOrFail();
+        $course = Course::where('title_ar', 'Sales Basics')->firstOrFail();
         $this->assertSame('sales-basics', $course->slug);
 
         $this->actingAs($hr)->post(route('admin.courses.lessons.store', $course), [
-            'title' => 'Intro', 'type' => 'video', 'duration_minutes' => 15,
+            'title_ar' => 'Intro', 'title_en' => 'Intro', 'type' => 'video', 'duration_minutes' => 15,
         ]);
         $this->assertSame(1, $course->lessons()->count());
 
         $this->actingAs($hr)->post(route('admin.courses.quizzes.store', $course), [
-            'title' => 'Final', 'pass_score' => 70,
+            'title_ar' => 'Final', 'title_en' => 'Final', 'pass_score' => 70,
             'questions' => [
-                ['question' => 'Q1', 'options' => ['a', 'b'], 'correct_option' => 1],
-                ['question' => 'Q2', 'options' => ['x', 'y'], 'correct_option' => 0],
+                ['question_ar' => 'Q1', 'question_en' => 'Q1', 'options_ar' => ['a', 'b'], 'correct_option' => 1],
+                ['question_ar' => 'Q2', 'question_en' => 'Q2', 'options_ar' => ['x', 'y'], 'correct_option' => 0],
             ],
         ]);
         $this->assertSame(2, $course->quizzes()->first()->questions()->count());
@@ -51,7 +51,7 @@ class AdminAcademyTest extends TestCase
     {
         \Illuminate\Support\Facades\Notification::fake();
         $hr = $this->userWithRole('hr');
-        $course = Course::create(['title' => 'C', 'track' => 'sales', 'status' => 'published']);
+        $course = Course::create(['title_ar' => 'C', 'title_en' => 'C', 'track' => 'sales', 'status' => 'published']);
         $candidate = Candidate::factory()->create(['email' => 'newstudent@test.com']);
         $enrollment = Enrollment::create(['candidate_id' => $candidate->id, 'course_id' => $course->id, 'status' => 'applied']);
 
@@ -74,7 +74,7 @@ class AdminAcademyTest extends TestCase
     {
         $hr = $this->userWithRole('hr');
         $existing = $this->userWithRole('student');
-        $course = Course::create(['title' => 'C', 'track' => 'sales', 'status' => 'published']);
+        $course = Course::create(['title_ar' => 'C', 'title_en' => 'C', 'track' => 'sales', 'status' => 'published']);
         $candidate = Candidate::factory()->create(['email' => strtolower($existing->email)]);
         $enrollment = Enrollment::create(['candidate_id' => $candidate->id, 'course_id' => $course->id, 'status' => 'applied']);
 
@@ -87,8 +87,8 @@ class AdminAcademyTest extends TestCase
     public function test_drop_and_certify_guards(): void
     {
         $hr = $this->userWithRole('hr');
-        $course = Course::create(['title' => 'C', 'track' => 'sales', 'status' => 'published']);
-        $course->lessons()->create(['title' => 'L', 'type' => 'text', 'position' => 1]);
+        $course = Course::create(['title_ar' => 'C', 'title_en' => 'C', 'track' => 'sales', 'status' => 'published']);
+        $course->lessons()->create(['title_ar' => 'L', 'title_en' => 'L', 'type' => 'text', 'position' => 1]);
         $candidate = Candidate::factory()->create();
         $enrollment = Enrollment::create(['candidate_id' => $candidate->id, 'course_id' => $course->id, 'status' => 'in_progress']);
 

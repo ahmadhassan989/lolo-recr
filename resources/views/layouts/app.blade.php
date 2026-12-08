@@ -18,7 +18,7 @@
         <div class="min-h-screen bg-gray-100">
             @include('layouts.navigation')
 
-            <div class="lg:ml-64">
+            <div class="lg:ms-64">
                 <div class="sticky top-0 z-20 border-b border-slate-200 bg-white shadow-sm lg:hidden">
                     <div class="flex items-center justify-between px-4 py-3">
                         <button @click="sidebarOpen = true" class="rounded-md border border-slate-200 p-2 text-slate-600">

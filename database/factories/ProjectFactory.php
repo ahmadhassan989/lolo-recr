@@ -18,10 +18,13 @@ class ProjectFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->jobTitle(),
+            'title_ar' => fake()->jobTitle(),
+            'title_en' => fake()->jobTitle(),
             'department' => fake()->randomElement(['Engineering', 'Marketing', 'Sales', 'Operations', 'Human Resources']),
-            'location' => fake()->city(),
-            'description' => fake()->paragraph(3),
+            'location_ar' => fake()->city(),
+            'location_en' => fake()->city(),
+            'description_ar' => fake()->paragraph(3),
+            'description_en' => fake()->paragraph(3),
             'status' => fake()->randomElement(['open', 'closed']),
             'created_by' => User::factory(),
         ];

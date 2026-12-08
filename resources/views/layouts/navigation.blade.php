@@ -34,7 +34,7 @@
     <div class="fixed inset-0 z-40 flex lg:hidden" x-show="sidebarOpen" x-cloak>
         <div class="fixed inset-0 bg-slate-900/60" @click="sidebarOpen = false"></div>
 
-        <div class="relative ml-0 flex w-64 flex-1">
+        <div class="relative ms-0 flex w-64 flex-1">
             @include('layouts.sidebar-menu', [
                 'homeRoute' => $homeRoute,
                 'navItems' => $navItems,
@@ -45,7 +45,7 @@
     </div>
 
     <!-- Desktop sidebar -->
-    <aside class="hidden h-full w-64 flex-1 border-r border-slate-200 bg-white lg:flex">
+    <aside class="hidden h-full w-64 flex-1 border-e border-slate-200 bg-white lg:flex">
         @include('layouts.sidebar-menu', [
             'homeRoute' => $homeRoute,
             'navItems' => $navItems,

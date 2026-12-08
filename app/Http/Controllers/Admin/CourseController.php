@@ -71,9 +71,11 @@ class CourseController extends Controller
     public function storeLesson(Request $request, Course $course): RedirectResponse
     {
         $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'type' => ['required', 'in:video,text,file'],
-            'content' => ['nullable', 'string'],
+            'content_ar' => ['nullable', 'string'],
+            'content_en' => ['nullable', 'string'],
             'video_url' => ['nullable', 'url', 'max:500'],
             'duration_minutes' => ['nullable', 'integer', 'min:1', 'max:600'],
             'position' => ['nullable', 'integer', 'min:0'],
@@ -92,9 +94,11 @@ class CourseController extends Controller
         abort_if($lesson->course_id !== $course->id, 404);
 
         $lesson->update($request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'type' => ['required', 'in:video,text,file'],
-            'content' => ['nullable', 'string'],
+            'content_ar' => ['nullable', 'string'],
+            'content_en' => ['nullable', 'string'],
             'video_url' => ['nullable', 'url', 'max:500'],
             'duration_minutes' => ['nullable', 'integer', 'min:1', 'max:600'],
             'position' => ['nullable', 'integer', 'min:0'],
@@ -117,18 +121,23 @@ class CourseController extends Controller
     public function storeQuiz(Request $request, Course $course): RedirectResponse
     {
         $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'pass_score' => ['required', 'integer', 'min:1', 'max:100'],
             'lesson_id' => ['nullable', 'exists:lessons,id'],
             'questions' => ['required', 'array', 'min:1'],
-            'questions.*.question' => ['required', 'string'],
-            'questions.*.options' => ['required', 'array', 'min:2'],
-            'questions.*.options.*' => ['required', 'string'],
+            'questions.*.question_ar' => ['required', 'string'],
+            'questions.*.question_en' => ['nullable', 'string'],
+            'questions.*.options_ar' => ['required', 'array', 'min:2'],
+            'questions.*.options_ar.*' => ['required', 'string'],
+            'questions.*.options_en' => ['nullable', 'array'],
+            'questions.*.options_en.*' => ['nullable', 'string'],
             'questions.*.correct_option' => ['required', 'integer', 'min:0'],
         ]);
 
         $quiz = $course->quizzes()->create([
-            'title' => $data['title'],
+            'title_ar' => $data['title_ar'],
+            'title_en' => $data['title_en'] ?? null,
             'pass_score' => $data['pass_score'],
             'lesson_id' => $data['lesson_id'] ?? null,
         ]);
@@ -143,18 +152,23 @@ class CourseController extends Controller
         abort_if($quiz->course_id !== $course->id, 404);
 
         $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'pass_score' => ['required', 'integer', 'min:1', 'max:100'],
             'lesson_id' => ['nullable', 'exists:lessons,id'],
             'questions' => ['required', 'array', 'min:1'],
-            'questions.*.question' => ['required', 'string'],
-            'questions.*.options' => ['required', 'array', 'min:2'],
-            'questions.*.options.*' => ['required', 'string'],
+            'questions.*.question_ar' => ['required', 'string'],
+            'questions.*.question_en' => ['nullable', 'string'],
+            'questions.*.options_ar' => ['required', 'array', 'min:2'],
+            'questions.*.options_ar.*' => ['required', 'string'],
+            'questions.*.options_en' => ['nullable', 'array'],
+            'questions.*.options_en.*' => ['nullable', 'string'],
             'questions.*.correct_option' => ['required', 'integer', 'min:0'],
         ]);
 
         $quiz->update([
-            'title' => $data['title'],
+            'title_ar' => $data['title_ar'],
+            'title_en' => $data['title_en'] ?? null,
             'pass_score' => $data['pass_score'],
             'lesson_id' => $data['lesson_id'] ?? null,
         ]);
@@ -268,7 +282,8 @@ class CourseController extends Controller
     protected function validatedCohort(Request $request): array
     {
         return $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name_ar' => ['required', 'string', 'max:255'],
+            'name_en' => ['nullable', 'string', 'max:255'],
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
             'capacity' => ['nullable', 'integer', 'min:1', 'max:1000'],
@@ -278,10 +293,12 @@ class CourseController extends Controller
     protected function validatedSession(Request $request): array
     {
         return $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'session_at' => ['required', 'date'],
             'duration_minutes' => ['nullable', 'integer', 'min:15', 'max:600'],
-            'location' => ['nullable', 'string', 'max:255'],
+            'location_ar' => ['nullable', 'string', 'max:255'],
+            'location_en' => ['nullable', 'string', 'max:255'],
             'meeting_url' => ['nullable', 'url', 'max:500'],
             'instructor' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string'],
@@ -291,15 +308,18 @@ class CourseController extends Controller
     protected function syncQuestions(Quiz $quiz, array $questions): void
     {
         foreach ($questions as $i => $q) {
-            $options = array_values(array_filter($q['options'], fn ($o) => trim((string) $o) !== ''));
-            if (count($options) < 2) {
+            $optionsAr = array_values(array_filter($q['options_ar'], fn ($o) => trim((string) $o) !== ''));
+            if (count($optionsAr) < 2) {
                 continue;
             }
+            $optionsEn = collect($q['options_en'] ?? [])->map(fn ($o) => trim((string) $o))->all();
             QuizQuestion::create([
                 'quiz_id' => $quiz->id,
-                'question' => $q['question'],
-                'options' => $options,
-                'correct_option' => min((int) $q['correct_option'], count($options) - 1),
+                'question_ar' => $q['question_ar'],
+                'question_en' => $q['question_en'] ?? null,
+                'options_ar' => $optionsAr,
+                'options_en' => array_filter($optionsEn) ? $optionsEn : null,
+                'correct_option' => min((int) $q['correct_option'], count($optionsAr) - 1),
                 'position' => $i + 1,
             ]);
         }
@@ -308,12 +328,16 @@ class CourseController extends Controller
     protected function validated(Request $request, ?Course $course = null): array
     {
         return $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'track' => ['required', 'in:development,marketing,sales,general'],
             'level' => ['required', 'in:beginner,intermediate,advanced'],
-            'summary' => ['nullable', 'string', 'max:300'],
-            'description' => ['nullable', 'string'],
-            'outcomes' => ['nullable', 'string'],
+            'summary_ar' => ['nullable', 'string', 'max:300'],
+            'summary_en' => ['nullable', 'string', 'max:300'],
+            'description_ar' => ['nullable', 'string'],
+            'description_en' => ['nullable', 'string'],
+            'outcomes_ar' => ['nullable', 'string'],
+            'outcomes_en' => ['nullable', 'string'],
             'skills' => ['nullable', 'string', 'max:500'],
             'instructor_name' => ['nullable', 'string', 'max:255'],
             'duration_weeks' => ['nullable', 'integer', 'min:1', 'max:104'],

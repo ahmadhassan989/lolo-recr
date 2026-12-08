@@ -50,9 +50,18 @@ class DemoDataSeeder extends Seeder
         $recruiter = User::where('email', 'recruiter@lolo.test')->first();
 
         $projects = collect([
-            ['title' => 'Amman Tech Hub — Engineering Expansion', 'department' => 'Engineering', 'location' => 'Amman', 'team_lead_id' => $hr?->id],
-            ['title' => 'Retail Group — Sales & Marketing 2026', 'department' => 'Sales', 'location' => 'Dubai', 'team_lead_id' => $hr?->id],
-            ['title' => 'Fintech Startup — Product Launch', 'department' => 'Product', 'location' => 'Remote', 'team_lead_id' => $admin->id],
+            [
+                'title_ar' => 'مركز عمّان التقني — توسعة الفريق الهندسي', 'title_en' => 'Amman Tech Hub — Engineering Expansion',
+                'department' => 'Engineering', 'location_ar' => 'عمّان', 'location_en' => 'Amman', 'team_lead_id' => $hr?->id,
+            ],
+            [
+                'title_ar' => 'مجموعة تجزئة — مبيعات وتسويق 2026', 'title_en' => 'Retail Group — Sales & Marketing 2026',
+                'department' => 'Sales', 'location_ar' => 'دبي', 'location_en' => 'Dubai', 'team_lead_id' => $hr?->id,
+            ],
+            [
+                'title_ar' => 'شركة فينتك ناشئة — إطلاق المنتج', 'title_en' => 'Fintech Startup — Product Launch',
+                'department' => 'Product', 'location_ar' => 'عن بُعد', 'location_en' => 'Remote', 'team_lead_id' => $admin->id,
+            ],
         ])->map(fn ($p) => Project::factory()->create($p + ['status' => 'open', 'created_by' => $admin->id]));
 
         if ($recruiter) {
@@ -65,64 +74,80 @@ class DemoDataSeeder extends Seeder
 
         $jobs = collect([
             [
-                'project' => 0, 'title' => 'Senior Laravel Developer', 'department' => 'Engineering',
-                'location' => 'Amman — Hybrid', 'employment_type' => 'full_time',
+                'project' => 0, 'department' => 'Engineering', 'employment_type' => 'full_time',
+                'title_ar' => 'مطوّر Laravel أول', 'title_en' => 'Senior Laravel Developer',
+                'location_ar' => 'عمّان — هجين', 'location_en' => 'Amman — Hybrid',
                 'salary_range' => '2,200–3,000 JOD',
                 'skills' => 'PHP, Laravel, MySQL, Redis, Docker, REST',
-                'description' => "Own our recruitment platform's backend: APIs, integrations and reporting.\n\nYou'll work with a small senior team shipping features weekly.",
-                'requirements' => "5+ years PHP/Laravel\nStrong MySQL and query optimization\nExperience with queues, events and caching\nFamiliarity with AI integrations is a plus",
+                'description_ar' => "قيّد على تطوير باك إند منصة التوظيف: الواجهات البرمجية، التكاملات والتقارير.\n\nستعمل مع فريق صغير من كبار المطورين يطلقون ميزات أسبوعياً.",
+                'description_en' => "Own our recruitment platform's backend: APIs, integrations and reporting.\n\nYou'll work with a small senior team shipping features weekly.",
+                'requirements_ar' => "+5 سنوات PHP/Laravel\nإتقان MySQL وتحسين الاستعلامات\nخبرة بالطوابير والأحداث والتخزين المؤقت\nالإلمام بتكاملات الذكاء الاصطناعي ميزة إضافية",
+                'requirements_en' => "5+ years PHP/Laravel\nStrong MySQL and query optimization\nExperience with queues, events and caching\nFamiliarity with AI integrations is a plus",
                 'deadline' => now()->addDays(25),
             ],
             [
-                'project' => 0, 'title' => 'DevOps Engineer', 'department' => 'Engineering',
-                'location' => 'Amman', 'employment_type' => 'full_time',
+                'project' => 0, 'department' => 'Engineering', 'employment_type' => 'full_time',
+                'title_ar' => 'مهندس DevOps', 'title_en' => 'DevOps Engineer',
+                'location_ar' => 'عمّان', 'location_en' => 'Amman',
                 'salary_range' => '2,000–2,800 JOD',
                 'skills' => 'Linux, Docker, AWS, CI/CD, Nginx, Kubernetes',
-                'description' => 'Maintain and scale our Cloudways/AWS infrastructure across staging and production.',
-                'requirements' => "3+ years DevOps\nDocker + orchestration experience\nMonitoring, backups and incident response",
+                'description_ar' => 'حافظ على بنيتنا التحتية على Cloudways/AWS ووسّعها عبر بيئات التطوير والإنتاج.',
+                'description_en' => 'Maintain and scale our Cloudways/AWS infrastructure across staging and production.',
+                'requirements_ar' => "+3 سنوات DevOps\nخبرة Docker والأوركسترasiشن\nالمراقبة والنسخ الاحتياطي والاستجابة للحوادث",
+                'requirements_en' => "3+ years DevOps\nDocker + orchestration experience\nMonitoring, backups and incident response",
                 'deadline' => now()->addDays(40),
             ],
             [
-                'project' => 1, 'title' => 'Digital Marketing Specialist', 'department' => 'Marketing',
-                'location' => 'Dubai', 'employment_type' => 'full_time',
+                'project' => 1, 'department' => 'Marketing', 'employment_type' => 'full_time',
+                'title_ar' => 'أخصائي تسويق رقمي', 'title_en' => 'Digital Marketing Specialist',
+                'location_ar' => 'دبي', 'location_en' => 'Dubai',
                 'salary_range' => '9,000–12,000 AED',
                 'skills' => 'SEO, Google Ads, Analytics, Content Strategy',
-                'description' => 'Drive acquisition campaigns for a regional retail group across paid and organic channels.',
-                'requirements' => "3+ years digital marketing\nProven ROAS on paid campaigns\nArabic + English content skills",
+                'description_ar' => 'قُد حملات الاستحواذ لمجموعة تجزئة إقليمية عبر القنوات المدفوعة والعضوية.',
+                'description_en' => 'Drive acquisition campaigns for a regional retail group across paid and organic channels.',
+                'requirements_ar' => "+3 سنوات تسويق رقمي\nسجل مُثبت في ROAS على الحملات المدفوعة\nمهارات محتوى بالعربية والإنجليزية",
+                'requirements_en' => "3+ years digital marketing\nProven ROAS on paid campaigns\nArabic + English content skills",
                 'deadline' => now()->addDays(18),
             ],
             [
-                'project' => 1, 'title' => 'Sales Account Manager', 'department' => 'Sales',
-                'location' => 'Dubai — On-site', 'employment_type' => 'full_time',
+                'project' => 1, 'department' => 'Sales', 'employment_type' => 'full_time',
+                'title_ar' => 'مدير حسابات مبيعات', 'title_en' => 'Sales Account Manager',
+                'location_ar' => 'دبي — من المكتب', 'location_en' => 'Dubai — On-site',
                 'salary_range' => '8,000 AED + commission',
                 'skills' => 'B2B Sales, CRM, Negotiation, Account Management',
-                'description' => 'Own a portfolio of mid-market retail accounts; hunt new business and grow existing revenue.',
-                'requirements' => "4+ years B2B sales\nCRM discipline (any tool)\nTrack record beating quota",
+                'description_ar' => 'أدر محفظة حسابات تجزئة متوسطة الحجم؛ اصطد أعمالاً جديدة ونمّي الإيرادات القائمة.',
+                'description_en' => 'Own a portfolio of mid-market retail accounts; hunt new business and grow existing revenue.',
+                'requirements_ar' => "+4 سنوات مبيعات B2B\nانضباط في استخدام CRM (أي أداة)\nسجل حافل بتحقيق الحصص",
+                'requirements_en' => "4+ years B2B sales\nCRM discipline (any tool)\nTrack record beating quota",
                 'deadline' => now()->addDays(30),
             ],
             [
-                'project' => 2, 'title' => 'Product Manager', 'department' => 'Product',
-                'location' => 'Remote', 'employment_type' => 'contract',
+                'project' => 2, 'department' => 'Product', 'employment_type' => 'contract',
+                'title_ar' => 'مدير منتج', 'title_en' => 'Product Manager',
+                'location_ar' => 'عن بُعد', 'location_en' => 'Remote',
                 'salary_range' => '$4,000–5,500/mo',
                 'skills' => 'Product Strategy, Roadmapping, Agile, Figma, SQL',
-                'description' => 'Lead a fintech product from beta to public launch. Own the roadmap, work directly with founders.',
-                'requirements' => "5+ years product management\nFintech or SaaS background preferred\nStrong written communication",
+                'description_ar' => 'قُد منتج فينتك من النسخة التجريبية للإطلاق العام. امتلك خارطة الطريق واعمل مباشرة مع المؤسسين.',
+                'description_en' => 'Lead a fintech product from beta to public launch. Own the roadmap, work directly with founders.',
+                'requirements_ar' => "+5 سنوات إدارة منتجات\nخلفية فينتك أو SaaS مفضّلة\nتواصل كتابي قوي",
+                'requirements_en' => "5+ years product management\nFintech or SaaS background preferred\nStrong written communication",
                 'deadline' => now()->addDays(12),
             ],
             [
-                'project' => 2, 'title' => 'UI/UX Designer', 'department' => 'Product',
-                'location' => 'Remote', 'employment_type' => 'part_time',
+                'project' => 2, 'department' => 'Product', 'employment_type' => 'part_time',
+                'title_ar' => 'مصمّم UI/UX', 'title_en' => 'UI/UX Designer',
+                'location_ar' => 'عن بُعد', 'location_en' => 'Remote',
                 'salary_range' => '$35–50/hr',
                 'skills' => 'Figma, Design Systems, Prototyping, User Research',
-                'description' => 'Design flows and components for a mobile-first fintech product.',
-                'requirements' => "Portfolio of shipped product work\nFigma expert\nDesign systems experience",
+                'description_ar' => 'صمّم تدفقات ومكوّنات لمنتج فينتك موجّه للموبايل أولاً.',
+                'description_en' => 'Design flows and components for a mobile-first fintech product.',
+                'requirements_ar' => "بورتفوليو أعمال منتجات مُطلقة\nخبير Figma\nخبرة بأنظمة التصميم",
+                'requirements_en' => "Portfolio of shipped product work\nFigma expert\nDesign systems experience",
                 'deadline' => now()->addDays(20),
             ],
-        ])->map(fn ($j) => Job::create([
-            'title' => $j['title'], 'department' => $j['department'], 'project_id' => $projects[$j['project']]->id,
-            'location' => $j['location'], 'description' => $j['description'], 'requirements' => $j['requirements'],
-            'skills' => $j['skills'], 'employment_type' => $j['employment_type'], 'salary_range' => $j['salary_range'],
-            'deadline' => $j['deadline'], 'status' => 'open', 'created_by' => $admin->id,
+        ])->map(fn ($j) => Job::create($j + [
+            'project_id' => $projects[$j['project']]->id,
+            'status' => 'open', 'created_by' => $admin->id,
         ]));
 
         $people = [
@@ -239,17 +264,22 @@ class DemoDataSeeder extends Seeder
     {
         $mk = function (array $c, array $lessons, array $quiz) use ($admin) {
             $course = \App\Models\Course::create($c + ['status' => 'published', 'created_by' => $admin->id]);
-            foreach ($lessons as $i => [$title, $type, $mins, $preview]) {
+            foreach ($lessons as $i => [$titleAr, $titleEn, $type, $mins, $preview]) {
                 $course->lessons()->create([
-                    'title' => $title, 'type' => $type, 'duration_minutes' => $mins,
+                    'title_ar' => $titleAr, 'title_en' => $titleEn, 'type' => $type, 'duration_minutes' => $mins,
                     'position' => $i + 1, 'is_preview' => $preview,
                     'video_url' => $type === 'video' ? 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' : null,
-                    'content' => $type !== 'video' ? fake()->paragraphs(3, true) : fake()->sentence(12),
+                    'content_ar' => $type !== 'video' ? 'محتوى الدرس النصي — شرح مفصّل بالعربية مع أمثلة من السوق الأردني والخليجي.' : 'ملاحظات الدرس — نسخة عربية.',
+                    'content_en' => $type !== 'video' ? fake()->paragraphs(3, true) : fake()->sentence(12),
                 ]);
             }
-            $quizModel = $course->quizzes()->create(['title' => $quiz['title'], 'pass_score' => $quiz['pass']]);
-            foreach ($quiz['questions'] as $i => [$q, $opts, $correct]) {
-                $quizModel->questions()->create(['question' => $q, 'options' => $opts, 'correct_option' => $correct, 'position' => $i + 1]);
+            $quizModel = $course->quizzes()->create(['title_ar' => $quiz['title_ar'], 'title_en' => $quiz['title_en'], 'pass_score' => $quiz['pass']]);
+            foreach ($quiz['questions'] as $i => [$qAr, $qEn, $optsAr, $optsEn, $correct]) {
+                $quizModel->questions()->create([
+                    'question_ar' => $qAr, 'question_en' => $qEn,
+                    'options_ar' => $optsAr, 'options_en' => $optsEn,
+                    'correct_option' => $correct, 'position' => $i + 1,
+                ]);
             }
 
             return $course;
@@ -257,64 +287,76 @@ class DemoDataSeeder extends Seeder
 
         $courses = collect([
             $mk([
-                'title' => 'Real Estate Development Fundamentals', 'track' => 'development', 'level' => 'beginner',
-                'summary' => 'Land to launch: feasibility, permits, financing and delivery of residential projects.',
-                'description' => "A practical introduction to how real estate projects are conceived, financed and delivered in Jordan and the Gulf.\n\nBuilt for people entering the industry — no prior development experience required.",
-                'outcomes' => "Read a feasibility study and spot its risks\nUnderstand permits, zoning and the approvals path\nBreak down a project's capital stack\nFollow a project from land purchase to handover",
+                'title_ar' => 'أساسيات التطوير العقاري', 'title_en' => 'Real Estate Development Fundamentals',
+                'track' => 'development', 'level' => 'beginner',
+                'summary_ar' => 'من الأرض للتسليم: الجدوى، التراخيص، التمويل وتنفيذ المشاريع السكنية.',
+                'summary_en' => 'Land to launch: feasibility, permits, financing and delivery of residential projects.',
+                'description_ar' => "مدخل عملي لكيفية نشوء المشاريع العقارية وتمويلها وتنفيذها في الأردن والخليج.\n\nمصمّم للداخلين الجدد للقطاع — لا يتطلب خبرة تطوير سابقة.",
+                'description_en' => "A practical introduction to how real estate projects are conceived, financed and delivered in Jordan and the Gulf.\n\nBuilt for people entering the industry — no prior development experience required.",
+                'outcomes_ar' => "اقرأ دراسة جدوى وحدد مخاطرها\nافهم التراخيص والتنظيم ومسار الموافقات\nحلّل هيكل التمويل لأي مشروع\nتابع مشروعاً من شراء الأرض حتى التسليم",
+                'outcomes_en' => "Read a feasibility study and spot its risks\nUnderstand permits, zoning and the approvals path\nBreak down a project's capital stack\nFollow a project from land purchase to handover",
                 'skills' => 'Feasibility Analysis, Zoning & Permits, Capital Stack, Project Delivery',
                 'instructor_name' => 'Eng. Sami Dajani', 'duration_weeks' => 6, 'price' => 0,
             ], [
-                ['How real estate projects are born', 'video', 18, true],
-                ['Feasibility studies that survive contact with reality', 'video', 24, false],
-                ['Zoning, permits and approvals', 'text', 15, false],
-                ['Financing structures and the capital stack', 'video', 22, false],
-                ['Delivery, handover and post-launch', 'text', 14, false],
+                ['كيف تولد المشاريع العقارية', 'How real estate projects are born', 'video', 18, true],
+                ['دراسات الجدوى التي تصمد أمام الواقع', 'Feasibility studies that survive contact with reality', 'video', 24, false],
+                ['التنظيم والتراخيص والموافقات', 'Zoning, permits and approvals', 'text', 15, false],
+                ['هياكل التمويل ورأس المال', 'Financing structures and the capital stack', 'video', 22, false],
+                ['التسليم والتشغيل وما بعد الإطلاق', 'Delivery, handover and post-launch', 'text', 14, false],
             ], [
-                'title' => 'Development Fundamentals — Final Assessment', 'pass' => 70,
+                'title_ar' => 'أساسيات التطوير — التقييم النهائي', 'title_en' => 'Development Fundamentals — Final Assessment', 'pass' => 70,
                 'questions' => [
-                    ['What is the primary purpose of a feasibility study?', ['To market the project', 'To test if a project is viable before committing capital', 'To design the building', 'To hire contractors'], 1],
-                    ['What does "capital stack" describe?', ['The floors of a building', 'The layers of financing in a project', 'The construction schedule', 'The sales strategy'], 1],
-                    ['Which typically comes first in a development timeline?', ['Marketing campaign', 'Handover', 'Land acquisition and zoning review', 'Facility management'], 2],
+                    ['ما الهدف الأساسي من دراسة الجدوى؟', 'What is the primary purpose of a feasibility study?', ['تسويق المشروع', 'اختبار جدوى المشروع قبل ضخ رأس المال', 'تصميم المبنى', 'توظيف المقاولين'], ['To market the project', 'To test if a project is viable before committing capital', 'To design the building', 'To hire contractors'], 1],
+                    ['ماذا يصف "هيكل رأس المال"؟', 'What does "capital stack" describe?', ['طوابق المبنى', 'طبقات التمويل في المشروع', 'جدول الإنشاء', 'استراتيجية البيع'], ['The floors of a building', 'The layers of financing in a project', 'The construction schedule', 'The sales strategy'], 1],
+                    ['ما الذي يأتي عادةً أولاً في الجدول الزمني للتطوير؟', 'Which typically comes first in a development timeline?', ['الحملة التسويقية', 'التسليم', 'شراء الأرض ومراجعة التنظيم', 'إدارة المرافق'], ['Marketing campaign', 'Handover', 'Land acquisition and zoning review', 'Facility management'], 2],
                 ],
             ]),
             $mk([
-                'title' => 'Real Estate Marketing that Sells', 'track' => 'marketing', 'level' => 'intermediate',
-                'summary' => 'Position projects, generate qualified leads, and run launches that convert.',
-                'description' => 'A hands-on marketing program built around real launches: positioning, channels, budgets and lead handoff to sales.',
-                'outcomes' => "Write a positioning statement for a project\nPlan a launch budget across paid channels\nMeasure lead quality, not just volume\nBuild the marketing→sales handoff",
+                'title_ar' => 'التسويق العقاري الذي يبيع', 'title_en' => 'Real Estate Marketing that Sells',
+                'track' => 'marketing', 'level' => 'intermediate',
+                'summary_ar' => 'سَوّق المشاريع بوضعية صحيحة، ولّد عملاء مؤهلين، ونفّذ إطلاقات تُحوّل.',
+                'summary_en' => 'Position projects, generate qualified leads, and run launches that convert.',
+                'description_ar' => 'برنامج تسويقي عملي مبني على إطلاقات حقيقية: الوضعية، القنوات، الميزانيات وتسليم العملاء للمبيعات.',
+                'description_en' => 'A hands-on marketing program built around real launches: positioning, channels, budgets and lead handoff to sales.',
+                'outcomes_ar' => "اكتب بيان وضعية لمشروع\nخطط ميزانية إطلاق عبر القنوات المدفوعة\nقِس جودة العملاء لا عددهم فقط\nابنِ تسليم التسويق للمبيعات",
+                'outcomes_en' => "Write a positioning statement for a project\nPlan a launch budget across paid channels\nMeasure lead quality, not just volume\nBuild the marketing→sales handoff",
                 'skills' => 'Positioning, Launch Planning, Lead Generation, Marketing Analytics',
                 'instructor_name' => 'Lina Karam', 'duration_weeks' => 5, 'price' => 150,
             ], [
-                ['Positioning: why most project ads fail', 'video', 20, true],
-                ['The launch plan: channels and budget split', 'video', 26, false],
-                ['Content that sells property, not likes', 'text', 16, false],
-                ['Lead qualification and the sales handoff', 'video', 19, false],
+                ['الوضعية: لماذا تفشل معظم إعلانات المشاريع', 'Positioning: why most project ads fail', 'video', 20, true],
+                ['خطة الإطلاق: القنوات وتوزيع الميزانية', 'The launch plan: channels and budget split', 'video', 26, false],
+                ['محتوى يبيع عقارات لا لايكات', 'Content that sells property, not likes', 'text', 16, false],
+                ['تأهيل العملاء والتسليم للمبيعات', 'Lead qualification and the sales handoff', 'video', 19, false],
             ], [
-                'title' => 'Marketing Final Assessment', 'pass' => 70,
+                'title_ar' => 'تقييم التسويق النهائي', 'title_en' => 'Marketing Final Assessment', 'pass' => 70,
                 'questions' => [
-                    ['A good positioning statement primarily defines…', ['The logo and colors', 'Who the project is for and why it wins', 'The ad spend', 'The floor plans'], 1],
-                    ['The most important launch metric is…', ['Impressions', 'Qualified leads delivered to sales', 'Social followers', 'Website visits'], 1],
+                    ['بيان الوضعية الجيّد يحدد أساساً…', 'A good positioning statement primarily defines…', ['اللوقو والألوان', 'لمن المشروع ولماذا يتفوق', 'الإنفاق الإعلاني', 'المخططات الطابقية'], ['The logo and colors', 'Who the project is for and why it wins', 'The ad spend', 'The floor plans'], 1],
+                    ['أهم مقياس للإطلاق هو…', 'The most important launch metric is…', ['الانطباعات', 'عملاء مؤهلون مسلَّمون للمبيعات', 'متابعو التواصل', 'زيارات الموقع'], ['Impressions', 'Qualified leads delivered to sales', 'Social followers', 'Website visits'], 1],
                 ],
             ]),
             $mk([
-                'title' => 'Real Estate Sales Masterclass', 'track' => 'sales', 'level' => 'beginner',
-                'summary' => 'Prospecting, discovery, objection handling and closing — built for property sales.',
-                'description' => 'From first call to signed contract: the complete sales motion for off-plan and ready properties.',
-                'outcomes' => "Run a structured discovery call\nHandle price and timing objections\nPresent payment plans confidently\nClose and document the sale",
+                'title_ar' => 'ماستركلاس البيع العقاري', 'title_en' => 'Real Estate Sales Masterclass',
+                'track' => 'sales', 'level' => 'beginner',
+                'summary_ar' => 'التنقيب، الاكتشاف، معالجة الاعتراضات والإغلاق — مبني للبيع العقاري.',
+                'summary_en' => 'Prospecting, discovery, objection handling and closing — built for property sales.',
+                'description_ar' => 'من أول مكالمة لتوقيع العقد: دورة البيع الكاملة للعقارات على الخارطة والجاهزة.',
+                'description_en' => 'From first call to signed contract: the complete sales motion for off-plan and ready properties.',
+                'outcomes_ar' => "أجرِ مكالمة اكتشاف منظمة\nتعامل مع اعتراضات السعر والتوقيت\nاعرض خطط الدفع بثقة\nأغلق ووثّق الصفقة",
+                'outcomes_en' => "Run a structured discovery call\nHandle price and timing objections\nPresent payment plans confidently\nClose and document the sale",
                 'skills' => 'Discovery Calls, Objection Handling, Negotiation, Closing, CRM',
                 'instructor_name' => 'Karim Azar', 'duration_weeks' => 4, 'price' => 0,
             ], [
-                ['The sales motion: from lead to signature', 'video', 17, true],
-                ['Discovery calls that uncover real motivation', 'video', 21, false],
-                ['Objection handling: price, timing, trust', 'video', 23, false],
-                ['Payment plans and financing conversations', 'text', 14, false],
-                ['Closing, contracts and handover to after-sales', 'video', 18, false],
+                ['دورة البيع: من العميل المحتمل للتوقيع', 'The sales motion: from lead to signature', 'video', 17, true],
+                ['مكالمات اكتشاف تكشف الدافع الحقيقي', 'Discovery calls that uncover real motivation', 'video', 21, false],
+                ['معالجة الاعتراضات: السعر، التوقيت، الثقة', 'Objection handling: price, timing, trust', 'video', 23, false],
+                ['خطط الدفع ومحادثات التمويل', 'Payment plans and financing conversations', 'text', 14, false],
+                ['الإغلاق والعقود والتسليم لما بعد البيع', 'Closing, contracts and handover to after-sales', 'video', 18, false],
             ], [
-                'title' => 'Sales Masterclass — Final Assessment', 'pass' => 70,
+                'title_ar' => 'ماستركلاس البيع — التقييم النهائي', 'title_en' => 'Sales Masterclass — Final Assessment', 'pass' => 70,
                 'questions' => [
-                    ['The goal of a discovery call is to…', ['Pitch the property features', 'Understand the buyer\'s motivation and constraints', 'Close the deal', 'Discuss commissions'], 1],
-                    ['When a buyer says "it\'s too expensive", the best first move is…', ['Offer a discount', 'Ask what they\'re comparing it against', 'End the call', 'Send a brochure'], 1],
-                    ['A sale is officially closed when…', ['The buyer likes the property', 'The contract is signed and documented', 'The viewing is done', 'The price is quoted'], 1],
+                    ['هدف مكالمة الاكتشاف هو…', 'The goal of a discovery call is to…', ['عرض ميزات العقار', 'فهم دوافع المشتري وقيوده', 'إغلاق الصفقة', 'مناقشة العمولات'], ['Pitch the property features', 'Understand the buyer\'s motivation and constraints', 'Close the deal', 'Discuss commissions'], 1],
+                    ['عندما يقول المشتري "غالي جداً" أفضل خطوة أولى…', 'When a buyer says "it\'s too expensive", the best first move is…', ['عرض خصم', 'سؤاله بماذا يقارنه', 'إنهاء المكالمة', 'إرسال بروشور'], ['Offer a discount', 'Ask what they\'re comparing it against', 'End the call', 'Send a brochure'], 1],
+                    ['تُغلق الصفقة رسمياً عندما…', 'A sale is officially closed when…', ['يعجب المشتري بالعقار', 'يُوقَّع العقد ويُوثَّق', 'تتم المعاينة', 'يُعرض السعر'], ['The buyer likes the property', 'The contract is signed and documented', 'The viewing is done', 'The price is quoted'], 1],
                 ],
             ]),
         ]);
@@ -370,25 +412,31 @@ class DemoDataSeeder extends Seeder
         // Cohorts — current intake (limited seats) + upcoming
         $salesCourse = $courses[2];
         $janIntake = $salesCourse->cohorts()->create([
-            'name' => 'January 2026 intake', 'starts_at' => now()->subWeek(), 'ends_at' => now()->addWeeks(3), 'capacity' => 20,
+            'name_ar' => 'دفعة كانون الثاني 2026', 'name_en' => 'January 2026 intake',
+            'starts_at' => now()->subWeek(), 'ends_at' => now()->addWeeks(3), 'capacity' => 20,
         ]);
         $salesCourse->cohorts()->create([
-            'name' => 'March 2026 intake', 'starts_at' => now()->addMonths(2), 'ends_at' => now()->addMonths(3), 'capacity' => 20,
+            'name_ar' => 'دفعة آذار 2026', 'name_en' => 'March 2026 intake',
+            'starts_at' => now()->addMonths(2), 'ends_at' => now()->addMonths(3), 'capacity' => 20,
         ]);
         $en1->update(['cohort_id' => $janIntake->id]);
 
         // Live sessions — one past (attended), two upcoming
         $past = $salesCourse->sessions()->create([
-            'title' => 'Kickoff — pipeline & goals', 'session_at' => now()->subDays(10)->setTime(18, 0),
+            'title_ar' => 'انطلاقة — البايبلاين والأهداف', 'title_en' => 'Kickoff — pipeline & goals',
+            'session_at' => now()->subDays(10)->setTime(18, 0),
             'duration_minutes' => 60, 'instructor' => 'Karim Azar', 'meeting_url' => 'https://meet.google.com/arkan-sales-00',
         ]);
         $salesCourse->sessions()->create([
-            'title' => 'Live deal negotiation workshop', 'session_at' => now()->addDays(4)->setTime(18, 0),
+            'title_ar' => 'ورشة تفاوض صفقات مباشرة', 'title_en' => 'Live deal negotiation workshop',
+            'session_at' => now()->addDays(4)->setTime(18, 0),
             'duration_minutes' => 90, 'instructor' => 'Karim Azar', 'meeting_url' => 'https://meet.google.com/arkan-sales-01',
         ]);
         $courses[1]->sessions()->create([
-            'title' => 'Campaign teardown — Q4 launches', 'session_at' => now()->addDays(2)->setTime(17, 0),
-            'duration_minutes' => 75, 'instructor' => 'Lina Karam', 'location' => 'Arkan HQ, Amman',
+            'title_ar' => 'تشريح حملات — إطلاقات الربع الرابع', 'title_en' => 'Campaign teardown — Q4 launches',
+            'session_at' => now()->addDays(2)->setTime(17, 0),
+            'duration_minutes' => 75, 'instructor' => 'Lina Karam',
+            'location_ar' => 'مقر أركان، عمّان', 'location_en' => 'Arkan HQ, Amman',
         ]);
 
         // roster rows: student attended the past session

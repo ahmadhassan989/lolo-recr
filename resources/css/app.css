@@ -25,3 +25,7 @@
 html[lang='ar'] body {
     font-family: 'Alexandria', ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Flip arrows/back-forward icons in RTL */
+.flip-rtl { display: inline-block; }
+[dir="rtl"] .flip-rtl { transform: scaleX(-1); }

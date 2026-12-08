@@ -205,18 +205,18 @@ class RecruitmentWorkflowTest extends TestCase
         $project = Project::factory()->create(['status' => 'open']);
 
         $this->actingAs($this->admin)->post(route('jobs.store'), [
-            'title' => 'Analyst', 'employment_type' => 'full_time', 'status' => 'open',
+            'title_ar' => 'Analyst', 'title_en' => 'Analyst', 'employment_type' => 'full_time', 'status' => 'open',
             'project_id' => $project->id,
         ])->assertRedirect();
 
-        $job = Job::where('title', 'Analyst')->firstOrFail();
+        $job = Job::where('title_ar', 'Analyst')->firstOrFail();
 
         $this->actingAs($this->admin)->post(route('jobs.store'), [
-            'title' => 'Bad', 'employment_type' => 'eternal', 'status' => 'open',
+            'title_ar' => 'Bad', 'title_en' => 'Bad', 'employment_type' => 'eternal', 'status' => 'open',
         ])->assertSessionHasErrors('employment_type');
 
         $this->actingAs($this->admin)->put(route('jobs.update', $job), [
-            'title' => 'Analyst II', 'employment_type' => 'contract', 'status' => 'closed',
+            'title_ar' => 'Analyst II', 'title_en' => 'Analyst II', 'employment_type' => 'contract', 'status' => 'closed',
         ])->assertRedirect();
         $this->assertSame('closed', $job->fresh()->status);
 

@@ -26,10 +26,10 @@ class AcademyV2Test extends TestCase
     private function certifiedStudent(string $track = 'sales'): array
     {
         $course = Course::create([
-            'title' => 'Sales Pro', 'track' => $track, 'level' => 'beginner',
+            'title_ar' => 'Sales Pro', 'title_en' => 'Sales Pro', 'track' => $track, 'level' => 'beginner',
             'status' => 'published', 'skills' => 'Closing',
         ]);
-        $course->lessons()->create(['title' => 'L1', 'type' => 'text', 'position' => 1]);
+        $course->lessons()->create(['title_ar' => 'L1', 'title_en' => 'L1', 'type' => 'text', 'position' => 1]);
 
         $user = $this->userWithRole('student');
         $candidate = Candidate::factory()->create(['email' => strtolower($user->email), 'user_id' => $user->id]);
@@ -100,10 +100,10 @@ class AcademyV2Test extends TestCase
     public function test_admin_manages_course_sessions(): void
     {
         $hr = $this->userWithRole('hr');
-        $course = Course::create(['title' => 'C', 'track' => 'sales', 'status' => 'published']);
+        $course = Course::create(['title_ar' => 'C', 'title_en' => 'C', 'track' => 'sales', 'status' => 'published']);
 
         $this->actingAs($hr)->post(route('admin.courses.sessions.store', $course), [
-            'title' => 'Live workshop', 'session_at' => now()->addDays(3)->format('Y-m-d\TH:i'),
+            'title_ar' => 'Live workshop', 'title_en' => 'Live workshop', 'session_at' => now()->addDays(3)->format('Y-m-d\TH:i'),
             'duration_minutes' => 60, 'meeting_url' => 'https://meet.google.com/x',
         ])->assertRedirect();
         $session = CourseSession::first();
@@ -111,7 +111,7 @@ class AcademyV2Test extends TestCase
         $this->assertSame('Live workshop', $session->title);
 
         $this->actingAs($hr)->put(route('admin.courses.sessions.update', [$course, $session]), [
-            'title' => 'Renamed', 'session_at' => now()->addDays(5)->format('Y-m-d\TH:i'), 'duration_minutes' => 45,
+            'title_ar' => 'Renamed', 'title_en' => 'Renamed', 'session_at' => now()->addDays(5)->format('Y-m-d\TH:i'), 'duration_minutes' => 45,
         ])->assertRedirect();
         $this->assertSame('Renamed', $session->fresh()->title);
 
@@ -122,10 +122,10 @@ class AcademyV2Test extends TestCase
     public function test_session_routes_require_manage_permission(): void
     {
         $recruiter = $this->userWithRole('recruiter');
-        $course = Course::create(['title' => 'C', 'track' => 'sales', 'status' => 'published']);
+        $course = Course::create(['title_ar' => 'C', 'title_en' => 'C', 'track' => 'sales', 'status' => 'published']);
 
         $this->actingAs($recruiter)->post(route('admin.courses.sessions.store', $course), [
-            'title' => 'X', 'session_at' => now()->addDay()->format('Y-m-d\TH:i'),
+            'title_ar' => 'X', 'title_en' => 'X', 'session_at' => now()->addDay()->format('Y-m-d\TH:i'),
         ])->assertForbidden();
     }
 
@@ -133,7 +133,7 @@ class AcademyV2Test extends TestCase
     {
         $hr = $this->userWithRole('hr');
         [$course, $user, $candidate, $enrollment] = $this->certifiedStudent();
-        $session = $course->sessions()->create(['title' => 'S1', 'session_at' => now()->addDay(), 'duration_minutes' => 60]);
+        $session = $course->sessions()->create(['title_ar' => 'S1', 'title_en' => 'S1', 'session_at' => now()->addDay(), 'duration_minutes' => 60]);
 
         $this->actingAs($hr)->get(route('admin.courses.sessions.roster', [$course, $session]))
             ->assertOk()->assertSee($candidate->first_name);
@@ -150,8 +150,8 @@ class AcademyV2Test extends TestCase
     public function test_unified_calendar_shows_academy_sessions(): void
     {
         $hr = $this->userWithRole('hr');
-        $course = Course::create(['title' => 'C', 'track' => 'sales', 'status' => 'published']);
-        $course->sessions()->create(['title' => 'Sales Bootcamp Live', 'session_at' => now()->addDays(2), 'duration_minutes' => 60]);
+        $course = Course::create(['title_ar' => 'C', 'title_en' => 'C', 'track' => 'sales', 'status' => 'published']);
+        $course->sessions()->create(['title_ar' => 'Sales Bootcamp Live', 'title_en' => 'Sales Bootcamp Live', 'session_at' => now()->addDays(2), 'duration_minutes' => 60]);
 
         $this->actingAs($hr)->get(route('interviews.calendar'))
             ->assertOk()->assertSee('Sales Bootcamp Live');
@@ -165,8 +165,8 @@ class AcademyV2Test extends TestCase
     public function test_student_sees_sessions_and_attendance_on_course_page(): void
     {
         [$course, $user, $candidate, $enrollment] = $this->certifiedStudent();
-        $past = $course->sessions()->create(['title' => 'Kickoff', 'session_at' => now()->subDay(), 'duration_minutes' => 60]);
-        $upcoming = $course->sessions()->create(['title' => 'Workshop', 'session_at' => now()->addDays(2), 'duration_minutes' => 60, 'meeting_url' => 'https://meet.google.com/x']);
+        $past = $course->sessions()->create(['title_ar' => 'Kickoff', 'title_en' => 'Kickoff', 'session_at' => now()->subDay(), 'duration_minutes' => 60]);
+        $upcoming = $course->sessions()->create(['title_ar' => 'Workshop', 'title_en' => 'Workshop', 'session_at' => now()->addDays(2), 'duration_minutes' => 60, 'meeting_url' => 'https://meet.google.com/x']);
         $past->attendance()->create(['enrollment_id' => $enrollment->id, 'attended' => true]);
 
         $this->actingAs($user)->get(route('learn.course', $enrollment))

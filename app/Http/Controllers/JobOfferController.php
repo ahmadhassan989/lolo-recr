@@ -42,9 +42,9 @@ class JobOfferController extends Controller
             ->withQueryString();
 
         $projectOptions = Project::query()
-            ->orderBy('title')
+            ->orderBy('title_ar')
             ->when($projectIds, fn ($query) => $query->whereIn('id', $projectIds->all()))
-            ->get(['id', 'title']);
+            ->get(['id', 'title_ar', 'title_en']);
         $filters = $request->only(['status', 'project_id', 'search']);
 
         return view('job_offers.index', compact('offers', 'projectOptions', 'filters'));
@@ -63,8 +63,8 @@ class JobOfferController extends Controller
         $candidate = Candidate::findOrFail($candidateId);
         $projects = Project::query()
             ->where('status', 'open')
-            ->orderBy('title')
-            ->get(['id', 'title']);
+            ->orderBy('title_ar')
+            ->get(['id', 'title_ar', 'title_en']);
 
         return view('job_offers.create', compact('candidate', 'projects'));
     }

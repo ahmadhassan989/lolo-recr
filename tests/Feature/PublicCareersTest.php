@@ -37,10 +37,10 @@ class PublicCareersTest extends TestCase
 
     public function test_careers_index_lists_only_open_jobs_before_deadline(): void
     {
-        $open = Job::factory()->create(['status' => 'open', 'deadline' => now()->addDays(10), 'title' => 'Visible Role']);
-        Job::factory()->create(['status' => 'closed', 'title' => 'Closed Role']);
-        Job::factory()->create(['status' => 'draft', 'title' => 'Draft Role']);
-        Job::factory()->create(['status' => 'open', 'deadline' => now()->subDay(), 'title' => 'Expired Role']);
+        $open = Job::factory()->create(['status' => 'open', 'deadline' => now()->addDays(10), 'title_ar' => 'Visible Role', 'title_en' => 'Visible Role']);
+        Job::factory()->create(['status' => 'closed', 'title_ar' => 'Closed Role', 'title_en' => 'Closed Role']);
+        Job::factory()->create(['status' => 'draft', 'title_ar' => 'Draft Role', 'title_en' => 'Draft Role']);
+        Job::factory()->create(['status' => 'open', 'deadline' => now()->subDay(), 'title_ar' => 'Expired Role', 'title_en' => 'Expired Role']);
 
         $response = $this->get(route('careers.index'));
 
@@ -53,8 +53,8 @@ class PublicCareersTest extends TestCase
 
     public function test_careers_index_filters_by_search_department_and_type(): void
     {
-        Job::factory()->create(['status' => 'open', 'title' => 'PHP Developer', 'department' => 'Engineering', 'employment_type' => 'full_time']);
-        Job::factory()->create(['status' => 'open', 'title' => 'Sales Rep', 'department' => 'Sales', 'employment_type' => 'part_time']);
+        Job::factory()->create(['status' => 'open', 'title_ar' => 'PHP Developer', 'title_en' => 'PHP Developer', 'department' => 'Engineering', 'employment_type' => 'full_time']);
+        Job::factory()->create(['status' => 'open', 'title_ar' => 'Sales Rep', 'title_en' => 'Sales Rep', 'department' => 'Sales', 'employment_type' => 'part_time']);
 
         $this->get(route('careers.index', ['q' => 'PHP']))->assertOk()
             ->assertSee('PHP Developer')->assertDontSee('Sales Rep');
@@ -104,7 +104,7 @@ class PublicCareersTest extends TestCase
 
     public function test_application_stores_resume_and_writes_candidate_log(): void
     {
-        $job = Job::factory()->create(['status' => 'open', 'title' => 'Engineer']);
+        $job = Job::factory()->create(['status' => 'open', 'title_ar' => 'Engineer', 'title_en' => 'Engineer']);
 
         $this->post(route('careers.submit', $job), $this->applyPayload(['email' => 'ANA@Example.com']))->assertRedirect(route('careers.thanks'));
 

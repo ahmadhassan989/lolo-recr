@@ -22,7 +22,7 @@ class ApplicationReceived extends Notification
     {
         $l = $this->localeFor($notifiable);
         $job = $this->application->job;
-        $jobTitle = $job->title ?? 'the position';
+        $jobTitle = $job->loc('title', $l) ?? 'the position';
         $name = trim(($notifiable->first_name ?? '').' '.($notifiable->last_name ?? ''));
 
         return (new MailMessage)

@@ -33,7 +33,8 @@ class CareersController extends Controller
                 $term = '%'.$request->string('q')->trim().'%';
 
                 $query->where(function ($q) use ($term) {
-                    $q->where('title', 'like', $term)
+                    $q->where('title_ar', 'like', $term)
+                        ->orWhere('title_en', 'like', $term)
                         ->orWhere('department', 'like', $term)
                         ->orWhere('skills', 'like', $term);
                 });

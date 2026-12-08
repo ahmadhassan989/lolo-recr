@@ -9,20 +9,38 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Project extends Model
 {
-    use HasFactory;
+    use Concerns\HasLocalizedFields, HasFactory;
 
     /**
      * @var array<int, string>
      */
     protected $fillable = [
-        'title',
+        'title_ar',
+        'title_en',
         'department',
-        'location',
-        'description',
+        'location_ar',
+        'location_en',
+        'description_ar',
+        'description_en',
         'status',
         'created_by',
         'team_lead_id',
     ];
+
+    public function getTitleAttribute(): ?string
+    {
+        return $this->loc('title');
+    }
+
+    public function getLocationAttribute(): ?string
+    {
+        return $this->loc('location');
+    }
+
+    public function getDescriptionAttribute(): ?string
+    {
+        return $this->loc('description');
+    }
 
     /**
      * @return HasMany<Application>

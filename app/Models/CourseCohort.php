@@ -6,7 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class CourseCohort extends Model
 {
-    protected $fillable = ['course_id', 'name', 'starts_at', 'ends_at', 'capacity'];
+    use Concerns\HasLocalizedFields;
+
+    protected $fillable = ['course_id', 'name_ar', 'name_en', 'starts_at', 'ends_at', 'capacity'];
+
+    public function getNameAttribute(): ?string
+    {
+        return $this->loc('name');
+    }
 
     protected $casts = ['starts_at' => 'date', 'ends_at' => 'date'];
 

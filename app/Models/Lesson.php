@@ -7,14 +7,24 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lesson extends Model
 {
-    use HasFactory;
+    use Concerns\HasLocalizedFields, HasFactory;
 
     public const TYPES = ['video', 'text', 'file'];
 
     protected $fillable = [
-        'course_id', 'title', 'type', 'content', 'video_url',
-        'attachment_path', 'duration_minutes', 'position', 'is_preview',
+        'course_id', 'title_ar', 'title_en', 'type', 'content_ar', 'content_en',
+        'video_url', 'attachment_path', 'duration_minutes', 'position', 'is_preview',
     ];
+
+    public function getTitleAttribute(): ?string
+    {
+        return $this->loc('title');
+    }
+
+    public function getContentAttribute(): ?string
+    {
+        return $this->loc('content');
+    }
 
     protected $casts = [
         'is_preview' => 'boolean',

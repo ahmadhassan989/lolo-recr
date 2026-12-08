@@ -15,7 +15,7 @@ class ProjectTeamController extends Controller
 {
     public function index()
     {
-        $projects = Project::with(['team.user.roles', 'teamLead'])->orderBy('title')->paginate(10);
+        $projects = Project::with(['team.user.roles', 'teamLead'])->orderBy('title_ar')->paginate(10);
 
         return view('admin.projects.team.index', compact('projects'));
     }

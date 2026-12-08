@@ -25,8 +25,10 @@ class AcademyController extends Controller
             ->when($request->filled('q'), function ($query) use ($request) {
                 $term = '%'.$request->string('q')->trim().'%';
                 $query->where(function ($q) use ($term) {
-                    $q->where('title', 'like', $term)
-                        ->orWhere('summary', 'like', $term)
+                    $q->where('title_ar', 'like', $term)
+                        ->orWhere('title_en', 'like', $term)
+                        ->orWhere('summary_ar', 'like', $term)
+                        ->orWhere('summary_en', 'like', $term)
                         ->orWhere('skills', 'like', $term);
                 });
             })

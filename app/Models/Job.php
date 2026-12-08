@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Job extends Model
 {
-    use HasFactory;
+    use Concerns\HasLocalizedFields, HasFactory;
 
     /**
      * @var string
@@ -19,12 +19,16 @@ class Job extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'title',
+        'title_ar',
+        'title_en',
         'department',
         'project_id',
-        'location',
-        'description',
-        'requirements',
+        'location_ar',
+        'location_en',
+        'description_ar',
+        'description_en',
+        'requirements_ar',
+        'requirements_en',
         'skills',
         'employment_type',
         'salary_range',
@@ -32,6 +36,26 @@ class Job extends Model
         'status',
         'created_by',
     ];
+
+    public function getTitleAttribute(): ?string
+    {
+        return $this->loc('title');
+    }
+
+    public function getLocationAttribute(): ?string
+    {
+        return $this->loc('location');
+    }
+
+    public function getDescriptionAttribute(): ?string
+    {
+        return $this->loc('description');
+    }
+
+    public function getRequirementsAttribute(): ?string
+    {
+        return $this->loc('requirements');
+    }
 
     protected $table = 'tbljobs';
 

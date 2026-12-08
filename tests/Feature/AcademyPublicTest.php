@@ -22,16 +22,16 @@ class AcademyPublicTest extends TestCase
     private function publishedCourse(array $attrs = []): Course
     {
         return Course::create(array_merge([
-            'title' => 'Real Estate Sales Masterclass',
+            'title_ar' => 'Real Estate Sales Masterclass', 'title_en' => 'Real Estate Sales Masterclass',
             'track' => 'sales', 'level' => 'beginner', 'status' => 'published',
-            'summary' => 'Learn to sell', 'skills' => 'Closing, CRM',
+            'summary_ar' => 'Learn to sell', 'summary_en' => 'Learn to sell', 'skills' => 'Closing, CRM',
         ], $attrs));
     }
 
     public function test_catalog_lists_only_published_courses(): void
     {
         $this->publishedCourse();
-        $this->publishedCourse(['title' => 'Hidden Draft', 'status' => 'draft']);
+        $this->publishedCourse(['title_ar' => 'Hidden Draft', 'title_en' => 'Hidden Draft', 'status' => 'draft']);
 
         $this->get(route('academy.index'))
             ->assertOk()
@@ -52,8 +52,8 @@ class AcademyPublicTest extends TestCase
 
     public function test_catalog_filters_by_track_and_search(): void
     {
-        $this->publishedCourse(['title' => 'Sales Master']);
-        $this->publishedCourse(['title' => 'Dev Deep Dive', 'track' => 'development']);
+        $this->publishedCourse(['title_ar' => 'Sales Master', 'title_en' => 'Sales Master']);
+        $this->publishedCourse(['title_ar' => 'Dev Deep Dive', 'title_en' => 'Dev Deep Dive', 'track' => 'development']);
 
         $this->get(route('academy.index', ['track' => 'development']))
             ->assertSee('Dev Deep Dive')->assertDontSee('Sales Master');

@@ -7,12 +7,23 @@ use Illuminate\Database\Eloquent\Model;
 
 class CourseSession extends Model
 {
+    use Concerns\HasLocalizedFields;
     use HasFactory;
 
     protected $fillable = [
-        'course_id', 'title', 'session_at', 'duration_minutes',
-        'location', 'meeting_url', 'instructor', 'notes',
+        'course_id', 'title_ar', 'title_en', 'session_at', 'duration_minutes',
+        'location_ar', 'location_en', 'meeting_url', 'instructor', 'notes',
     ];
+
+    public function getTitleAttribute(): ?string
+    {
+        return $this->loc('title');
+    }
+
+    public function getLocationAttribute(): ?string
+    {
+        return $this->loc('location');
+    }
 
     protected $casts = ['session_at' => 'datetime'];
 

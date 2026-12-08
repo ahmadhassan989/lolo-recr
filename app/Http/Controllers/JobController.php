@@ -22,7 +22,8 @@ class JobController extends Controller
             ->when($request->filled('search'), function ($query) use ($request) {
                 $term = '%'.trim($request->input('search')).'%';
                 $query->where(function ($inner) use ($term) {
-                    $inner->where('title', 'like', $term)
+                    $inner->where('title_ar', 'like', $term)
+                        ->orWhere('title_en', 'like', $term)
                         ->orWhere('department', 'like', $term);
                 });
             })
@@ -44,7 +45,7 @@ class JobController extends Controller
     {
         $this->authorize('jobs.manage');
 
-        $projects = Project::query()->orderBy('title')->get(['id', 'title']);
+        $projects = Project::query()->orderBy('title_ar')->get(['id', 'title_ar', 'title_en']);
 
         return view('jobs.create', compact('projects'));
     }
@@ -85,7 +86,7 @@ class JobController extends Controller
     {
         $this->authorize('jobs.manage');
 
-        $projects = Project::query()->orderBy('title')->get(['id', 'title']);
+        $projects = Project::query()->orderBy('title_ar')->get(['id', 'title_ar', 'title_en']);
 
         return view('jobs.edit', compact('job', 'projects'));
     }
@@ -125,12 +126,16 @@ class JobController extends Controller
     protected function validatedData(Request $request, ?int $jobId = null): array
     {
         return $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'department' => ['nullable', 'string', 'max:255'],
             'project_id' => ['nullable', 'exists:projects,id'],
-            'location' => ['nullable', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'requirements' => ['nullable', 'string'],
+            'location_ar' => ['nullable', 'string', 'max:255'],
+            'location_en' => ['nullable', 'string', 'max:255'],
+            'description_ar' => ['nullable', 'string'],
+            'description_en' => ['nullable', 'string'],
+            'requirements_ar' => ['nullable', 'string'],
+            'requirements_en' => ['nullable', 'string'],
             'skills' => ['nullable', 'string'],
             'employment_type' => ['required', 'in:full_time,part_time,contract,internship'],
             'salary_range' => ['nullable', 'string', 'max:255'],

@@ -7,9 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Quiz extends Model
 {
-    use HasFactory;
+    use Concerns\HasLocalizedFields, HasFactory;
 
-    protected $fillable = ['course_id', 'lesson_id', 'title', 'pass_score'];
+    protected $fillable = ['course_id', 'lesson_id', 'title_ar', 'title_en', 'pass_score'];
+
+    public function getTitleAttribute(): ?string
+    {
+        return $this->loc('title');
+    }
 
     public function course()
     {

@@ -8,18 +8,30 @@
 
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Title</label>
+        <label class="block text-sm font-medium text-gray-700">Title — Arabic *</label>
         <input
             type="text"
-            name="title"
-            value="{{ old('title', $project->title ?? '') }}"
+            name="title_ar"
+            dir="rtl"
+            value="{{ old('title_ar', $project->title_ar ?? '') }}"
             required
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
         >
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Department</label>
+        <label class="block text-sm font-medium text-gray-700">Title — English (optional)</label>
+        <input
+            type="text"
+            name="title_en"
+            dir="ltr"
+            value="{{ old('title_en', $project->title_en ?? '') }}"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >
+    </div>
+
+    <div class="space-y-3">
+        <label class="block text-sm font-medium text-gray-700">Department *</label>
         <input
             type="text"
             name="department"
@@ -30,12 +42,24 @@
     </div>
 
     <div class="space-y-3">
-        <label class="block text-sm font-medium text-gray-700">Location</label>
+        <label class="block text-sm font-medium text-gray-700">Location — Arabic *</label>
         <input
             type="text"
-            name="location"
-            value="{{ old('location', $project->location ?? '') }}"
+            name="location_ar"
+            dir="rtl"
+            value="{{ old('location_ar', $project->location_ar ?? '') }}"
             required
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >
+    </div>
+
+    <div class="space-y-3">
+        <label class="block text-sm font-medium text-gray-700">Location — English (optional)</label>
+        <input
+            type="text"
+            name="location_en"
+            dir="ltr"
+            value="{{ old('location_en', $project->location_en ?? '') }}"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
         >
     </div>
@@ -70,13 +94,25 @@
     </div>
 </div>
 
-<div class="space-y-3">
-    <label class="block text-sm font-medium text-gray-700">Description</label>
-    <textarea
-        name="description"
-        rows="4"
-        class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
-    >{{ old('description', $project->description ?? '') }}</textarea>
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <div class="space-y-3">
+        <label class="block text-sm font-medium text-gray-700">Description — Arabic</label>
+        <textarea
+            name="description_ar"
+            dir="rtl"
+            rows="4"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >{{ old('description_ar', $project->description_ar ?? '') }}</textarea>
+    </div>
+    <div class="space-y-3">
+        <label class="block text-sm font-medium text-gray-700">Description — English (optional)</label>
+        <textarea
+            name="description_en"
+            dir="ltr"
+            rows="4"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >{{ old('description_en', $project->description_en ?? '') }}</textarea>
+    </div>
 </div>
 
 <div class="flex justify-end gap-3">

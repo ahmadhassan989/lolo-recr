@@ -6,9 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class QuizQuestion extends Model
 {
-    protected $fillable = ['quiz_id', 'question', 'options', 'correct_option', 'position'];
+    use Concerns\HasLocalizedFields;
 
-    protected $casts = ['options' => 'array'];
+    protected $fillable = ['quiz_id', 'question_ar', 'question_en', 'options_ar', 'options_en', 'correct_option', 'position'];
+
+    protected $casts = ['options_ar' => 'array', 'options_en' => 'array'];
+
+    public function getQuestionAttribute(): ?string
+    {
+        return $this->loc('question');
+    }
+
+    public function getOptionsAttribute(): array
+    {
+        return $this->loc('options') ?? [];
+    }
 
     public function quiz()
     {

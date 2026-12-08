@@ -25,9 +25,9 @@ class CourseCertified extends Notification
         $name = trim(($notifiable->first_name ?? '').' '.($notifiable->last_name ?? ''));
 
         return (new MailMessage)
-            ->subject($this->mailT('mail_cert_subject', ['course' => $course->title], $l))
+            ->subject($this->mailT('mail_cert_subject', ['course' => $course->loc('title', $l)], $l))
             ->greeting($this->mailT('mail_cert_greeting', ['name' => $name !== '' ? $name : __('careers.mail_graduate', [], $l)], $l))
-            ->line($this->mailT('mail_cert_done', ['course' => $course->title], $l))
+            ->line($this->mailT('mail_cert_done', ['course' => $course->loc('title', $l)], $l))
             ->line($this->mailT('mail_cert_number', ['no' => $this->enrollment->certificate_no], $l))
             ->line($this->mailT('mail_cert_pool', [], $l));
     }

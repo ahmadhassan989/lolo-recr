@@ -67,15 +67,16 @@ class LearnController extends Controller
         abort_if($session->course_id !== $enrollment->course_id, 404);
         abort_unless($enrollment->isLearning() || $enrollment->status === 'certified', 403);
 
+        $l = $enrollment->candidate->locale ?? app()->getLocale();
         $ics = \App\Support\Ics::event(
             uid: 'session-'.$session->id,
-            summary: $session->title.' — '.$enrollment->course->title,
+            summary: $session->loc('title', $l).' — '.$enrollment->course->loc('title', $l),
             start: $session->session_at,
             end: $session->session_at->copy()->addMinutes($session->duration_minutes),
-            description: 'Live session for '.$enrollment->course->title
+            description: 'Live session for '.$enrollment->course->loc('title', $l)
                 .($session->instructor ? ' | Instructor: '.$session->instructor : '')
                 .($session->meeting_url ? ' | Join: '.$session->meeting_url : ''),
-            location: $session->location ?? $session->meeting_url,
+            location: $session->loc('location', $l) ?? $session->meeting_url,
         );
 
         return response($ics, 200, [

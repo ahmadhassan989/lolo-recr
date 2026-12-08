@@ -192,4 +192,4 @@ Route::middleware(['auth', 'locale'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::middleware('locale')->group(__DIR__.'/auth.php');

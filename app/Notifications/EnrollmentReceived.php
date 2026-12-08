@@ -25,9 +25,9 @@ class EnrollmentReceived extends Notification
         $name = trim(($notifiable->first_name ?? '').' '.($notifiable->last_name ?? ''));
 
         return (new MailMessage)
-            ->subject($this->mailT('mail_enroll_subject', ['course' => $course->title], $l))
+            ->subject($this->mailT('mail_enroll_subject', ['course' => $course->loc('title', $l)], $l))
             ->greeting($this->mailT('mail_greeting', ['name' => $name !== '' ? $name : __('careers.mail_there', [], $l)], $l))
-            ->line($this->mailT('mail_enroll_received', ['course' => $course->title, 'app' => config('app.name')], $l))
+            ->line($this->mailT('mail_enroll_received', ['course' => $course->loc('title', $l), 'app' => config('app.name')], $l))
             ->line($this->mailT('mail_enroll_review', [], $l))
             ->line($this->mailT('mail_enroll_ref', ['id' => $this->enrollment->id], $l));
     }

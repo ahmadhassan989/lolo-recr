@@ -25,9 +25,13 @@
                 @endif
                 <h3 class="font-semibold text-slate-900">Course details</h3>
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Title</label>
-                        <input name="title" value="{{ old('title', $course->title) }}" required class="w-full rounded border-slate-300 text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Title — Arabic *</label>
+                        <input name="title_ar" dir="rtl" value="{{ old('title_ar', $course->title_ar) }}" required class="w-full rounded border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Title — English (optional)</label>
+                        <input name="title_en" dir="ltr" value="{{ old('title_en', $course->title_en) }}" class="w-full rounded border-slate-300 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Track</label>
@@ -65,17 +69,29 @@
                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Instructor</label>
                         <input name="instructor_name" value="{{ old('instructor_name', $course->instructor_name) }}" class="w-full rounded border-slate-300 text-sm">
                     </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Summary (card blurb)</label>
-                        <input name="summary" maxlength="300" value="{{ old('summary', $course->summary) }}" class="w-full rounded border-slate-300 text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Summary — Arabic</label>
+                        <input name="summary_ar" dir="rtl" maxlength="300" value="{{ old('summary_ar', $course->summary_ar) }}" class="w-full rounded border-slate-300 text-sm">
                     </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Description</label>
-                        <textarea name="description" rows="4" class="w-full rounded border-slate-300 text-sm">{{ old('description', $course->description) }}</textarea>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Summary — English</label>
+                        <input name="summary_en" dir="ltr" maxlength="300" value="{{ old('summary_en', $course->summary_en) }}" class="w-full rounded border-slate-300 text-sm">
                     </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">What students will learn (one per line)</label>
-                        <textarea name="outcomes" rows="3" class="w-full rounded border-slate-300 text-sm">{{ old('outcomes', $course->outcomes) }}</textarea>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Description — Arabic</label>
+                        <textarea name="description_ar" dir="rtl" rows="4" class="w-full rounded border-slate-300 text-sm">{{ old('description_ar', $course->description_ar) }}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Description — English</label>
+                        <textarea name="description_en" dir="ltr" rows="4" class="w-full rounded border-slate-300 text-sm">{{ old('description_en', $course->description_en) }}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">What students learn — Arabic (one per line)</label>
+                        <textarea name="outcomes_ar" dir="rtl" rows="3" class="w-full rounded border-slate-300 text-sm">{{ old('outcomes_ar', $course->outcomes_ar) }}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">What students learn — English</label>
+                        <textarea name="outcomes_en" dir="ltr" rows="3" class="w-full rounded border-slate-300 text-sm">{{ old('outcomes_en', $course->outcomes_en) }}</textarea>
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Skills gained (comma separated — added to graduate profile)</label>
@@ -100,13 +116,15 @@
                     <div x-show="showAdd" x-cloak class="mt-4 rounded-lg border border-ark-divider bg-ark-bg/50 p-4" x-transition>
                         <form method="POST" action="{{ route('admin.courses.lessons.store', $course) }}" class="grid gap-3 sm:grid-cols-2">
                             @csrf
-                            <input name="title" placeholder="Lesson title" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                            <input name="title_ar" dir="rtl" placeholder="عنوان الدرس (عربي) *" required class="rounded border-slate-300 text-sm">
+                            <input name="title_en" dir="ltr" placeholder="Lesson title (English — optional)" class="rounded border-slate-300 text-sm">
                             <select name="type" class="rounded border-slate-300 text-sm">
                                 <option value="video">Video</option><option value="text">Text</option><option value="file">File/material</option>
                             </select>
                             <input type="number" name="duration_minutes" placeholder="Minutes" min="1" value="10" class="rounded border-slate-300 text-sm">
                             <input name="video_url" placeholder="Video URL (YouTube/Vimeo)" class="rounded border-slate-300 text-sm sm:col-span-2">
-                            <textarea name="content" rows="2" placeholder="Text content / notes" class="rounded border-slate-300 text-sm sm:col-span-2"></textarea>
+                            <textarea name="content_ar" dir="rtl" rows="2" placeholder="المحتوى النصي (عربي)" class="rounded border-slate-300 text-sm"></textarea>
+                            <textarea name="content_en" dir="ltr" rows="2" placeholder="Text content (English — optional)" class="rounded border-slate-300 text-sm"></textarea>
                             <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="is_preview" value="1" class="rounded text-ark-navy"> Free preview lesson</label>
                             <div class="sm:col-span-2"><x-primary-button>Add lesson</x-primary-button></div>
                         </form>
@@ -133,7 +151,8 @@
                                 </div>
                                 <form x-show="edit" x-cloak method="POST" action="{{ route('admin.courses.lessons.update', [$course, $lesson]) }}" class="mt-3 grid gap-3 rounded-lg border border-slate-100 bg-slate-50 p-4 sm:grid-cols-2">
                                     @csrf @method('PUT')
-                                    <input name="title" value="{{ $lesson->title }}" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                                    <input name="title_ar" dir="rtl" value="{{ $lesson->title_ar }}" required class="rounded border-slate-300 text-sm">
+                                    <input name="title_en" dir="ltr" value="{{ $lesson->title_en }}" placeholder="English title" class="rounded border-slate-300 text-sm">
                                     <select name="type" class="rounded border-slate-300 text-sm">
                                         @foreach (['video', 'text', 'file'] as $t)
                                             <option value="{{ $t }}" @selected($lesson->type === $t)>{{ ucfirst($t) }}</option>
@@ -144,7 +163,8 @@
                                         <input type="number" name="position" value="{{ $lesson->position }}" min="0" class="w-full rounded border-slate-300 text-sm" placeholder="Pos">
                                     </div>
                                     <input name="video_url" value="{{ $lesson->video_url }}" placeholder="Video URL" class="rounded border-slate-300 text-sm sm:col-span-2">
-                                    <textarea name="content" rows="2" class="rounded border-slate-300 text-sm sm:col-span-2">{{ $lesson->content }}</textarea>
+                                    <textarea name="content_ar" dir="rtl" rows="2" class="rounded border-slate-300 text-sm">{{ $lesson->content_ar }}</textarea>
+                                    <textarea name="content_en" dir="ltr" rows="2" class="rounded border-slate-300 text-sm">{{ $lesson->content_en }}</textarea>
                                     <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="is_preview" value="1" @checked($lesson->is_preview) class="rounded text-ark-navy"> Free preview</label>
                                     <div class="sm:col-span-2"><x-primary-button>Save lesson</x-primary-button></div>
                                 </form>
@@ -175,12 +195,13 @@
                     @endforeach
 
                     <div class="mt-5 rounded-lg border border-ark-divider bg-ark-bg/40 p-4"
-                         x-data="{ qs: [{question:'',options:['','','',''],correct_option:0}] }">
+                         x-data="{ qs: [{question_ar:'',question_en:'',options_ar:['','','',''],options_en:['','','',''],correct_option:0}] }">
                         <h4 class="text-sm font-semibold text-slate-800">New quiz</h4>
                         <form method="POST" action="{{ route('admin.courses.quizzes.store', $course) }}" class="mt-3 space-y-4">
                             @csrf
                             <div class="grid gap-3 sm:grid-cols-3">
-                                <input name="title" placeholder="Quiz title" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                                <input name="title_ar" dir="rtl" placeholder="عنوان الاختبار (عربي) *" required class="rounded border-slate-300 text-sm">
+                                <input name="title_en" dir="ltr" placeholder="Quiz title (English — optional)" class="rounded border-slate-300 text-sm">
                                 <input type="number" name="pass_score" min="1" max="100" value="70" placeholder="Pass %" class="rounded border-slate-300 text-sm">
                             </div>
 
@@ -190,11 +211,13 @@
                                         <span class="text-xs font-bold text-slate-400" x-text="'Question ' + (qi + 1)"></span>
                                         <button type="button" x-show="qs.length > 1" @click="qs.splice(qi, 1)" class="text-xs text-rose-500">remove</button>
                                     </div>
-                                    <input :name="'questions[' + qi + '][question]'" x-model="q.question" placeholder="Question text" required class="w-full rounded border-slate-300 text-sm">
-                                    <template x-for="(o, oi) in q.options" :key="oi">
-                                        <div class="flex items-center gap-2">
+                                    <input :name="'questions[' + qi + '][question_ar]'" x-model="q.question_ar" dir="rtl" placeholder="نص السؤال (عربي) *" required class="w-full rounded border-slate-300 text-sm">
+                                    <input :name="'questions[' + qi + '][question_en]'" x-model="q.question_en" dir="ltr" placeholder="Question text (English — optional)" class="w-full rounded border-slate-300 text-sm">
+                                    <template x-for="(o, oi) in q.options_ar" :key="oi">
+                                        <div class="grid gap-2 sm:grid-cols-[auto_1fr_1fr] sm:items-center">
                                             <input type="radio" :name="'questions[' + qi + '][correct_option]'" :value="oi" x-model="q.correct_option" class="text-ark-navy">
-                                            <input :name="'questions[' + qi + '][options][' + oi + ']'" x-model="q.options[oi]" :placeholder="'Option ' + (oi + 1)" required class="w-full rounded border-slate-300 text-sm">
+                                            <input :name="'questions[' + qi + '][options_ar][' + oi + ']'" x-model="q.options_ar[oi]" dir="rtl" :placeholder="'خيار ' + (oi + 1) + ' (عربي)'" required class="w-full rounded border-slate-300 text-sm">
+                                            <input :name="'questions[' + qi + '][options_en][' + oi + ']'" x-model="q.options_en[oi]" dir="ltr" :placeholder="'Option ' + (oi + 1) + ' (EN — optional)'" class="w-full rounded border-slate-300 text-sm">
                                         </div>
                                     </template>
                                     <p class="text-xs text-slate-400">Select the radio next to the correct answer.</p>
@@ -202,7 +225,7 @@
                             </template>
 
                             <div class="flex gap-3">
-                                <button type="button" @click="qs.push({question:'',options:['','','',''],correct_option:0})" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">+ Question</button>
+                                <button type="button" @click="qs.push({question_ar:'',question_en:'',options_ar:['','','',''],options_en:['','','',''],correct_option:0})" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">+ Question</button>
                                 <x-primary-button>Save quiz</x-primary-button>
                             </div>
                         </form>
@@ -220,7 +243,8 @@
                     <div x-show="showAdd" x-cloak class="mt-4 rounded-lg border border-ark-divider bg-ark-bg/50 p-4" x-transition>
                         <form method="POST" action="{{ route('admin.courses.cohorts.store', $course) }}" class="grid gap-3 sm:grid-cols-2">
                             @csrf
-                            <input name="name" placeholder="e.g. January 2026 intake" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                            <input name="name_ar" dir="rtl" placeholder="مثال: دفعة كانون الثاني 2026 *" required class="rounded border-slate-300 text-sm">
+                            <input name="name_en" dir="ltr" placeholder="e.g. January 2026 intake (English — optional)" class="rounded border-slate-300 text-sm">
                             <div><label class="block text-xs text-slate-500">Starts</label><input type="date" name="starts_at" class="mt-1 w-full rounded border-slate-300 text-sm"></div>
                             <div><label class="block text-xs text-slate-500">Ends</label><input type="date" name="ends_at" class="mt-1 w-full rounded border-slate-300 text-sm"></div>
                             <input type="number" name="capacity" placeholder="Seats (blank = unlimited)" min="1" class="rounded border-slate-300 text-sm">
@@ -249,7 +273,8 @@
                                 </div>
                                 <form x-show="edit" x-cloak method="POST" action="{{ route('admin.courses.cohorts.update', [$course, $cohort]) }}" class="mt-3 grid w-full gap-3 rounded-lg border border-slate-100 bg-slate-50 p-4 sm:grid-cols-2">
                                     @csrf @method('PUT')
-                                    <input name="name" value="{{ $cohort->name }}" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                                    <input name="name_ar" dir="rtl" value="{{ $cohort->name_ar }}" required class="rounded border-slate-300 text-sm">
+                                    <input name="name_en" dir="ltr" value="{{ $cohort->name_en }}" placeholder="English name" class="rounded border-slate-300 text-sm">
                                     <div><label class="block text-xs text-slate-500">Starts</label><input type="date" name="starts_at" value="{{ $cohort->starts_at?->format('Y-m-d') }}" class="mt-1 w-full rounded border-slate-300 text-sm"></div>
                                     <div><label class="block text-xs text-slate-500">Ends</label><input type="date" name="ends_at" value="{{ $cohort->ends_at?->format('Y-m-d') }}" class="mt-1 w-full rounded border-slate-300 text-sm"></div>
                                     <input type="number" name="capacity" value="{{ $cohort->capacity }}" placeholder="Seats" min="1" class="rounded border-slate-300 text-sm">
@@ -272,11 +297,13 @@
                     <div x-show="showAdd" x-cloak class="mt-4 rounded-lg border border-ark-divider bg-ark-bg/50 p-4" x-transition>
                         <form method="POST" action="{{ route('admin.courses.sessions.store', $course) }}" class="grid gap-3 sm:grid-cols-2">
                             @csrf
-                            <input name="title" placeholder="Session title" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                            <input name="title_ar" dir="rtl" placeholder="عنوان الجلسة (عربي) *" required class="rounded border-slate-300 text-sm">
+                            <input name="title_en" dir="ltr" placeholder="Session title (English — optional)" class="rounded border-slate-300 text-sm">
                             <input type="datetime-local" name="session_at" required class="rounded border-slate-300 text-sm">
                             <input type="number" name="duration_minutes" placeholder="Minutes" min="15" value="60" class="rounded border-slate-300 text-sm">
                             <input name="instructor" placeholder="Instructor" class="rounded border-slate-300 text-sm">
-                            <input name="location" placeholder="Location (or leave blank for online)" class="rounded border-slate-300 text-sm">
+                            <input name="location_ar" dir="rtl" placeholder="المكان (عربي — اتركه فارغاً لأونلاين)" class="rounded border-slate-300 text-sm">
+                            <input name="location_en" dir="ltr" placeholder="Location (English — optional)" class="rounded border-slate-300 text-sm">
                             <input name="meeting_url" placeholder="Meeting URL (Zoom/Meet)" class="rounded border-slate-300 text-sm sm:col-span-2">
                             <div class="sm:col-span-2"><x-primary-button>Schedule</x-primary-button></div>
                         </form>
@@ -304,11 +331,13 @@
                                 </div>
                                 <form x-show="edit" x-cloak method="POST" action="{{ route('admin.courses.sessions.update', [$course, $session]) }}" class="mt-3 grid w-full gap-3 rounded-lg border border-slate-100 bg-slate-50 p-4 sm:grid-cols-2">
                                     @csrf @method('PUT')
-                                    <input name="title" value="{{ $session->title }}" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                                    <input name="title_ar" dir="rtl" value="{{ $session->title_ar }}" required class="rounded border-slate-300 text-sm">
+                                    <input name="title_en" dir="ltr" value="{{ $session->title_en }}" placeholder="English title" class="rounded border-slate-300 text-sm">
                                     <input type="datetime-local" name="session_at" value="{{ $session->session_at->format('Y-m-d\TH:i') }}" required class="rounded border-slate-300 text-sm">
                                     <input type="number" name="duration_minutes" value="{{ $session->duration_minutes }}" min="15" class="rounded border-slate-300 text-sm">
                                     <input name="instructor" value="{{ $session->instructor }}" placeholder="Instructor" class="rounded border-slate-300 text-sm">
-                                    <input name="location" value="{{ $session->location }}" placeholder="Location" class="rounded border-slate-300 text-sm">
+                                    <input name="location_ar" dir="rtl" value="{{ $session->location_ar }}" placeholder="المكان (عربي)" class="rounded border-slate-300 text-sm">
+                                    <input name="location_en" dir="ltr" value="{{ $session->location_en }}" placeholder="Location (English)" class="rounded border-slate-300 text-sm">
                                     <input name="meeting_url" value="{{ $session->meeting_url }}" placeholder="Meeting URL" class="rounded border-slate-300 text-sm sm:col-span-2">
                                     <div class="sm:col-span-2"><x-primary-button>Save session</x-primary-button></div>
                                 </form>

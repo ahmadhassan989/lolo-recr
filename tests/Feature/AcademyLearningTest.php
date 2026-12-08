@@ -27,14 +27,14 @@ class AcademyLearningTest extends TestCase
     private function enrolledStudent(): array
     {
         $course = Course::create([
-            'title' => 'Sales Basics', 'track' => 'sales', 'level' => 'beginner',
+            'title_ar' => 'Sales Basics', 'title_en' => 'Sales Basics', 'track' => 'sales', 'level' => 'beginner',
             'status' => 'published', 'skills' => 'Closing, CRM',
         ]);
-        $l1 = $course->lessons()->create(['title' => 'L1', 'type' => 'text', 'position' => 1]);
-        $l2 = $course->lessons()->create(['title' => 'L2', 'type' => 'video', 'position' => 2]);
-        $quiz = $course->quizzes()->create(['title' => 'Final', 'pass_score' => 50]);
-        $quiz->questions()->create(['question' => 'Q1', 'options' => ['a', 'b'], 'correct_option' => 1, 'position' => 1]);
-        $quiz->questions()->create(['question' => 'Q2', 'options' => ['a', 'b'], 'correct_option' => 0, 'position' => 2]);
+        $l1 = $course->lessons()->create(['title_ar' => 'L1', 'title_en' => 'L1', 'type' => 'text', 'position' => 1]);
+        $l2 = $course->lessons()->create(['title_ar' => 'L2', 'title_en' => 'L2', 'type' => 'video', 'position' => 2]);
+        $quiz = $course->quizzes()->create(['title_ar' => 'Final', 'title_en' => 'Final', 'pass_score' => 50]);
+        $quiz->questions()->create(['question_ar' => 'Q1', 'question_en' => 'Q1', 'options_ar' => ['a', 'b'], 'correct_option' => 1, 'position' => 1]);
+        $quiz->questions()->create(['question_ar' => 'Q2', 'question_en' => 'Q2', 'options_ar' => ['a', 'b'], 'correct_option' => 0, 'position' => 2]);
 
         $user = $this->userWithRole('student');
         $candidate = Candidate::factory()->create(['email' => strtolower($user->email), 'user_id' => $user->id]);
@@ -132,8 +132,8 @@ class AcademyLearningTest extends TestCase
 
         $this->get(route('learn.index'))->assertRedirect(); // guests → login
 
-        $otherCourse = Course::create(['title' => 'Other', 'status' => 'published', 'track' => 'general']);
-        $foreign = $otherCourse->lessons()->create(['title' => 'F', 'type' => 'text', 'position' => 1]);
+        $otherCourse = Course::create(['title_ar' => 'Other', 'title_en' => 'Other', 'status' => 'published', 'track' => 'general']);
+        $foreign = $otherCourse->lessons()->create(['title_ar' => 'F', 'title_en' => 'F', 'type' => 'text', 'position' => 1]);
 
         $this->actingAs($user)->post(route('learn.lesson.complete', [$enrollment, $foreign]))->assertNotFound();
     }

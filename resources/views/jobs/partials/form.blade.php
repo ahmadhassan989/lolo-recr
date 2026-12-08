@@ -1,13 +1,24 @@
 @php($job = $job ?? null)
 
 <div class="grid gap-4 md:grid-cols-2">
-    <div class="space-y-1 md:col-span-2">
-        <label class="block text-sm font-medium text-gray-700">Title</label>
+    <div class="space-y-1">
+        <label class="block text-sm font-medium text-gray-700">Title — Arabic *</label>
         <input
             type="text"
-            name="title"
-            value="{{ old('title', $job->title ?? '') }}"
+            name="title_ar"
+            dir="rtl"
+            value="{{ old('title_ar', $job->title_ar ?? '') }}"
             required
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >
+    </div>
+    <div class="space-y-1">
+        <label class="block text-sm font-medium text-gray-700">Title — English (optional)</label>
+        <input
+            type="text"
+            name="title_en"
+            dir="ltr"
+            value="{{ old('title_en', $job->title_en ?? '') }}"
             class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
         >
     </div>
@@ -38,32 +49,69 @@
     </div>
 </div>
 
-<div class="space-y-1">
-    <label class="block text-sm font-medium text-gray-700">Location</label>
-    <input
-        type="text"
-        name="location"
-        value="{{ old('location', $job->location ?? '') }}"
-        class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
-    >
+<div class="grid gap-4 md:grid-cols-2">
+    <div class="space-y-1">
+        <label class="block text-sm font-medium text-gray-700">Location — Arabic</label>
+        <input
+            type="text"
+            name="location_ar"
+            dir="rtl"
+            value="{{ old('location_ar', $job->location_ar ?? '') }}"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >
+    </div>
+    <div class="space-y-1">
+        <label class="block text-sm font-medium text-gray-700">Location — English (optional)</label>
+        <input
+            type="text"
+            name="location_en"
+            dir="ltr"
+            value="{{ old('location_en', $job->location_en ?? '') }}"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >
+    </div>
 </div>
 
-<div class="space-y-1">
-    <label class="block text-sm font-medium text-gray-700">Description</label>
-    <textarea
-        name="description"
-        rows="4"
-        class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
-    >{{ old('description', $job->description ?? '') }}</textarea>
+<div class="grid gap-4 md:grid-cols-2">
+    <div class="space-y-1">
+        <label class="block text-sm font-medium text-gray-700">Description — Arabic</label>
+        <textarea
+            name="description_ar"
+            dir="rtl"
+            rows="4"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >{{ old('description_ar', $job->description_ar ?? '') }}</textarea>
+    </div>
+    <div class="space-y-1">
+        <label class="block text-sm font-medium text-gray-700">Description — English (optional)</label>
+        <textarea
+            name="description_en"
+            dir="ltr"
+            rows="4"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >{{ old('description_en', $job->description_en ?? '') }}</textarea>
+    </div>
 </div>
 
-<div class="space-y-1">
-    <label class="block text-sm font-medium text-gray-700">Requirements</label>
-    <textarea
-        name="requirements"
-        rows="4"
-        class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
-    >{{ old('requirements', $job->requirements ?? '') }}</textarea>
+<div class="grid gap-4 md:grid-cols-2">
+    <div class="space-y-1">
+        <label class="block text-sm font-medium text-gray-700">Requirements — Arabic</label>
+        <textarea
+            name="requirements_ar"
+            dir="rtl"
+            rows="4"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >{{ old('requirements_ar', $job->requirements_ar ?? '') }}</textarea>
+    </div>
+    <div class="space-y-1">
+        <label class="block text-sm font-medium text-gray-700">Requirements — English (optional)</label>
+        <textarea
+            name="requirements_en"
+            dir="ltr"
+            rows="4"
+            class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500"
+        >{{ old('requirements_en', $job->requirements_en ?? '') }}</textarea>
+    </div>
 </div>
 
 <div class="space-y-1">

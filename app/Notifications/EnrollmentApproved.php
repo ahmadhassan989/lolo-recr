@@ -23,9 +23,9 @@ class EnrollmentApproved extends Notification
         $l = $this->localeFor($notifiable);
         $course = $this->enrollment->course;
         $mail = (new MailMessage)
-            ->subject($this->mailT('mail_approved_subject', ['course' => $course->title], $l))
+            ->subject($this->mailT('mail_approved_subject', ['course' => $course->loc('title', $l)], $l))
             ->greeting($this->mailT('mail_approved_greeting', [], $l))
-            ->line($this->mailT('mail_approved_line', ['course' => $course->title], $l))
+            ->line($this->mailT('mail_approved_line', ['course' => $course->loc('title', $l)], $l))
             ->line($this->mailT('mail_approved_signin', [], $l))
             ->action($this->mailT('mail_approved_cta', [], $l), route('learn.index'));
 

@@ -48,9 +48,9 @@ class ApplicationController extends Controller
             ->withQueryString();
 
         $projectOptions = Project::query()
-            ->orderBy('title')
+            ->orderBy('title_ar')
             ->when($projectIds, fn ($query) => $query->whereIn('id', $projectIds->all()))
-            ->get(['id', 'title']);
+            ->get(['id', 'title_ar', 'title_en']);
 
         $filters = $request->only(['status', 'project_id', 'search', 'date_from', 'date_to']);
 
@@ -79,9 +79,9 @@ class ApplicationController extends Controller
             ->each(fn ($application) => $columns[$application->status]?->push($application));
 
         $projectOptions = Project::query()
-            ->orderBy('title')
+            ->orderBy('title_ar')
             ->when($projectIds, fn ($query) => $query->whereIn('id', $projectIds->all()))
-            ->get(['id', 'title']);
+            ->get(['id', 'title_ar', 'title_en']);
 
         $filters = $request->only(['project_id']);
 

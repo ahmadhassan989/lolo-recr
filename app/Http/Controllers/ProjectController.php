@@ -25,7 +25,8 @@ class ProjectController extends Controller
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = '%'.trim($request->input('search')).'%';
                 $query->where(function ($inner) use ($search) {
-                    $inner->where('title', 'like', $search)
+                    $inner->where('title_ar', 'like', $search)
+                        ->orWhere('title_en', 'like', $search)
                         ->orWhere('department', 'like', $search);
                 });
             })
@@ -80,10 +81,13 @@ class ProjectController extends Controller
         $this->authorize('create', Project::class);
 
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'department' => ['required', 'string', 'max:255'],
-            'location' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
+            'location_ar' => ['required', 'string', 'max:255'],
+            'location_en' => ['nullable', 'string', 'max:255'],
+            'description_ar' => ['nullable', 'string'],
+            'description_en' => ['nullable', 'string'],
             'status' => ['required', 'in:open,closed'],
             'team_lead_id' => ['nullable', 'exists:users,id'],
         ]);
@@ -128,10 +132,13 @@ class ProjectController extends Controller
         $this->authorize('update', $project);
 
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title_ar' => ['required', 'string', 'max:255'],
+            'title_en' => ['nullable', 'string', 'max:255'],
             'department' => ['required', 'string', 'max:255'],
-            'location' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
+            'location_ar' => ['required', 'string', 'max:255'],
+            'location_en' => ['nullable', 'string', 'max:255'],
+            'description_ar' => ['nullable', 'string'],
+            'description_en' => ['nullable', 'string'],
             'status' => ['required', 'in:open,closed'],
             'team_lead_id' => ['nullable', 'exists:users,id'],
         ]);

@@ -53,9 +53,9 @@ class InterviewController extends Controller
             ->get();
 
         $projectOptions = Project::query()
-            ->orderBy('title')
+            ->orderBy('title_ar')
             ->when($projectIds, fn ($query) => $query->whereIn('id', $projectIds->all()))
-            ->get(['id', 'title']);
+            ->get(['id', 'title_ar', 'title_en']);
 
         // Academy live sessions share the same calendar for users who can see them
         $sessions = collect();

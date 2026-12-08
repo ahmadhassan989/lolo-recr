@@ -48,9 +48,9 @@
                                         {{ $application->candidate->first_name }} {{ $application->candidate->last_name }}
                                     </a>
                                     <p class="mt-1 text-xs font-semibold text-slate-600">{{ $application->job?->title ?? 'General application' }}</p>
-                                    <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
-                                        <span>{{ $application->project->title }}</span>
-                                        <span>{{ $application->created_at->diffForHumans(null, true) }}</span>
+                                    <div class="mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                                        <span class="min-w-0 truncate">{{ $application->project->title }}</span>
+                                        <span class="shrink-0 whitespace-nowrap">{{ $application->created_at->diffForHumans(null, true) }}</span>
                                     </div>
                                 </article>
                             @empty
