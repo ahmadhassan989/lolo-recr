@@ -9,9 +9,9 @@
 
             <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                 <div class="flex items-center justify-between">
-                    <p class="text-sm text-slate-500">{{ $quiz->questions->count() }} questions · pass at {{ $quiz->pass_score }}%</p>
+                    <p class="text-sm text-slate-500">{{ $quiz->questions->count() }} {{ __('careers.learn_questions') }} · {{ __('careers.learn_pass_at', ['score' => $quiz->pass_score]) }}</p>
                     @if ($lastAttempt)
-                        <p class="text-sm {{ $lastAttempt->passed ? 'text-emerald-600' : 'text-slate-500' }}">Last attempt: {{ $lastAttempt->score }}%</p>
+                        <p class="text-sm {{ $lastAttempt->passed ? 'text-emerald-600' : 'text-slate-500' }}">{{ __('careers.learn_last_attempt') }}: {{ $lastAttempt->score }}%</p>
                     @endif
                 </div>
 
@@ -31,7 +31,7 @@
                         </fieldset>
                     @endforeach
 
-                    <button class="rounded-md bg-ark-navy px-6 py-2.5 text-sm font-semibold text-white shadow-ark-sm hover:bg-ark-ink">Submit answers</button>
+                    <button class="rounded-md bg-ark-navy px-6 py-2.5 text-sm font-semibold text-white shadow-ark-sm hover:bg-ark-ink">{{ __('careers.learn_submit_answers') }}</button>
                 </form>
             </div>
         </div>

@@ -17,9 +17,9 @@
 
             <div class="rounded-xl bg-white p-6 shadow-ark-sm">
                 <div class="flex items-center gap-3 text-xs text-slate-500">
-                    <span class="rounded bg-ark-soft px-2 py-0.5 font-semibold uppercase tracking-wide text-ark-navy">{{ $lesson->type }}</span>
-                    <span>{{ $lesson->duration_minutes }} min</span>
-                    <span>Lesson {{ $idx + 1 }} of {{ $lessons->count() }}</span>
+                    <span class="rounded bg-ark-soft px-2 py-0.5 font-semibold uppercase tracking-wide text-ark-navy">{{ __('careers.learn_type_'.$lesson->type) }}</span>
+                    <span>{{ $lesson->duration_minutes }} {{ __('careers.learn_min') }}</span>
+                    <span>{{ __('careers.learn_lesson_of', ['num' => $idx + 1, 'total' => $lessons->count()]) }}</span>
                 </div>
 
                 @if ($lesson->type === 'video' && $lesson->embedUrl())
@@ -33,28 +33,28 @@
                 @endif
 
                 @if ($lesson->attachment_path)
-                    <a href="{{ asset('storage/'.$lesson->attachment_path) }}" target="_blank" class="mt-4 inline-block text-sm font-semibold text-ark-navy hover:underline">Download material &darr;</a>
+                    <a href="{{ asset('storage/'.$lesson->attachment_path) }}" target="_blank" class="mt-4 inline-block text-sm font-semibold text-ark-navy hover:underline">{{ __('careers.learn_download_material') }} &darr;</a>
                 @endif
 
-                <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-                    <div>
+                <div class="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                    <div class="min-w-0">
                         @if ($prev)
-                            <a href="{{ route('learn.lesson', [$enrollment, $prev]) }}" class="text-sm font-semibold text-slate-500 hover:text-ark-navy">&larr; {{ $prev->title }}</a>
+                            <a href="{{ route('learn.lesson', [$enrollment, $prev]) }}" class="text-sm font-semibold text-slate-500 hover:text-ark-navy">&larr; {{ Str::limit($prev->title, 40) }}</a>
                         @endif
                     </div>
                     @if ($enrollment->isLearning())
                         <form method="POST" action="{{ route('learn.lesson.complete', [$enrollment, $lesson]) }}">
                             @csrf
                             @if ($isDone)
-                                <span class="rounded-md bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700">Completed ✓</span>
+                                <span class="rounded-md bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700">{{ __('careers.learn_completed_lesson') }} ✓</span>
                             @else
-                                <button class="rounded-md bg-ark-navy px-5 py-2 text-sm font-semibold text-white shadow-ark-sm hover:bg-ark-ink">Mark as complete</button>
+                                <button class="rounded-md bg-ark-navy px-5 py-2 text-sm font-semibold text-white shadow-ark-sm hover:bg-ark-ink">{{ __('careers.learn_mark_complete') }}</button>
                             @endif
                         </form>
                     @endif
-                    <div>
+                    <div class="min-w-0 text-end">
                         @if ($next)
-                            <a href="{{ route('learn.lesson', [$enrollment, $next]) }}" class="text-sm font-semibold text-slate-500 hover:text-ark-navy">{{ $next->title }} &rarr;</a>
+                            <a href="{{ route('learn.lesson', [$enrollment, $next]) }}" class="text-sm font-semibold text-slate-500 hover:text-ark-navy">{{ Str::limit($next->title, 40) }} &rarr;</a>
                         @endif
                     </div>
                 </div>

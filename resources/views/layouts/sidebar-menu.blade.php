@@ -39,7 +39,7 @@
                     @endphp
                     <a href="{{ route($item['route']) }}"
                         class="flex items-center rounded-lg px-3 py-2 text-sm font-medium {{ $active ? 'bg-ark-navy text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
-                        {{ $item['label'] }}
+                        {{ __($item['label']) }}
                     </a>
                 @endif
             @endforeach
@@ -56,7 +56,7 @@
                     @endphp
                     <a href="{{ route($item['route']) }}"
                         class="flex items-center rounded-lg px-3 py-2 text-sm font-medium {{ $active ? 'bg-ark-navy text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
-                        {{ $item['label'] }}
+                        {{ __($item['label']) }}
                     </a>
                 @endforeach
             </div>
@@ -67,10 +67,10 @@
         <div class="text-sm font-semibold text-slate-800">{{ $user->name }}</div>
         <div class="text-xs text-slate-500">{{ $user->email }}</div>
         <div class="mt-3 flex items-center gap-3 text-sm">
-            <a href="{{ route('profile.edit') }}" class="text-slate-600 hover:text-slate-900">Profile</a>
+            <a href="{{ route('profile.edit') }}" class="text-slate-600 hover:text-slate-900">{{ __('Profile') }}</a>
             <form method="POST" action="{{ route('logout') }}" class="inline">
                 @csrf
-                <button type="submit" class="text-slate-600 hover:text-slate-900">Logout</button>
+                <button type="submit" class="text-slate-600 hover:text-slate-900">{{ __('Log Out') }}</button>
             </form>
         </div>
         <div class="mt-3 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-widest text-ark-primary">

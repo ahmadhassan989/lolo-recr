@@ -205,6 +205,21 @@ class AcademyV3Test extends TestCase
             ->assertOk()->assertSee('Unpaid')->assertSee('Free');
     }
 
+    public function test_learn_portal_renders_arabic_rtl_when_locale_set(): void
+    {
+        [$course, $user, $candidate, $enrollment] = $this->studentInCourse();
+
+        $response = $this->actingAs($user)->withSession(['locale' => 'ar'])
+            ->get(route('learn.course', $enrollment));
+        $response->assertOk()
+            ->assertSee('dir="rtl"', false)
+            ->assertSee('الدروس');
+
+        $this->actingAs($user)->withSession(['locale' => 'en'])
+            ->get(route('learn.course', $enrollment))
+            ->assertOk()->assertSee('dir="ltr"', false)->assertSee('Lessons');
+    }
+
     public function test_analytics_shows_academy_funnel(): void
     {
         $hr = $this->userWithRole('hr');

@@ -45,6 +45,7 @@
 
             <div class="grid gap-4 lg:grid-cols-[1fr_280px]">
                 <div class="rounded-xl bg-white shadow overflow-hidden">
+                    <div class="overflow-x-auto"><div class="min-w-[700px]">
                     <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-center text-xs font-bold uppercase tracking-wide text-slate-500">
                         @foreach (['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as $day)
                             <div class="px-2 py-2.5">{{ $day }}</div>
@@ -78,6 +79,7 @@
                             @endforeach
                         </div>
                     @endforeach
+                    </div></div>
                 </div>
 
                 <aside class="space-y-3">

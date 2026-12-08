@@ -41,7 +41,7 @@ Route::middleware('locale')->group(function () {
     Route::post('/academy/{course}/enroll', [AcademyController::class, 'submitEnrollment'])->name('academy.enroll.submit');
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'locale'])->group(function () {
     Route::redirect('/dashboard', '/admin/dashboard')->name('dashboard');
 
     Route::resource('projects', ProjectController::class);

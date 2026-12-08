@@ -22,7 +22,7 @@
                 <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow-ark-sm">Filter</button>
             </form>
 
-            <div class="overflow-hidden rounded-xl bg-white shadow-ark-sm">
+            <div class="overflow-x-auto rounded-xl bg-white shadow-ark-sm">
                 <table class="min-w-full divide-y divide-slate-100 text-sm">
                     <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                         <tr>

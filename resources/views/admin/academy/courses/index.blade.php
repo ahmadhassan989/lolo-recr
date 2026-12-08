@@ -26,7 +26,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-hidden rounded-xl bg-white shadow-ark-sm">
+            <div class="overflow-x-auto rounded-xl bg-white shadow-ark-sm">
                 <table class="min-w-full divide-y divide-slate-100 text-sm">
                     <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                         <tr>

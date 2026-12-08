@@ -12,7 +12,7 @@
 
     <div class="py-6">
         <div class="max-w-6xl mx-auto space-y-6 sm:px-6 lg:px-8">
-            <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
                 <table class="min-w-full divide-y divide-slate-200 text-sm">
                     <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                         <tr>
