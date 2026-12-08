@@ -4,11 +4,29 @@
 
 @section('content')
 <section class="hero">
+    <div class="hero-partners">
+        <span class="hero-partner-label">{{ __('careers.hero_partners') }}</span>
+        <div class="hero-partner-logos">
+            <img src="{{ asset('brand/arkan-logo.png') }}" alt="Arkan Al-Barq" class="partner-logo partner-arkan">
+            <span class="partner-x">×</span>
+            <img src="{{ asset('brand/aqari-smart.png') }}" alt="Aqari Smart" class="partner-logo partner-aqari">
+        </div>
+    </div>
     <h1>{{ __('careers.hero_title') }}</h1>
     <p class="hero-sub">{{ __('careers.hero_sub', ['count' => $jobs->total()]) }}</p>
+    <div class="hero-cta">
+        <a href="#jobs" class="btn btn-primary btn-lg">{{ __('careers.hero_cta_jobs') }}</a>
+        <a href="{{ route('academy.index') }}" class="btn btn-outline btn-lg">{{ __('careers.hero_cta_academy') }}</a>
+    </div>
 </section>
 
-<form method="GET" action="{{ route('careers.index') }}" class="filters">
+<div class="how-strip">
+    <div class="how-step"><span class="how-num">1</span><p>{{ __('careers.how_1') }}</p></div>
+    <div class="how-step"><span class="how-num">2</span><p>{{ __('careers.how_2') }}</p></div>
+    <div class="how-step"><span class="how-num">3</span><p>{{ __('careers.how_3') }}</p></div>
+</div>
+
+<form method="GET" action="{{ route('careers.index') }}" class="filters filter-bar">
     <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('careers.search_placeholder') }}" class="filter-search">
     @if ($departments->isNotEmpty())
         <select name="department" class="filter-select">
@@ -32,7 +50,7 @@
     @endif
 </form>
 
-<div class="jobs-grid">
+<div class="jobs-grid" id="jobs">
     @forelse ($jobs as $job)
         <article class="job-card">
             <div class="job-card-top">
@@ -42,15 +60,16 @@
                 @if ($job->employment_type)
                     <span class="badge badge-muted">{{ __('careers.type_'.$job->employment_type) !== 'careers.type_'.$job->employment_type ? __('careers.type_'.$job->employment_type) : str_replace('_', ' ', Str::title($job->employment_type)) }}</span>
                 @endif
-            </div>
-            <h3 class="job-title"><a href="{{ route('careers.show', $job) }}">{{ $job->title }}</a></h3>
-            <ul class="job-meta">
-                <li>{{ $job->location ?? __('careers.remote') }}</li>
-                @if ($job->salary_range)
-                    <li><span dir="ltr">{{ $job->salary_range }}</span></li>
+                @if ($job->created_at)
+                    <span class="job-posted">{{ __('careers.posted', ['time' => $job->created_at->diffForHumans()]) }}</span>
                 @endif
+            </div>
+            <h3 class="job-title"><a href="{{ route('careers.show', $job) }}" class="stretched-link">{{ $job->title }}</a></h3>
+            <ul class="job-meta">
+                <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>{{ $job->location ?? __('careers.remote') }}</li>
                 @if ($job->deadline)
                     <li class="{{ $job->deadline->diffInDays(now()) <= 7 ? 'meta-urgent' : '' }}">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                         {{ __('careers.closes', ['date' => $job->deadline->translatedFormat('M j')]) }}
                     </li>
                 @endif
@@ -62,7 +81,12 @@
                     @endforeach
                 </div>
             @endif
-            <a href="{{ route('careers.show', $job) }}" class="btn btn-ghost"><span class="arrow-next">{{ __('careers.view_position') }}</span></a>
+            <div class="job-card-foot">
+                @if ($job->salary_range)
+                    <span class="job-salary"><span dir="ltr">{{ $job->salary_range }}</span></span>
+                @endif
+                <span class="btn btn-apply">{{ __('careers.card_apply') }}<span class="arrow-next"></span></span>
+            </div>
         </article>
     @empty
         <div class="empty-state">

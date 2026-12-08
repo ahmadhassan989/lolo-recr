@@ -4,8 +4,20 @@
 
 @section('content')
 <section class="hero">
+    <div class="hero-partners">
+        <span class="hero-partner-label">{{ __('careers.hero_partners') }}</span>
+        <div class="hero-partner-logos">
+            <img src="{{ asset('brand/arkan-logo.png') }}" alt="Arkan Al-Barq" class="partner-logo partner-arkan">
+            <span class="partner-x">×</span>
+            <img src="{{ asset('brand/aqari-smart.png') }}" alt="Aqari Smart" class="partner-logo partner-aqari">
+        </div>
+    </div>
     <h1>{{ __('careers.academy_hero_title') }}</h1>
     <p class="hero-sub">{{ __('careers.academy_hero_sub', ['count' => $courses->total()]) }}</p>
+    <div class="hero-cta">
+        <a href="#courses" class="btn btn-primary btn-lg">{{ __('careers.hero_cta_academy') }}</a>
+        <a href="{{ route('careers.index') }}" class="btn btn-outline btn-lg">{{ __('careers.hero_cta_jobs') }}</a>
+    </div>
 </section>
 
 <div class="how-strip">
@@ -14,7 +26,7 @@
     <div class="how-step"><span class="how-num">3</span><p>{{ __('careers.academy_how_3') }}</p></div>
 </div>
 
-<form method="GET" action="{{ route('academy.index') }}" class="filters">
+<form method="GET" action="{{ route('academy.index') }}" class="filters filter-bar">
     <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('careers.academy_search_placeholder') }}" class="filter-search">
     @if ($tracks->isNotEmpty())
         <select name="track" class="filter-select">
@@ -30,25 +42,25 @@
     @endif
 </form>
 
-<div class="jobs-grid">
+<div class="jobs-grid" id="courses">
     @forelse ($courses as $course)
         <article class="job-card">
             <div class="job-card-top">
                 <span class="badge">{{ __('careers.academy_track_'.$course->track) }}</span>
                 <span class="badge badge-muted">{{ __('careers.academy_level_'.$course->level) }}</span>
                 @if ((float) $course->price === 0.0)
-                    <span class="badge badge-muted">{{ __('careers.academy_free') }}</span>
+                    <span class="badge badge-free">{{ __('careers.academy_free') }}</span>
                 @endif
             </div>
-            <h3 class="job-title"><a href="{{ route('academy.show', $course) }}">{{ $course->title }}</a></h3>
+            <h3 class="job-title"><a href="{{ route('academy.show', $course) }}" class="stretched-link">{{ $course->title }}</a></h3>
             @if ($course->summary)
                 <p class="course-summary">{{ $course->summary }}</p>
             @endif
             <ul class="job-meta">
-                <li>{{ __('careers.academy_lessons', ['count' => $course->lessons_count]) }}</li>
-                <li>{{ __('careers.academy_weeks', ['count' => $course->duration_weeks]) }}</li>
+                <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>{{ __('careers.academy_lessons', ['count' => $course->lessons_count]) }}</li>
+                <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>{{ __('careers.academy_weeks', ['count' => $course->duration_weeks]) }}</li>
                 @if ($course->instructor_name)
-                    <li>{{ $course->instructor_name }}</li>
+                    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{{ $course->instructor_name }}</li>
                 @endif
             </ul>
             @if ($course->skills)
@@ -58,7 +70,10 @@
                     @endforeach
                 </div>
             @endif
-            <a href="{{ route('academy.show', $course) }}" class="btn btn-ghost"><span class="arrow-next">{{ __('careers.academy_view_course') }}</span></a>
+            <div class="job-card-foot">
+                <span class="job-salary">{{ (float) $course->price === 0.0 ? __('careers.academy_free') : number_format((float) $course->price, 0).' JOD' }}</span>
+                <span class="btn btn-apply">{{ __('careers.academy_enroll') }}<span class="arrow-next"></span></span>
+            </div>
         </article>
     @empty
         <div class="empty-state">

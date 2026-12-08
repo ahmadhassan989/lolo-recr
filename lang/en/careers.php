@@ -10,6 +10,14 @@ return [
 
     'hero_title' => 'Join Our Team',
     'hero_sub' => ':count open position(s) — find the one that fits you.',
+    'hero_partners' => 'An Arkan Al-Barq academy — in partnership with Aqari Smart',
+    'hero_cta_jobs' => 'Browse positions',
+    'hero_cta_academy' => 'Explore the academy',
+    'card_apply' => 'Apply now',
+    'posted' => 'Posted :time',
+    'how_1' => 'Browse openings and apply in under 2 minutes',
+    'how_2' => 'Our hiring team reviews and reaches out',
+    'how_3' => 'Interview → offer → join the team',
 
     'search_placeholder' => 'Search title, skill or department…',
     'all_departments' => 'All departments',
