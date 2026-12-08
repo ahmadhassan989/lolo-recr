@@ -102,7 +102,7 @@
                 @forelse ($candidate->interviews as $interview)
                     <tr class="align-top">
                         <td class="px-4 py-3 text-gray-700">
-                            {{ $interview->interview_date?->format('M d, Y H:i') ?? '—' }}
+                            {{ $interview->interview_date?->translatedFormat('M d, Y H:i') ?? '—' }}
                         </td>
                         <td class="px-4 py-3 text-gray-600">
                             {{ $interview->project?->title ?? '—' }}

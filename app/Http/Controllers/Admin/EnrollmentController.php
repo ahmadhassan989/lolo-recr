@@ -35,7 +35,7 @@ class EnrollmentController extends Controller
 
         return view('admin.academy.enrollments.index', [
             'enrollments' => $enrollments,
-            'courses' => Course::orderBy('title')->get(['id', 'title_ar', 'title_en']),
+            'courses' => Course::orderBy('title_ar')->get(['id', 'title_ar', 'title_en']),
             'filters' => $request->only('course_id', 'status', 'q'),
         ]);
     }

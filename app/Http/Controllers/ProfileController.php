@@ -21,13 +21,13 @@ class ProfileController extends Controller
 
         $assignedProjects = $user->projectsAssigned()
             ->withCount('applications')
-            ->orderBy('title')
+            ->orderBy('title_ar')
             ->get();
 
         $teamLeadProjects = Project::query()
             ->where('team_lead_id', $user->id)
             ->withCount('applications')
-            ->orderBy('title')
+            ->orderBy('title_ar')
             ->get();
 
         $stats = [

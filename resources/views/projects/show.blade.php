@@ -55,7 +55,7 @@
                             {{ \App\Support\EnumLabel::of($project->status) }}
                         </span>
                     </p>
-                    <p><span class="font-medium text-gray-700">{{ __('admin.created') }}</span> {{ $project->created_at->format('M d, Y') }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.created') }}</span> {{ $project->created_at->translatedFormat('M d, Y') }}</p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.applications_cd92') }}</span> {{ $project->applications->count() }}</p>
                     <div>
                         <span class="font-medium text-gray-700">{{ __('admin.team_lead_175c') }}</span>
@@ -100,7 +100,7 @@
                                             {{ \App\Support\EnumLabel::of($application->status) }}
                                         </span>
                                     </td>
-                                    <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->format('M d, Y') }}</td>
+                                    <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->translatedFormat('M d, Y') }}</td>
                                     <td class="px-6 py-4 text-right">
                                         <a href="{{ route('applications.show', $application) }}" class="text-slate-700 hover:text-slate-900">
                                             {{ __('admin.view') }}

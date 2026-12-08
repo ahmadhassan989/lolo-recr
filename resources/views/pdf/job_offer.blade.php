@@ -17,13 +17,13 @@
     <p><strong>Project:</strong> {{ $offer->project->title ?? '-' }}</p>
     <p><strong>Position:</strong> {{ $offer->position_title }}</p>
     <p><strong>Salary:</strong> {{ $offer->salary ? number_format($offer->salary, 2) : '—' }} {{ $offer->currency }}</p>
-    <p><strong>Start Date:</strong> {{ optional($offer->start_date)->format('M d, Y') ?? '—' }}</p>
+    <p><strong>Start Date:</strong> {{ optional($offer->start_date)->translatedFormat('M d, Y') ?? '—' }}</p>
     <p><strong>Contract Duration:</strong> {{ $offer->contract_duration ?? '—' }}</p>
     <p><strong>Status:</strong> {{ \App\Support\EnumLabel::of($offer->status) }}</p>
     <p><strong>Notes:</strong> {{ $offer->notes ?? '—' }}</p>
 
     <hr>
 
-    <p class="muted">Created by {{ $offer->creator->name ?? '—' }} on {{ $offer->created_at->format('M d, Y') }}</p>
+    <p class="muted">Created by {{ $offer->creator->name ?? '—' }} on {{ $offer->created_at->translatedFormat('M d, Y') }}</p>
 </body>
 </html>

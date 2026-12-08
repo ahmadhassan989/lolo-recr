@@ -56,7 +56,7 @@
             @php $info = $statusInfo[$application->status] ?? $statusInfo['applied']; @endphp
             <div class="track-result">
                 <p class="track-job">{{ $application->job->title ?? __('careers.thanks_track') }}</p>
-                <p class="track-meta">{{ __('careers.track_applied', ['date' => $application->created_at->format('M j, Y'), 'id' => $application->id]) }}</p>
+                <p class="track-meta">{{ __('careers.track_applied', ['date' => $application->created_at->translatedFormat('M j, Y'), 'id' => $application->id]) }}</p>
                 <div class="track-status">
                     <span class="{{ $info['cls'] }}">{{ $info['label'] }}</span>
                     <p>{{ $info['desc'] }}</p>

@@ -34,7 +34,7 @@
                         @endif
                     </p>
                     <p class="text-sm">
-                        Added {{ $candidate->created_at->format('M d, Y') }} • Last updated {{ $candidate->updated_at->diffForHumans() }}
+                        {{ __('admin.enum_added_word') }} {{ $candidate->created_at->translatedFormat('M d, Y') }} • {{ __('admin.enum_last_updated') }} {{ $candidate->updated_at->diffForHumans() }}
                     </p>
                 </div>
 
@@ -144,14 +144,14 @@
                     <h2 class="text-lg font-semibold text-slate-800">{{ __('admin.profile') }}</h2>
                     <p><span class="font-medium text-gray-700">{{ __('admin.experience_e3ce') }}</span> {{ $candidate->experience_years }} years</p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.gender_caa5') }}</span> {{ $candidate->gender ? \App\Support\EnumLabel::of($candidate->gender) : '—' }}</p>
-                    <p><span class="font-medium text-gray-700">{{ __('admin.birth_date_350f') }}</span> {{ optional($candidate->birth_date)->format('M d, Y') ?? '—' }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.birth_date_350f') }}</span> {{ optional($candidate->birth_date)->translatedFormat('M d, Y') ?? '—' }}</p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.nationality_10c0') }}</span> {{ $candidate->nationality ?? '—' }}</p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.education') }}</span> {{ $candidate->education_level ?? '—' }}</p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.expected_salary_b820') }}</span>
                         {{ $candidate->expected_salary !== null ? number_format($candidate->expected_salary, 2) : '—' }}
                     </p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.available_from') }}</span>
-                        {{ optional($candidate->availability_date)->format('M d, Y') ?? '—' }}
+                        {{ optional($candidate->availability_date)->translatedFormat('M d, Y') ?? '—' }}
                     </p>
                     <p><span class="font-medium text-gray-700">{{ __('admin.source_77c8') }}</span> {{ $candidate->source ?? '—' }}</p>
                     @if ($candidate->linkedin_url)
@@ -168,7 +168,7 @@
                             </a>
                         </p>
                     @endif
-                    <p><span class="font-medium text-gray-700">{{ __('admin.added') }}</span> {{ $candidate->created_at->format('M d, Y') }}</p>
+                    <p><span class="font-medium text-gray-700">{{ __('admin.added') }}</span> {{ $candidate->created_at->translatedFormat('M d, Y') }}</p>
                 </div>
             </div>
 
@@ -229,7 +229,7 @@
                                             {{ \App\Support\EnumLabel::of($application->status) }}
                                         </span>
                                     </td>
-                                    <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->format('M d, Y') }}</td>
+                                    <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->translatedFormat('M d, Y') }}</td>
                                     <td class="px-6 py-4 text-right">
                                         <a href="{{ route('applications.show', $application) }}" class="text-slate-700 hover:text-slate-900">
                                             {{ __('admin.view') }}

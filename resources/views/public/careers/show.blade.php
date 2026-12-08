@@ -52,7 +52,7 @@
                     <li><span>{{ __('careers.salary') }}</span><strong dir="ltr">{{ $job->salary_range }}</strong></li>
                 @endif
                 @if ($job->deadline)
-                    <li><span>{{ __('careers.apply_by') }}</span><strong class="{{ $job->deadline->diffInDays(now()) <= 7 ? 'meta-urgent' : '' }}">{{ $job->deadline->format('M j, Y') }}</strong></li>
+                    <li><span>{{ __('careers.apply_by') }}</span><strong class="{{ $job->deadline->diffInDays(now()) <= 7 ? 'meta-urgent' : '' }}">{{ $job->deadline->translatedFormat('M j, Y') }}</strong></li>
                 @endif
             </ul>
             <a href="{{ route('careers.apply', $job) }}" class="btn btn-primary btn-block">{{ __('careers.apply_for_role') }}</a>

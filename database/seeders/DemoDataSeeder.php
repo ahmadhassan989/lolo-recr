@@ -52,15 +52,15 @@ class DemoDataSeeder extends Seeder
         $projects = collect([
             [
                 'title_ar' => 'مركز عمّان التقني — توسعة الفريق الهندسي', 'title_en' => 'Amman Tech Hub — Engineering Expansion',
-                'department' => 'Engineering', 'location_ar' => 'عمّان', 'location_en' => 'Amman', 'team_lead_id' => $hr?->id,
+                'department' => 'الهندسة', 'location_ar' => 'عمّان', 'location_en' => 'Amman', 'team_lead_id' => $hr?->id,
             ],
             [
                 'title_ar' => 'مجموعة تجزئة — مبيعات وتسويق 2026', 'title_en' => 'Retail Group — Sales & Marketing 2026',
-                'department' => 'Sales', 'location_ar' => 'دبي', 'location_en' => 'Dubai', 'team_lead_id' => $hr?->id,
+                'department' => 'المبيعات', 'location_ar' => 'دبي', 'location_en' => 'Dubai', 'team_lead_id' => $hr?->id,
             ],
             [
                 'title_ar' => 'شركة فينتك ناشئة — إطلاق المنتج', 'title_en' => 'Fintech Startup — Product Launch',
-                'department' => 'Product', 'location_ar' => 'عن بُعد', 'location_en' => 'Remote', 'team_lead_id' => $admin->id,
+                'department' => 'المنتج', 'location_ar' => 'عن بُعد', 'location_en' => 'Remote', 'team_lead_id' => $admin->id,
             ],
         ])->map(fn ($p) => Project::factory()->create($p + ['status' => 'open', 'created_by' => $admin->id]));
 
@@ -74,7 +74,7 @@ class DemoDataSeeder extends Seeder
 
         $jobs = collect([
             [
-                'project' => 0, 'department' => 'Engineering', 'employment_type' => 'full_time',
+                'project' => 0, 'department' => 'الهندسة', 'employment_type' => 'full_time',
                 'title_ar' => 'مطوّر Laravel أول', 'title_en' => 'Senior Laravel Developer',
                 'location_ar' => 'عمّان — هجين', 'location_en' => 'Amman — Hybrid',
                 'salary_range' => '2,200–3,000 JOD',
@@ -86,7 +86,7 @@ class DemoDataSeeder extends Seeder
                 'deadline' => now()->addDays(25),
             ],
             [
-                'project' => 0, 'department' => 'Engineering', 'employment_type' => 'full_time',
+                'project' => 0, 'department' => 'الهندسة', 'employment_type' => 'full_time',
                 'title_ar' => 'مهندس DevOps', 'title_en' => 'DevOps Engineer',
                 'location_ar' => 'عمّان', 'location_en' => 'Amman',
                 'salary_range' => '2,000–2,800 JOD',
@@ -98,7 +98,7 @@ class DemoDataSeeder extends Seeder
                 'deadline' => now()->addDays(40),
             ],
             [
-                'project' => 1, 'department' => 'Marketing', 'employment_type' => 'full_time',
+                'project' => 1, 'department' => 'التسويق', 'employment_type' => 'full_time',
                 'title_ar' => 'أخصائي تسويق رقمي', 'title_en' => 'Digital Marketing Specialist',
                 'location_ar' => 'دبي', 'location_en' => 'Dubai',
                 'salary_range' => '9,000–12,000 AED',
@@ -110,7 +110,7 @@ class DemoDataSeeder extends Seeder
                 'deadline' => now()->addDays(18),
             ],
             [
-                'project' => 1, 'department' => 'Sales', 'employment_type' => 'full_time',
+                'project' => 1, 'department' => 'المبيعات', 'employment_type' => 'full_time',
                 'title_ar' => 'مدير حسابات مبيعات', 'title_en' => 'Sales Account Manager',
                 'location_ar' => 'دبي — من المكتب', 'location_en' => 'Dubai — On-site',
                 'salary_range' => '8,000 AED + commission',
@@ -122,7 +122,7 @@ class DemoDataSeeder extends Seeder
                 'deadline' => now()->addDays(30),
             ],
             [
-                'project' => 2, 'department' => 'Product', 'employment_type' => 'contract',
+                'project' => 2, 'department' => 'المنتج', 'employment_type' => 'contract',
                 'title_ar' => 'مدير منتج', 'title_en' => 'Product Manager',
                 'location_ar' => 'عن بُعد', 'location_en' => 'Remote',
                 'salary_range' => '$4,000–5,500/mo',
@@ -134,7 +134,7 @@ class DemoDataSeeder extends Seeder
                 'deadline' => now()->addDays(12),
             ],
             [
-                'project' => 2, 'department' => 'Product', 'employment_type' => 'part_time',
+                'project' => 2, 'department' => 'المنتج', 'employment_type' => 'part_time',
                 'title_ar' => 'مصمّم UI/UX', 'title_en' => 'UI/UX Designer',
                 'location_ar' => 'عن بُعد', 'location_en' => 'Remote',
                 'salary_range' => '$35–50/hr',

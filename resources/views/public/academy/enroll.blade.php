@@ -50,7 +50,7 @@
                         @foreach ($openCohorts as $cohort)
                             <option value="{{ $cohort->id }}" @selected(old('cohort_id') == $cohort->id)>
                                 {{ $cohort->name }}
-                                @if ($cohort->starts_at) — {{ __('careers.academy_cohort_starts') }} {{ $cohort->starts_at->format('M j, Y') }} @endif
+                                @if ($cohort->starts_at) — {{ __('careers.academy_cohort_starts') }} {{ $cohort->starts_at->translatedFormat('M j, Y') }} @endif
                                 @if ($cohort->seatsLeft() !== null) ({{ $cohort->seatsLeft() }} {{ __('careers.academy_seats_left') }}) @endif
                             </option>
                         @endforeach

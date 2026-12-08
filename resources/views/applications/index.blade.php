@@ -88,7 +88,7 @@
                                     <td class="px-6 py-4">
                                         <x-status-badge :status="$application->status" />
                                     </td>
-                                    <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->format('M d, Y') }}</td>
+                                    <td class="px-6 py-4 text-gray-500">{{ $application->updated_at->translatedFormat('M d, Y') }}</td>
                                     <td class="px-6 py-4 text-right">
                                         <a href="{{ route('applications.show', $application) }}" class="text-slate-700 hover:text-slate-900">
                                             {{ __('admin.view') }}

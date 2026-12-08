@@ -26,7 +26,7 @@
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <a href="{{ route('interviews.calendar', ['month' => $month->copy()->subMonth()->format('Y-m')] + $filters) }}" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">&larr;</a>
-                    <h3 class="text-lg font-bold text-slate-800 w-44 text-center">{{ $month->format('F Y') }}</h3>
+                    <h3 class="text-lg font-bold text-slate-800 w-44 text-center">{{ $month->translatedFormat('F Y') }}</h3>
                     <a href="{{ route('interviews.calendar', ['month' => $month->copy()->addMonth()->format('Y-m')] + $filters) }}" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">&rarr;</a>
                     @if (($filters['month'] ?? '') !== now()->format('Y-m'))
                         <a href="{{ route('interviews.calendar') }}" class="text-sm font-semibold text-slate-500 hover:text-slate-800">{{ __('admin.today') }}</a>
@@ -90,7 +90,7 @@
                                 <a href="{{ route('candidates.show', $interview->candidate) }}" class="flex gap-3 rounded-lg border border-slate-100 p-3 hover:border-slate-300 transition">
                                     <div class="text-center shrink-0">
                                         <div class="text-lg font-bold text-slate-800 leading-none">{{ $interview->interview_date->format('j') }}</div>
-                                        <div class="text-[10px] font-bold uppercase text-slate-400">{{ $interview->interview_date->format('M') }}</div>
+                                        <div class="text-[10px] font-bold uppercase text-slate-400">{{ $interview->interview_date->translatedFormat('M') }}</div>
                                     </div>
                                     <div class="min-w-0">
                                         <p class="truncate text-sm font-semibold text-slate-800">{{ $interview->candidate->first_name }} {{ $interview->candidate->last_name }}</p>
@@ -110,7 +110,7 @@
                                     <a href="{{ route('admin.courses.sessions.roster', [$session->course_id, $session]) }}" class="flex gap-3 rounded-lg border border-emerald-100 bg-emerald-50/50 p-3 hover:border-emerald-300 transition">
                                         <div class="text-center shrink-0">
                                             <div class="text-lg font-bold text-emerald-800 leading-none">{{ $session->session_at->format('j') }}</div>
-                                            <div class="text-[10px] font-bold uppercase text-emerald-500">{{ $session->session_at->format('M') }}</div>
+                                            <div class="text-[10px] font-bold uppercase text-emerald-500">{{ $session->session_at->translatedFormat('M') }}</div>
                                         </div>
                                         <div class="min-w-0">
                                             <p class="truncate text-sm font-semibold text-slate-800">{{ $session->title }}</p>

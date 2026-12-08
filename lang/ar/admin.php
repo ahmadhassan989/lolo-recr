@@ -321,4 +321,6 @@ return [
     'enum_id' => 'هوية',
     'enum_free' => 'مجاني',
     'enum_unpaid' => 'غير مدفوع',
+    'enum_added_word' => 'أُضيف',
+    'enum_last_updated' => 'آخر تحديث',
 ];

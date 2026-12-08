@@ -90,7 +90,7 @@
                                 <div>
                                     <p class="font-medium text-slate-800">{{ $session->title }}</p>
                                     <p class="text-xs text-slate-400">
-                                        {{ $session->session_at->format('l, M j · H:i') }} · {{ $session->duration_minutes }} {{ __('careers.learn_min') }}
+                                        {{ $session->session_at->translatedFormat('l, M j · H:i') }} · {{ $session->duration_minutes }} {{ __('careers.learn_min') }}
                                         @if($session->location) · {{ $session->location }} @endif
                                         @if($session->instructor) · {{ $session->instructor }} @endif
                                     </p>

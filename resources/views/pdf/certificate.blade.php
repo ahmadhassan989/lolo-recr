@@ -37,7 +37,7 @@
 
         <table class="details" cellpadding="0" cellspacing="0">
             <tr>
-                <td><strong>Date issued</strong><br>{{ $enrollment->certified_at?->format('F j, Y') }}</td>
+                <td><strong>Date issued</strong><br>{{ $enrollment->certified_at?->translatedFormat('F j, Y') }}</td>
                 <td><strong>Certificate no.</strong><br>{{ $enrollment->certificate_no }}</td>
                 @if ($enrollment->course->instructor_name)
                     <td><strong>Instructor</strong><br>{{ $enrollment->course->instructor_name }}</td>

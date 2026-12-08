@@ -38,7 +38,7 @@
                     </div>
                     <div>
                         <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.start_date') }}</dt>
-                        <dd class="text-gray-700">{{ optional($offer->start_date)->format('M d, Y') ?? '—' }}</dd>
+                        <dd class="text-gray-700">{{ optional($offer->start_date)->translatedFormat('M d, Y') ?? '—' }}</dd>
                     </div>
                     <div>
                         <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.contract_duration') }}</dt>

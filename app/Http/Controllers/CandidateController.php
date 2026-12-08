@@ -140,7 +140,7 @@ class CandidateController extends Controller
             'jobOffers.creator',
         ]);
 
-        $projects = Project::orderBy('title')->get(['id', 'title_ar', 'title_en']);
+        $projects = Project::orderBy('title_ar')->get(['id', 'title_ar', 'title_en']);
         $allTags = Tag::orderBy('name')->get(['id', 'name']);
 
         return view('candidates.show', compact('candidate', 'projects', 'allTags'));

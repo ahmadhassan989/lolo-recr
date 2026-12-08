@@ -37,7 +37,7 @@
                     </div>
                     <div>
                         <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.deadline') }}</dt>
-                        <dd class="text-gray-700">{{ optional($job->deadline)->format('M d, Y') ?? '—' }}</dd>
+                        <dd class="text-gray-700">{{ optional($job->deadline)->translatedFormat('M d, Y') ?? '—' }}</dd>
                     </div>
                     <div>
                         <dt class="text-xs font-semibold uppercase text-gray-500">{{ __('admin.status') }}</dt>

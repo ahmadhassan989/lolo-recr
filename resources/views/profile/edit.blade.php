@@ -29,7 +29,7 @@
                     </div>
                     <div class="text-sm text-slate-500">
                         <p class="font-medium text-slate-800">{{ __('admin.member_since') }}</p>
-                        <p>{{ optional($user->created_at)->format('M d, Y') }}</p>
+                        <p>{{ optional($user->created_at)->translatedFormat('M d, Y') }}</p>
                     </div>
                 </div>
             </div>

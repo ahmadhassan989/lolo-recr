@@ -323,4 +323,6 @@ return [
     'enum_id' => 'ID',
     'enum_free' => 'Free',
     'enum_unpaid' => 'Unpaid',
+    'enum_added_word' => 'Added',
+    'enum_last_updated' => 'Last updated',
 ];

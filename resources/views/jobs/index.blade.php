@@ -83,7 +83,7 @@
                                     {{ \App\Support\EnumLabel::of($job->employment_type) }}
                                 </td>
                                 <td class="px-6 py-4 text-gray-600">
-                                    {{ optional($job->deadline)->format('M d, Y') ?? '—' }}
+                                    {{ optional($job->deadline)->translatedFormat('M d, Y') ?? '—' }}
                                 </td>
                                 <td class="px-6 py-4">
                                     <x-status-badge :status="$job->status" class="capitalize" />

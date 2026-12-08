@@ -115,7 +115,7 @@
                                 </div>
                                 <div class="text-right shrink-0">
                                     <x-status-badge :status="$interview->type" />
-                                    <p class="text-xs text-slate-400 mt-0.5">{{ $interview->interview_date->format('M j, H:i') }}</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">{{ $interview->interview_date->translatedFormat('M j, H:i') }}</p>
                                 </div>
                             </li>
                         @empty

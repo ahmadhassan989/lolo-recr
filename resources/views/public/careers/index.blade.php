@@ -51,7 +51,7 @@
                 @endif
                 @if ($job->deadline)
                     <li class="{{ $job->deadline->diffInDays(now()) <= 7 ? 'meta-urgent' : '' }}">
-                        {{ __('careers.closes', ['date' => $job->deadline->format('M j')]) }}
+                        {{ __('careers.closes', ['date' => $job->deadline->translatedFormat('M j')]) }}
                     </li>
                 @endif
             </ul>

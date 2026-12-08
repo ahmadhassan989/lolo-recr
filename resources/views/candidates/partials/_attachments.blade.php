@@ -68,7 +68,7 @@
                             </a>
                         </td>
                         <td class="px-4 py-3 text-gray-600">{{ \App\Support\EnumLabel::of($attachment->type) }}</td>
-                        <td class="px-4 py-3 text-gray-600">{{ $attachment->created_at->format('M d, Y') }}</td>
+                        <td class="px-4 py-3 text-gray-600">{{ $attachment->created_at->translatedFormat('M d, Y') }}</td>
                         <td class="px-4 py-3 text-gray-600">{{ $attachment->uploader?->name ?? '—' }}</td>
                         <td class="px-4 py-3 text-right">
                             <div class="flex justify-end gap-3">

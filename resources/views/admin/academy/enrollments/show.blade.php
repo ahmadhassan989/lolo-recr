@@ -19,8 +19,8 @@
                     <div>
                         <x-status-badge :status="$enrollment->status" />
                         <p class="mt-2 text-sm text-slate-500">
-                            {{ $enrollment->candidate->email }} · applied {{ $enrollment->created_at->format('M j, Y') }}
-                            @if ($enrollment->certified_at) · certified {{ $enrollment->certified_at->format('M j, Y') }} ({{ $enrollment->certificate_no }}) @endif
+                            {{ $enrollment->candidate->email }} · {{ __('admin.enum_applied') }} {{ $enrollment->created_at->format('M j, Y') }}
+                            @if ($enrollment->certified_at) · {{ __('admin.enum_certified') }} {{ $enrollment->certified_at->format('M j, Y') }} ({{ $enrollment->certificate_no }}) @endif
                         </p>
                         <p class="mt-1 text-xs text-slate-400">
                             Student account: {{ $enrollment->candidate->user_id ? 'active' : 'not created' }}

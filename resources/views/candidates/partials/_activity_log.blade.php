@@ -8,7 +8,7 @@
                 <li class="border-b border-gray-100 pb-3 text-sm last:border-b-0 last:pb-0">
                     <div class="flex items-center justify-between">
                         <span class="font-medium text-slate-800">
-                            {{ $log->created_at->format('M d, Y H:i') }}
+                            {{ $log->created_at->translatedFormat('M d, Y H:i') }}
                         </span>
                         <span class="text-xs text-gray-500">
                             {{ $log->user?->name ?? 'System' }}
