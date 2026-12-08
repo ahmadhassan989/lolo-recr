@@ -141,6 +141,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('courses/{course}/sessions/{session}/roster', [CourseController::class, 'roster'])->name('courses.sessions.roster');
         Route::post('courses/{course}/sessions/{session}/attendance', [CourseController::class, 'markAttendance'])->name('courses.sessions.attendance');
         Route::post('enrollments/{enrollment}/approve', [EnrollmentController::class, 'approve'])->name('enrollments.approve');
+        Route::post('enrollments/{enrollment}/payment', [EnrollmentController::class, 'markPaid'])->name('enrollments.payment');
         Route::post('enrollments/{enrollment}/drop', [EnrollmentController::class, 'drop'])->name('enrollments.drop');
         Route::post('enrollments/{enrollment}/certify', [EnrollmentController::class, 'certify'])->name('enrollments.certify');
     });

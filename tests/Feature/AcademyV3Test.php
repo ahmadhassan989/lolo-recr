@@ -147,6 +147,64 @@ class AcademyV3Test extends TestCase
             ->assertSee('Attended');
     }
 
+    public function test_paid_course_requires_payment_before_approval(): void
+    {
+        $hr = $this->userWithRole('hr');
+        $course = Course::create(['title' => 'Paid Course', 'track' => 'marketing', 'status' => 'published', 'price' => 150]);
+        $candidate = Candidate::factory()->create();
+        $enrollment = Enrollment::create(['candidate_id' => $candidate->id, 'course_id' => $course->id, 'status' => 'applied']);
+
+        // approve blocked while unpaid
+        $this->actingAs($hr)->post(route('admin.enrollments.approve', $enrollment))
+            ->assertSessionHas('error');
+        $this->assertSame('applied', $enrollment->fresh()->status);
+        $this->assertNull($candidate->fresh()->user_id);
+
+        // record payment → approve works
+        $this->actingAs($hr)->post(route('admin.enrollments.payment', $enrollment), [
+            'amount_paid' => 150, 'payment_method' => 'cliq', 'payment_note' => 'CliQ #9988',
+        ])->assertRedirect();
+        $enrollment->refresh();
+        $this->assertTrue($enrollment->isPaid());
+        $this->assertSame('150.00', (string) $enrollment->amount_paid);
+        $this->assertDatabaseHas('candidate_logs', [
+            'candidate_id' => $candidate->id, 'action' => 'Payment recorded: Paid Course',
+        ]);
+
+        $this->actingAs($hr)->post(route('admin.enrollments.approve', $enrollment))
+            ->assertSessionHas('success');
+        $this->assertSame('enrolled', $enrollment->fresh()->status);
+    }
+
+    public function test_free_course_approves_without_payment(): void
+    {
+        $hr = $this->userWithRole('hr');
+        $course = Course::create(['title' => 'Free Course', 'track' => 'sales', 'status' => 'published', 'price' => 0]);
+        $enrollment = Enrollment::create([
+            'candidate_id' => Candidate::factory()->create()->id, 'course_id' => $course->id, 'status' => 'applied',
+        ]);
+
+        $this->actingAs($hr)->post(route('admin.enrollments.approve', $enrollment))
+            ->assertSessionHas('success');
+        $this->assertSame('enrolled', $enrollment->fresh()->status);
+    }
+
+    public function test_payment_badge_shows_in_enrollments_index(): void
+    {
+        $hr = $this->userWithRole('hr');
+        $paid = Course::create(['title' => 'Marketing Pro', 'track' => 'marketing', 'status' => 'published', 'price' => 200]);
+        Enrollment::create([
+            'candidate_id' => Candidate::factory()->create()->id, 'course_id' => $paid->id, 'status' => 'applied',
+        ]);
+        $free = Course::create(['title' => 'Free Basics', 'track' => 'sales', 'status' => 'published', 'price' => 0]);
+        Enrollment::create([
+            'candidate_id' => Candidate::factory()->create()->id, 'course_id' => $free->id, 'status' => 'applied',
+        ]);
+
+        $this->actingAs($hr)->get(route('admin.enrollments.index'))
+            ->assertOk()->assertSee('Unpaid')->assertSee('Free');
+    }
+
     public function test_analytics_shows_academy_funnel(): void
     {
         $hr = $this->userWithRole('hr');

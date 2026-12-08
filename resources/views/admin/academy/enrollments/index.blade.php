@@ -30,6 +30,7 @@
                             <th class="px-5 py-3">Course</th>
                             <th class="px-5 py-3">Progress</th>
                             <th class="px-5 py-3">Status</th>
+                            <th class="px-5 py-3">Payment</th>
                             <th class="px-5 py-3">Enrolled</th>
                             <th class="px-5 py-3 text-right">Actions</th>
                         </tr>
@@ -53,6 +54,15 @@
                                     </div>
                                 </td>
                                 <td class="px-5 py-3"><x-status-badge :status="$enrollment->status" /></td>
+                                <td class="px-5 py-3">
+                                    @if ((float) ($enrollment->course->price ?? 0) <= 0)
+                                        <span class="text-xs text-slate-400">Free</span>
+                                    @elseif ($enrollment->isPaid())
+                                        <span class="text-xs font-semibold text-emerald-600">Paid {{ number_format((float) $enrollment->amount_paid, 0) }}</span>
+                                    @else
+                                        <span class="rounded bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">Unpaid {{ number_format((float) $enrollment->course->price, 0) }}</span>
+                                    @endif
+                                </td>
                                 <td class="px-5 py-3 text-xs text-slate-400">{{ $enrollment->created_at->format('M j') }}</td>
                                 <td class="px-5 py-3 text-right">
                                     @can('academy.manage')
@@ -77,7 +87,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <x-empty-row colspan="6" title="No enrollments yet" hint="Students appear here after enrolling via the public academy page." />
+                            <x-empty-row colspan="7" title="No enrollments yet" hint="Students appear here after enrolling via the public academy page." />
                         @endforelse
                     </tbody>
                 </table>

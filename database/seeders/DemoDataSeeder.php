@@ -347,7 +347,15 @@ class DemoDataSeeder extends Seeder
         // Two certified graduates — now in the talent pool
         foreach ([[$candidates->firstWhere('first_name', 'Dana'), 1, 82], [$candidates->firstWhere('first_name', 'Tala'), 2, 90]] as [$cand, $ci, $grade]) {
             $course = $courses[$ci];
-            $en = Enrollment::create(['candidate_id' => $cand->id, 'course_id' => $course->id, 'status' => 'enrolled', 'enrolled_at' => now()->subDays(40)]);
+            $en = Enrollment::create([
+                'candidate_id' => $cand->id, 'course_id' => $course->id, 'status' => 'enrolled',
+                'enrolled_at' => now()->subDays(40),
+                // paid course → recorded offline payment
+                'amount_paid' => (float) $course->price > 0 ? $course->price : null,
+                'payment_method' => (float) $course->price > 0 ? 'cliq' : null,
+                'paid_at' => (float) $course->price > 0 ? now()->subDays(41) : null,
+                'payment_note' => (float) $course->price > 0 ? 'CliQ transfer to Arkan account' : null,
+            ]);
             foreach ($course->lessons as $lesson) {
                 $en->lessonProgress()->create(['lesson_id' => $lesson->id, 'completed_at' => now()->subDays(fake()->numberBetween(8, 30))]);
             }

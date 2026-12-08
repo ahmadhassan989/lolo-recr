@@ -36,6 +36,42 @@
                     </div>
                 </div>
 
+                {{-- Payment status --}}
+                @if ((float) ($enrollment->course->price ?? 0) > 0)
+                    @if ($enrollment->isPaid())
+                        <div class="mt-4 flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3">
+                            <span class="text-sm font-semibold text-emerald-800">
+                                Paid {{ number_format((float) $enrollment->amount_paid, 2) }} via {{ ucfirst($enrollment->payment_method) }} — {{ $enrollment->paid_at->format('M j, Y H:i') }}
+                            </span>
+                            @if ($enrollment->payment_note)
+                                <span class="text-xs text-emerald-600">{{ $enrollment->payment_note }}</span>
+                            @endif
+                        </div>
+                    @else
+                        @can('academy.manage')
+                            <form method="POST" action="{{ route('admin.enrollments.payment', $enrollment) }}" class="mt-4 flex flex-wrap items-end gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
+                                @csrf
+                                <div>
+                                    <label class="block text-xs font-semibold text-amber-700">Amount (course: {{ number_format((float) $enrollment->course->price, 0) }})</label>
+                                    <input type="number" step="0.01" min="0" name="amount_paid" value="{{ old('amount_paid', (float) $enrollment->course->price) }}" required class="mt-1 w-32 rounded border-amber-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-amber-700">Method</label>
+                                    <select name="payment_method" class="mt-1 rounded border-amber-300 text-sm">
+                                        @foreach (['transfer' => 'Bank transfer', 'cliq' => 'CliQ', 'cash' => 'Cash', 'card' => 'Card', 'other' => 'Other'] as $v => $l)
+                                            <option value="{{ $v }}">{{ $l }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <input name="payment_note" placeholder="Note (optional)" class="flex-1 rounded border-amber-300 text-sm">
+                                <button class="rounded-md bg-amber-600 px-4 py-2 text-sm font-semibold text-white">Mark paid</button>
+                            </form>
+                        @else
+                            <p class="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-700">Payment pending — {{ number_format((float) $enrollment->course->price, 0) }}</p>
+                        @endcan
+                    @endif
+                @endif
+
                 @can('academy.manage')
                     <div class="mt-4 flex gap-3 border-t border-slate-100 pt-4">
                         @if ($enrollment->status === 'applied')

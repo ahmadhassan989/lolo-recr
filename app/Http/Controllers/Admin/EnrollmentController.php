@@ -55,6 +55,10 @@ class EnrollmentController extends Controller
     {
         abort_unless($enrollment->status === 'applied', 422);
 
+        if ($enrollment->requiresPayment()) {
+            return back()->with('error', 'This course costs '.number_format((float) $enrollment->course->price, 0).' '.config('app.currency', 'JOD').' — record payment before approving.');
+        }
+
         $candidate = $enrollment->candidate;
         $tempPassword = null;
 
@@ -87,6 +91,30 @@ class EnrollmentController extends Controller
         }
 
         return back()->with('success', 'Enrollment approved — student can start learning.');
+    }
+
+    /**
+     * Record an offline payment (bank transfer / CliQ / cash / card at office).
+     */
+    public function markPaid(Request $request, Enrollment $enrollment): RedirectResponse
+    {
+        $data = $request->validate([
+            'amount_paid' => ['required', 'numeric', 'min:0', 'max:1000000'],
+            'payment_method' => ['required', 'in:transfer,cliq,cash,card,other'],
+            'payment_note' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $enrollment->update($data + ['paid_at' => now()]);
+
+        CandidateLog::create([
+            'candidate_id' => $enrollment->candidate_id,
+            'action' => 'Payment recorded: '.$enrollment->course->title,
+            'performed_by' => Auth::id(),
+            'notes' => number_format((float) $data['amount_paid'], 2).' via '.$data['payment_method']
+                .($data['payment_note'] ?? '' ? ' — '.$data['payment_note'] : ''),
+        ]);
+
+        return back()->with('success', 'Payment recorded.');
     }
 
     public function drop(Enrollment $enrollment): RedirectResponse

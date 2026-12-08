@@ -13,6 +13,7 @@ class Enrollment extends Model
 
     protected $fillable = [
         'candidate_id', 'course_id', 'cohort_id', 'status', 'progress', 'final_grade',
+        'amount_paid', 'payment_method', 'paid_at', 'payment_note',
         'enrolled_at', 'completed_at', 'certified_at', 'certificate_no',
     ];
 
@@ -20,6 +21,8 @@ class Enrollment extends Model
         'enrolled_at' => 'datetime',
         'completed_at' => 'datetime',
         'certified_at' => 'datetime',
+        'paid_at' => 'datetime',
+        'amount_paid' => 'decimal:2',
     ];
 
     public function candidate()
@@ -55,6 +58,19 @@ class Enrollment extends Model
     public function isLearning(): bool
     {
         return in_array($this->status, ['enrolled', 'in_progress'], true);
+    }
+
+    /**
+     * Paid courses require a recorded payment before activation.
+     */
+    public function requiresPayment(): bool
+    {
+        return (float) ($this->course->price ?? 0) > 0 && ! $this->isPaid();
+    }
+
+    public function isPaid(): bool
+    {
+        return $this->paid_at !== null;
     }
 
     public function completedLessonIds(): array
