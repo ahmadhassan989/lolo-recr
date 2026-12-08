@@ -208,6 +208,63 @@
                         </form>
                     </div>
                 </div>
+
+                {{-- Live sessions --}}
+                <div class="rounded-xl bg-white p-6 shadow-ark-sm" x-data="{ showAdd: false }">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-semibold text-slate-900">Live sessions ({{ $course->sessions->count() }})</h3>
+                        <button type="button" @click="showAdd = !showAdd" class="rounded-md bg-ark-navy px-3 py-1.5 text-xs font-semibold text-white shadow-ark-sm">+ Schedule session</button>
+                    </div>
+
+                    <div x-show="showAdd" x-cloak class="mt-4 rounded-lg border border-ark-divider bg-ark-bg/50 p-4" x-transition>
+                        <form method="POST" action="{{ route('admin.courses.sessions.store', $course) }}" class="grid gap-3 sm:grid-cols-2">
+                            @csrf
+                            <input name="title" placeholder="Session title" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                            <input type="datetime-local" name="session_at" required class="rounded border-slate-300 text-sm">
+                            <input type="number" name="duration_minutes" placeholder="Minutes" min="15" value="60" class="rounded border-slate-300 text-sm">
+                            <input name="instructor" placeholder="Instructor" class="rounded border-slate-300 text-sm">
+                            <input name="location" placeholder="Location (or leave blank for online)" class="rounded border-slate-300 text-sm">
+                            <input name="meeting_url" placeholder="Meeting URL (Zoom/Meet)" class="rounded border-slate-300 text-sm sm:col-span-2">
+                            <div class="sm:col-span-2"><x-primary-button>Schedule</x-primary-button></div>
+                        </form>
+                    </div>
+
+                    <ul class="mt-4 divide-y divide-slate-100">
+                        @forelse ($course->sessions as $session)
+                            <li class="flex items-center justify-between gap-3 py-3" x-data="{ edit: false }">
+                                <div>
+                                    <p class="font-medium text-slate-800">{{ $session->title }}</p>
+                                    <p class="text-xs text-slate-400">
+                                        {{ $session->session_at->format('M j, Y · H:i') }} · {{ $session->duration_minutes }}min
+                                        @if($session->location) · {{ $session->location }} @endif
+                                        @if($session->meeting_url) · <a href="{{ $session->meeting_url }}" class="text-ark-navy" target="_blank">link</a> @endif
+                                        @if($session->instructor) · {{ $session->instructor }} @endif
+                                        · <a href="{{ route('admin.courses.sessions.roster', [$course, $session]) }}" class="text-ark-navy font-semibold hover:underline">{{ $session->attendance->where('attended', true)->count() }}/{{ $session->attendance->count() }} attended → roster</a>
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" @click="edit = !edit" class="text-xs font-semibold text-ark-navy hover:underline">Edit</button>
+                                    <form method="POST" action="{{ route('admin.courses.sessions.destroy', [$course, $session]) }}" onsubmit="return confirm('Delete this session?')">
+                                        @csrf @method('DELETE')
+                                        <button class="text-xs font-semibold text-rose-600 hover:underline">Delete</button>
+                                    </form>
+                                </div>
+                                <form x-show="edit" x-cloak method="POST" action="{{ route('admin.courses.sessions.update', [$course, $session]) }}" class="mt-3 grid w-full gap-3 rounded-lg border border-slate-100 bg-slate-50 p-4 sm:grid-cols-2">
+                                    @csrf @method('PUT')
+                                    <input name="title" value="{{ $session->title }}" required class="rounded border-slate-300 text-sm sm:col-span-2">
+                                    <input type="datetime-local" name="session_at" value="{{ $session->session_at->format('Y-m-d\TH:i') }}" required class="rounded border-slate-300 text-sm">
+                                    <input type="number" name="duration_minutes" value="{{ $session->duration_minutes }}" min="15" class="rounded border-slate-300 text-sm">
+                                    <input name="instructor" value="{{ $session->instructor }}" placeholder="Instructor" class="rounded border-slate-300 text-sm">
+                                    <input name="location" value="{{ $session->location }}" placeholder="Location" class="rounded border-slate-300 text-sm">
+                                    <input name="meeting_url" value="{{ $session->meeting_url }}" placeholder="Meeting URL" class="rounded border-slate-300 text-sm sm:col-span-2">
+                                    <div class="sm:col-span-2"><x-primary-button>Save session</x-primary-button></div>
+                                </form>
+                            </li>
+                        @empty
+                            <li class="py-6 text-center text-sm text-slate-400">No live sessions scheduled.</li>
+                        @endforelse
+                    </ul>
+                </div>
             @endif
         </div>
     </div>

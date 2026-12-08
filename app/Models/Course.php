@@ -54,6 +54,11 @@ class Course extends Model
         return $this->hasMany(Enrollment::class);
     }
 
+    public function sessions()
+    {
+        return $this->hasMany(CourseSession::class)->orderBy('session_at');
+    }
+
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');

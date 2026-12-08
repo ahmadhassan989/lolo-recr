@@ -42,6 +42,11 @@ class Enrollment extends Model
         return $this->hasMany(QuizAttempt::class);
     }
 
+    public function sessionAttendance()
+    {
+        return $this->hasMany(SessionAttendance::class);
+    }
+
     public function isLearning(): bool
     {
         return in_array($this->status, ['enrolled', 'in_progress'], true);
@@ -128,6 +133,54 @@ class Enrollment extends Model
             'notes' => 'Certificate '.$this->certificate_no.' — entered talent pool as placement ready.',
         ]);
 
+        $this->autoMatchJobs($performedBy);
+
         return true;
+    }
+
+    /**
+     * Bridge continuation: open jobs in the graduate's track department get
+     * an auto application, linked back to this enrollment.
+     */
+    protected function autoMatchJobs(?int $performedBy): void
+    {
+        $departments = [
+            'sales' => ['Sales'],
+            'marketing' => ['Marketing'],
+            'development' => ['Engineering', 'Development', 'Product', 'Construction'],
+            'general' => [],
+        ][$this->course->track] ?? [];
+
+        if (empty($departments)) {
+            return;
+        }
+
+        $jobs = Job::query()
+            ->where('status', 'open')
+            ->whereIn('department', $departments)
+            ->where(fn ($q) => $q->whereNull('deadline')->orWhereDate('deadline', '>=', now()->toDateString()))
+            ->get();
+
+        foreach ($jobs as $job) {
+            $application = Application::firstOrCreate(
+                ['candidate_id' => $this->candidate_id, 'job_id' => $job->id],
+                [
+                    'project_id' => $job->project_id,
+                    'enrollment_id' => $this->id,
+                    'status' => 'applied',
+                    'notes' => 'Auto-matched from Arkan Academy graduate: '.$this->course->title,
+                    'updated_by' => $performedBy,
+                ]
+            );
+
+            if ($application->wasRecentlyCreated) {
+                CandidateLog::create([
+                    'candidate_id' => $this->candidate_id,
+                    'action' => 'Auto-matched to '.$job->title,
+                    'performed_by' => $performedBy,
+                    'notes' => 'Application #'.$application->id.' from academy certification.',
+                ]);
+            }
+        }
     }
 }

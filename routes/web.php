@@ -72,6 +72,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('learn/{enrollment}/lessons/{lesson}/complete', [LearnController::class, 'completeLesson'])->name('learn.lesson.complete');
     Route::get('learn/{enrollment}/quizzes/{quiz}', [LearnController::class, 'quiz'])->name('learn.quiz');
     Route::post('learn/{enrollment}/quizzes/{quiz}', [LearnController::class, 'submitQuiz'])->name('learn.quiz.submit');
+    Route::get('learn/{enrollment}/certificate', [LearnController::class, 'certificate'])->name('learn.certificate');
 
     Route::get('admin/dashboard', [DashboardController::class, 'index'])
         ->name('admin.dashboard');
@@ -130,6 +131,11 @@ Route::middleware(['auth'])->group(function () {
         Route::post('courses/{course}/quizzes', [CourseController::class, 'storeQuiz'])->name('courses.quizzes.store');
         Route::put('courses/{course}/quizzes/{quiz}', [CourseController::class, 'updateQuiz'])->name('courses.quizzes.update');
         Route::delete('courses/{course}/quizzes/{quiz}', [CourseController::class, 'destroyQuiz'])->name('courses.quizzes.destroy');
+        Route::post('courses/{course}/sessions', [CourseController::class, 'storeSession'])->name('courses.sessions.store');
+        Route::put('courses/{course}/sessions/{session}', [CourseController::class, 'updateSession'])->name('courses.sessions.update');
+        Route::delete('courses/{course}/sessions/{session}', [CourseController::class, 'destroySession'])->name('courses.sessions.destroy');
+        Route::get('courses/{course}/sessions/{session}/roster', [CourseController::class, 'roster'])->name('courses.sessions.roster');
+        Route::post('courses/{course}/sessions/{session}/attendance', [CourseController::class, 'markAttendance'])->name('courses.sessions.attendance');
         Route::post('enrollments/{enrollment}/approve', [EnrollmentController::class, 'approve'])->name('enrollments.approve');
         Route::post('enrollments/{enrollment}/drop', [EnrollmentController::class, 'drop'])->name('enrollments.drop');
         Route::post('enrollments/{enrollment}/certify', [EnrollmentController::class, 'certify'])->name('enrollments.certify');

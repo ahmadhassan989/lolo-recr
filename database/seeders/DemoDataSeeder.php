@@ -358,5 +358,23 @@ class DemoDataSeeder extends Seeder
             $en->refresh();
             $en->certify($admin->id);
         }
+
+        // Live sessions — one past (attended), two upcoming
+        $salesCourse = $courses[2];
+        $past = $salesCourse->sessions()->create([
+            'title' => 'Kickoff — pipeline & goals', 'session_at' => now()->subDays(10)->setTime(18, 0),
+            'duration_minutes' => 60, 'instructor' => 'Karim Azar', 'meeting_url' => 'https://meet.google.com/arkan-sales-00',
+        ]);
+        $salesCourse->sessions()->create([
+            'title' => 'Live deal negotiation workshop', 'session_at' => now()->addDays(4)->setTime(18, 0),
+            'duration_minutes' => 90, 'instructor' => 'Karim Azar', 'meeting_url' => 'https://meet.google.com/arkan-sales-01',
+        ]);
+        $courses[1]->sessions()->create([
+            'title' => 'Campaign teardown — Q4 launches', 'session_at' => now()->addDays(2)->setTime(17, 0),
+            'duration_minutes' => 75, 'instructor' => 'Lina Karam', 'location' => 'Arkan HQ, Amman',
+        ]);
+
+        // roster rows: student attended the past session
+        $past->attendance()->create(['enrollment_id' => $en1->id, 'attended' => true]);
     }
 }

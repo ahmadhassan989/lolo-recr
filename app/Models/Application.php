@@ -17,6 +17,7 @@ class Application extends Model
         'project_id',
         'job_id',
         'candidate_id',
+        'enrollment_id',
         'status',
         'notes',
         'updated_by',

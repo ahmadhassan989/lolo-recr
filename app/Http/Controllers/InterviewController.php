@@ -57,9 +57,30 @@ class InterviewController extends Controller
             ->when($projectIds, fn ($query) => $query->whereIn('id', $projectIds->all()))
             ->get(['id', 'title']);
 
+        // Academy live sessions share the same calendar for users who can see them
+        $sessions = collect();
+        $upcomingSessions = collect();
+        if ($user->can('academy.view')) {
+            $sessions = \App\Models\CourseSession::query()
+                ->with('course')
+                ->whereBetween('session_at', [$start, $end->copy()->endOfDay()])
+                ->orderBy('session_at')
+                ->get()
+                ->groupBy(fn ($s) => $s->session_at->toDateString());
+
+            $upcomingSessions = \App\Models\CourseSession::query()
+                ->with('course')
+                ->where('session_at', '>=', now())
+                ->orderBy('session_at')
+                ->limit(4)
+                ->get();
+        }
+
         return view('interviews.calendar', [
             'interviews' => $interviews,
             'upcoming' => $upcoming,
+            'sessions' => $sessions,
+            'upcomingSessions' => $upcomingSessions,
             'month' => $month,
             'start' => $start,
             'end' => $end,

@@ -44,7 +44,7 @@ class CourseController extends Controller
 
     public function edit(Course $course): View
     {
-        $course->load(['lessons', 'quizzes.questions']);
+        $course->load(['lessons', 'quizzes.questions', 'sessions.attendance']);
 
         return view('admin.academy.courses.form', compact('course'));
     }
@@ -171,6 +171,79 @@ class CourseController extends Controller
         $quiz->delete();
 
         return back()->with('success', 'Quiz removed.');
+    }
+
+    // ---- Live sessions + attendance ----
+
+    public function storeSession(Request $request, Course $course): RedirectResponse
+    {
+        $course->sessions()->create($this->validatedSession($request));
+
+        return back()->with('success', 'Session scheduled.');
+    }
+
+    public function updateSession(Request $request, Course $course, \App\Models\CourseSession $session): RedirectResponse
+    {
+        abort_if($session->course_id !== $course->id, 404);
+        $session->update($this->validatedSession($request));
+
+        return back()->with('success', 'Session updated.');
+    }
+
+    public function destroySession(Course $course, \App\Models\CourseSession $session): RedirectResponse
+    {
+        abort_if($session->course_id !== $course->id, 404);
+        $session->delete();
+
+        return back()->with('success', 'Session removed.');
+    }
+
+    public function roster(Course $course, \App\Models\CourseSession $session): View
+    {
+        abort_if($session->course_id !== $course->id, 404);
+
+        $enrollments = $course->enrollments()
+            ->with('candidate')
+            ->whereIn('status', ['enrolled', 'in_progress', 'completed', 'certified'])
+            ->get();
+
+        $attendance = $session->attendance()->get()->keyBy('enrollment_id');
+
+        return view('admin.academy.sessions.roster', compact('course', 'session', 'enrollments', 'attendance'));
+    }
+
+    public function markAttendance(Request $request, Course $course, \App\Models\CourseSession $session): RedirectResponse
+    {
+        abort_if($session->course_id !== $course->id, 404);
+
+        $attendedIds = collect($request->input('attended', []))->map(fn ($id) => (int) $id);
+        $enrollmentIds = $course->enrollments()->pluck('id');
+
+        foreach ($enrollmentIds as $enrollmentId) {
+            \App\Models\SessionAttendance::updateOrCreate(
+                ['course_session_id' => $session->id, 'enrollment_id' => $enrollmentId],
+                [
+                    'attended' => $attendedIds->contains($enrollmentId),
+                    'marked_at' => now(),
+                    'marked_by' => Auth::id(),
+                ]
+            );
+        }
+
+        return back()->with('success', 'Attendance saved.');
+    }
+
+    protected function validatedSession(Request $request): array
+    {
+        return $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'session_at' => ['required', 'date'],
+            'duration_minutes' => ['nullable', 'integer', 'min:15', 'max:600'],
+            'location' => ['nullable', 'string', 'max:255'],
+            'meeting_url' => ['nullable', 'url', 'max:500'],
+            'instructor' => ['nullable', 'string', 'max:255'],
+            'notes' => ['nullable', 'string'],
+        ]) + ['duration_minutes' => $request->integer('duration_minutes') ?: 60];
     }
 
     protected function syncQuestions(Quiz $quiz, array $questions): void

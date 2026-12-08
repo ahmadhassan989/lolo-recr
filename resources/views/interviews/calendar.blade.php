@@ -56,6 +56,7 @@
                                 @php
                                     $key = $day->toDateString();
                                     $dayInterviews = $interviews[$key] ?? collect();
+                                    $daySessions = ($sessions ?? collect())->get($key, collect());
                                 @endphp
                                 <div class="min-h-[110px] border-l border-slate-100 first:border-l-0 p-1.5 {{ $day->month !== $month->month ? 'bg-slate-50/60' : '' }} {{ $day->isToday() ? 'bg-sky-50/70' : '' }}">
                                     <span class="mb-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold {{ $day->isToday() ? 'bg-sky-600 text-white' : ($day->month !== $month->month ? 'text-slate-400' : 'text-slate-600') }}">{{ $day->day }}</span>
@@ -64,6 +65,12 @@
                                             <a href="{{ route('candidates.show', $interview->candidate) }}" class="block rounded border px-1.5 py-1 text-[11px] leading-tight {{ $typeStyles[$interview->type] ?? 'bg-slate-100 text-slate-700 border-slate-200' }} {{ $interview->result === 'failed' ? 'opacity-50 line-through' : '' }}" title="{{ $interview->candidate->first_name }} {{ $interview->candidate->last_name }} · {{ ucfirst($interview->type) }}{{ $interview->interviewer ? ' · '.$interview->interviewer : '' }}">
                                                 <span class="font-bold">{{ $interview->interview_date->format('H:i') }}</span>
                                                 {{ $interview->candidate->first_name }} {{ Str::limit($interview->candidate->last_name, 8) }}
+                                            </a>
+                                        @endforeach
+                                        @foreach ($daySessions as $session)
+                                            <a href="{{ route('admin.courses.sessions.roster', [$session->course_id, $session]) }}" class="block rounded border border-emerald-200 bg-emerald-100 px-1.5 py-1 text-[11px] leading-tight text-emerald-800" title="{{ $session->course->title }} · {{ $session->title }}">
+                                                <span class="font-bold">{{ $session->session_at->format('H:i') }}</span>
+                                                🎓 {{ Str::limit($session->title, 16) }}
                                             </a>
                                         @endforeach
                                     </div>
@@ -93,12 +100,32 @@
                             @endforelse
                         </div>
                     </div>
+                    @if (($upcomingSessions ?? collect())->isNotEmpty())
+                        <div class="rounded-xl bg-white p-5 shadow">
+                            <h4 class="text-sm font-bold text-slate-800 mb-3">Academy sessions</h4>
+                            <div class="space-y-3">
+                                @foreach ($upcomingSessions as $session)
+                                    <a href="{{ route('admin.courses.sessions.roster', [$session->course_id, $session]) }}" class="flex gap-3 rounded-lg border border-emerald-100 bg-emerald-50/50 p-3 hover:border-emerald-300 transition">
+                                        <div class="text-center shrink-0">
+                                            <div class="text-lg font-bold text-emerald-800 leading-none">{{ $session->session_at->format('j') }}</div>
+                                            <div class="text-[10px] font-bold uppercase text-emerald-500">{{ $session->session_at->format('M') }}</div>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="truncate text-sm font-semibold text-slate-800">{{ $session->title }}</p>
+                                            <p class="text-xs text-slate-500">{{ $session->session_at->format('H:i') }} · {{ Str::limit($session->course->title, 24) }}</p>
+                                        </div>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                     <div class="rounded-xl bg-white p-5 shadow">
                         <h4 class="text-sm font-bold text-slate-800 mb-3">Legend</h4>
                         <div class="space-y-2 text-xs text-slate-600">
                             <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['hr'] }}"></span>HR interview</div>
                             <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['technical'] }}"></span>Technical</div>
                             <div class="flex items-center gap-2"><span class="h-3 w-3 rounded {{ $typeStyles['final'] }}"></span>Final round</div>
+                            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded border border-emerald-200 bg-emerald-100"></span>Academy session</div>
                         </div>
                     </div>
                 </aside>

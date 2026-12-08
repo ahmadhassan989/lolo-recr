@@ -38,9 +38,24 @@ class LearnController extends Controller
             return redirect()->route('learn.index')->with('error', 'This course is not active for you yet.');
         }
 
-        $enrollment->load(['course.lessons', 'course.quizzes.questions', 'lessonProgress', 'quizAttempts']);
+        $enrollment->load(['course.lessons', 'course.quizzes.questions', 'course.sessions', 'lessonProgress', 'quizAttempts', 'sessionAttendance']);
 
         return view('learn.course', compact('enrollment'));
+    }
+
+    /**
+     * Branded PDF certificate — downloadable once certified.
+     */
+    public function certificate(Enrollment $enrollment)
+    {
+        $this->authorizeEnrollment($enrollment);
+        abort_unless($enrollment->status === 'certified', 403);
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.certificate', [
+            'enrollment' => $enrollment->load(['candidate', 'course']),
+        ])->setPaper('a4', 'landscape');
+
+        return $pdf->download('Certificate_'.($enrollment->certificate_no ?? $enrollment->id).'.pdf');
     }
 
     public function lesson(Enrollment $enrollment, Lesson $lesson): View|RedirectResponse
