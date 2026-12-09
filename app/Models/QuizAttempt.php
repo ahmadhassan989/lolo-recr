@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class QuizAttempt extends Model
 {
-    protected $fillable = ['enrollment_id', 'quiz_id', 'score', 'passed', 'attempted_at'];
+    protected $fillable = ['enrollment_id', 'quiz_id', 'score', 'passed', 'answers', 'attempted_at'];
 
-    protected $casts = ['passed' => 'boolean', 'attempted_at' => 'datetime'];
+    protected $casts = ['passed' => 'boolean', 'answers' => 'array', 'attempted_at' => 'datetime'];
 
     public function enrollment()
     {

@@ -466,4 +466,7 @@ return [
     'final_grade' => 'الدرجة النهائية',
     'no_enrollments' => 'لا تسجيلات في الأكاديمية.',
     'placement_ready' => 'جاهز للتوظيف',
+    'attempt_detail' => 'تفاصيل المحاولة',
+    'chosen' => 'اختار',
+    'correct_is' => 'الصحيح',
 ];

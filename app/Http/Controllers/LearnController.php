@@ -148,6 +148,7 @@ class LearnController extends Controller
             'quiz_id' => $quiz->id,
             'score' => $score,
             'passed' => $passed,
+            'answers' => $answers,
             'attempted_at' => now(),
         ]);
 

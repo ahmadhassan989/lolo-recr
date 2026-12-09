@@ -92,6 +92,11 @@ class AcademyLearningTest extends TestCase
         $enrollment->refresh();
         $this->assertNotSame('certified', $enrollment->status);
         $this->assertDatabaseHas('quiz_attempts', ['enrollment_id' => $enrollment->id, 'passed' => false]);
+        $attempt = \App\Models\QuizAttempt::where('enrollment_id', $enrollment->id)->latest('id')->first();
+        $this->assertSame(
+            [(string) $quiz->questions[0]->id => 0, (string) $quiz->questions[1]->id => 1],
+            collect($attempt->answers)->map(fn ($v) => (int) $v)->all()
+        );
 
         // Pass the quiz (100%) → certification bridge fires
         $this->actingAs($user)->post(route('learn.quiz.submit', [$enrollment, $quiz]), [

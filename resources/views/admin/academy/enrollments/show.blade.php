@@ -135,12 +135,50 @@
                     <h3 class="font-semibold text-slate-900">{{ __('admin.quizzes_l') }}</h3>
                     <ul class="mt-3 space-y-2 text-sm">
                         @foreach ($enrollment->course->quizzes as $quiz)
-                            <li class="flex items-center justify-between rounded-lg border border-slate-100 px-4 py-2.5">
-                                <span>{{ $quiz->title }} <span class="text-xs text-slate-400">({{ __('admin.pass_label') }} {{ $quiz->pass_score }}%)</span></span>
-                                <span class="text-xs font-semibold {{ in_array($quiz->id, $passed) ? 'text-emerald-600' : 'text-slate-400' }}">
-                                    @php $best = $enrollment->quizAttempts->where('quiz_id', $quiz->id)->max('score'); @endphp
-                                    {{ in_array($quiz->id, $passed) ? __('admin.passed_s') : ($best ? "Best: {$best}%" : __('admin.not_attempted')) }}
-                                </span>
+                            @php
+                                $attempts = $enrollment->quizAttempts->where('quiz_id', $quiz->id)->sortByDesc('attempted_at')->values();
+                                $best = $attempts->max('score');
+                                $latest = $attempts->first();
+                            @endphp
+                            <li class="rounded-lg border border-slate-100 px-4 py-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span>{{ $quiz->title }} <span class="text-xs text-slate-400">({{ __('admin.pass_label') }} {{ $quiz->pass_score }}%)</span></span>
+                                    <span class="text-xs font-semibold {{ in_array($quiz->id, $passed) ? 'text-emerald-600' : 'text-slate-400' }}">
+                                        {{ in_array($quiz->id, $passed) ? __('admin.passed_s') : ($best ? "Best: {$best}%" : __('admin.not_attempted')) }}
+                                    </span>
+                                </div>
+                                @if ($attempts->isNotEmpty())
+                                    <div class="mt-2 space-y-1 text-xs text-slate-500">
+                                        @foreach ($attempts->take(3) as $attempt)
+                                            <div class="flex items-center gap-3">
+                                                <span>{{ $attempt->attempted_at?->translatedFormat('d M H:i') ?? '—' }}</span>
+                                                <span class="font-semibold {{ $attempt->passed ? 'text-emerald-600' : 'text-rose-500' }}">{{ $attempt->score }}%</span>
+                                                @if ($attempt->answers)
+                                                    <details class="flex-1">
+                                                        <summary class="cursor-pointer text-ark-navy hover:underline">{{ __('admin.attempt_detail') }}</summary>
+                                                        <ul class="mt-1 space-y-1 border-s-2 border-slate-200 ps-3">
+                                                            @foreach ($quiz->questions as $q)
+                                                                @php
+                                                                    $chosen = $attempt->answers[$q->id] ?? null;
+                                                                    $ok = $chosen !== null && (int) $chosen === (int) $q->correct_option;
+                                                                    $opts = $q->options;
+                                                                @endphp
+                                                                <li>
+                                                                    <span class="{{ $ok ? 'text-emerald-700' : 'text-rose-600 font-semibold' }}">{{ $ok ? '✓' : '✗' }}</span>
+                                                                    <span class="text-slate-600">{{ $q->question }}</span>
+                                                                    <span class="text-slate-400">
+                                                                        — {{ __('admin.chosen') }}: {{ $chosen !== null ? ($opts[$chosen] ?? $chosen) : '—' }}
+                                                                        @if (! $ok) · {{ __('admin.correct_is') }}: {{ $opts[$q->correct_option] ?? $q->correct_option }} @endif
+                                                                    </span>
+                                                                </li>
+                                                            @endforeach
+                                                        </ul>
+                                                    </details>
+                                                @endif
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </li>
                         @endforeach
                     </ul>

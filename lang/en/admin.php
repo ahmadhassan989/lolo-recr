@@ -468,4 +468,7 @@ return [
     'final_grade' => 'Final grade',
     'no_enrollments' => 'No academy enrollments.',
     'placement_ready' => 'Placement ready',
+    'attempt_detail' => 'attempt detail',
+    'chosen' => 'chose',
+    'correct_is' => 'correct',
 ];
