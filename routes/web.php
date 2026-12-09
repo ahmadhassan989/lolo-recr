@@ -14,6 +14,7 @@ use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\CandidateController;
 use App\Http\Controllers\CandidateRatingController;
 use App\Http\Controllers\CandidateTagController;
+use App\Http\Controllers\GraduateController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\JobOfferController;
@@ -46,6 +47,9 @@ Route::middleware(['auth', 'locale'])->group(function () {
 
     Route::resource('projects', ProjectController::class);
     Route::resource('candidates', CandidateController::class);
+    Route::get('graduates', [GraduateController::class, 'index'])
+        ->middleware('can:candidates.view')
+        ->name('graduates.index');
 
     Route::get('interviews/calendar', [InterviewController::class, 'calendar'])->name('interviews.calendar');
     Route::post('candidates/{candidate}/interviews', [InterviewController::class, 'store'])->name('interviews.store');

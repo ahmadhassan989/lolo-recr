@@ -472,4 +472,10 @@ return [
     'chosen' => 'chose',
     'correct_is' => 'correct',
     'export_csv' => 'Export CSV',
+    // Graduates browser
+    'graduates' => 'Graduates',
+    'graduates_hint' => 'Certified academy graduates — browsable talent pool ready for placement.',
+    'yrs' => 'yrs',
+    'no_graduates_yet' => 'No graduates yet.',
+    'no_graduates_hint' => 'Graduates appear here once they are certified from academy courses.',
 ];

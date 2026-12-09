@@ -18,14 +18,18 @@ class AcademyGraduatesTest extends TestCase
         $this->seedRoles();
     }
 
-    private function graduate(string $email): Candidate
+    private function graduate(string $email, string $track = 'general', ?string $name = null): Candidate
     {
         $course = Course::create([
             'title_ar' => 'كورس', 'title_en' => 'Course',
-            'track' => 'general', 'level' => 'beginner',
+            'track' => $track, 'level' => 'beginner',
             'status' => 'published', 'price' => 0,
         ]);
-        $candidate = Candidate::factory()->create(['email' => $email]);
+        $candidate = Candidate::factory()->create([
+            'email' => $email,
+            'first_name' => $name ?? 'Grad',
+            'last_name' => 'Uate',
+        ]);
         Enrollment::create([
             'candidate_id' => $candidate->id, 'course_id' => $course->id,
             'status' => 'certified', 'enrolled_at' => now(),
@@ -60,5 +64,43 @@ class AcademyGraduatesTest extends TestCase
             ->assertOk()
             ->assertSee('AA-2026-00001')
             ->assertSee('Course');
+    }
+
+    public function test_graduates_page_lists_only_certified(): void
+    {
+        $admin = $this->userWithRole('super_admin');
+        $this->graduate('grad@lolo.test', 'general', 'CertifiedGrad');
+        Candidate::factory()->create(['first_name' => 'PlainCand', 'email' => 'plain@lolo.test']);
+        // Enrolled-but-not-certified stays hidden
+        $course = Course::create(['title_ar' => 'ك', 'title_en' => 'C2', 'track' => 'sales', 'level' => 'beginner', 'status' => 'published', 'price' => 0]);
+        $other = Candidate::factory()->create(['first_name' => 'StillLearning', 'email' => 'learning@lolo.test']);
+        Enrollment::create(['candidate_id' => $other->id, 'course_id' => $course->id, 'status' => 'in_progress', 'enrolled_at' => now()]);
+
+        $this->actingAs($admin)->get(route('graduates.index'))
+            ->assertOk()
+            ->assertSee('CertifiedGrad')
+            ->assertDontSee('PlainCand')
+            ->assertDontSee('StillLearning');
+    }
+
+    public function test_graduates_track_filter(): void
+    {
+        $admin = $this->userWithRole('super_admin');
+        $this->graduate('sales-grad@lolo.test', 'sales', 'SalesGrad');
+        $this->graduate('dev-grad@lolo.test', 'development', 'DevGrad');
+
+        $this->actingAs($admin)->get(route('graduates.index', ['track' => 'sales']))
+            ->assertOk()
+            ->assertSee('SalesGrad')
+            ->assertDontSee('DevGrad');
+    }
+
+    public function test_graduates_page_requires_candidates_permission(): void
+    {
+        // UserFactory auto-assigns recruiter — strip it so the user truly lacks candidates.view
+        $instructor = $this->userWithRole('instructor');
+        $instructor->syncRoles(['instructor']);
+
+        $this->actingAs($instructor)->get(route('graduates.index'))->assertForbidden();
     }
 }

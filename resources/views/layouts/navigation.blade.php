@@ -12,6 +12,7 @@
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'can' => 'projects.view'],
         ['label' => 'Projects', 'route' => 'projects.index', 'match' => 'projects.*', 'can' => 'projects.view'],
         ['label' => 'Candidates', 'route' => 'candidates.index', 'match' => 'candidates.*', 'can' => 'candidates.view'],
+        ['label' => 'Graduates', 'route' => 'graduates.index', 'match' => 'graduates.*', 'can' => 'candidates.view'],
         ['label' => 'Applications', 'route' => 'applications.index', 'match' => 'applications.index|applications.show', 'can' => 'applications.view'],
         ['label' => 'Pipeline', 'route' => 'applications.board', 'match' => 'applications.board', 'can' => 'applications.view'],
         ['label' => 'Interviews', 'route' => 'interviews.calendar', 'match' => 'interviews.calendar', 'can' => 'candidates.view'],

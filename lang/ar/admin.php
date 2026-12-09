@@ -470,4 +470,10 @@ return [
     'chosen' => 'اختار',
     'correct_is' => 'الصحيح',
     'export_csv' => 'تصدير CSV',
+    // Graduates browser
+    'graduates' => 'الخريجون',
+    'graduates_hint' => 'خريجو الأكاديمية المعتمدون — مجموعة مواهب قابلة للتصفح جاهزة للتوظيف.',
+    'yrs' => 'سنوات',
+    'no_graduates_yet' => 'لا خريجين بعد.',
+    'no_graduates_hint' => 'يظهر الخريجون هنا بعد اعتمادهم من كورسات الأكاديمية.',
 ];
