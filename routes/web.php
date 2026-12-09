@@ -118,6 +118,7 @@ Route::middleware(['auth', 'locale'])->group(function () {
         Route::get('courses', [CourseController::class, 'index'])->name('courses.index');
         Route::get('courses/{course}/edit', [CourseController::class, 'edit'])->name('courses.edit');
         Route::get('enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
+        Route::get('enrollments/export', [EnrollmentController::class, 'export'])->name('enrollments.export');
         Route::get('enrollments/{enrollment}', [EnrollmentController::class, 'show'])->name('enrollments.show');
     });
 
@@ -173,6 +174,7 @@ Route::middleware(['auth', 'locale'])->group(function () {
         Route::post('courses/{course}/sessions/{session}/attendance', [CourseController::class, 'markAttendance'])->name('courses.sessions.attendance');
 
         Route::get('enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
+        Route::get('enrollments/export', [EnrollmentController::class, 'export'])->name('enrollments.export');
         Route::get('enrollments/{enrollment}', [EnrollmentController::class, 'show'])->name('enrollments.show');
         Route::post('enrollments/{enrollment}/certify', [EnrollmentController::class, 'certify'])->name('enrollments.certify');
     });

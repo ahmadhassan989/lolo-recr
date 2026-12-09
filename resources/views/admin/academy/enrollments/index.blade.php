@@ -20,6 +20,7 @@
                     @endforeach
                 </select>
                 <button class="rounded-md bg-ark-navy px-4 py-2 text-sm font-semibold text-white shadow-ark-sm">{{ __('admin.filter') }}</button>
+                <a href="{{ route($ctx.'.enrollments.export', request()->query()) }}" class="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">{{ __('admin.export_csv') }}</a>
             </form>
 
             <div class="overflow-x-auto rounded-xl bg-white shadow-ark-sm">

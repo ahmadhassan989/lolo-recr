@@ -152,6 +152,27 @@ class InstructorPortalTest extends TestCase
         );
     }
 
+    public function test_instructor_exports_only_own_enrollments_csv(): void
+    {
+        $instructor = $this->userWithRole('instructor');
+        $other = $this->userWithRole('instructor');
+        $mine = $this->courseFor($instructor);
+        $foreign = $this->courseFor($other);
+
+        $myCand = Candidate::factory()->create(['email' => 'mine@lolo.test']);
+        $foreignCand = Candidate::factory()->create(['email' => 'foreign@lolo.test']);
+        Enrollment::create(['candidate_id' => $myCand->id, 'course_id' => $mine->id, 'status' => 'enrolled', 'enrolled_at' => now()]);
+        Enrollment::create(['candidate_id' => $foreignCand->id, 'course_id' => $foreign->id, 'status' => 'enrolled', 'enrolled_at' => now()]);
+
+        $response = $this->actingAs($instructor)->get(route('instructor.enrollments.export'));
+        $response->assertOk();
+        $response->assertHeader('content-disposition', 'attachment; filename=enrollments-'.now()->format('Y-m-d').'.csv');
+
+        $csv = $response->streamedContent();
+        $this->assertStringContainsString('mine@lolo.test', $csv);
+        $this->assertStringNotContainsString('foreign@lolo.test', $csv);
+    }
+
     public function test_instructor_cannot_reach_admin_academy_routes(): void
     {
         $instructor = $this->userWithRole('instructor');

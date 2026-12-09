@@ -469,4 +469,5 @@ return [
     'attempt_detail' => 'تفاصيل المحاولة',
     'chosen' => 'اختار',
     'correct_is' => 'الصحيح',
+    'export_csv' => 'تصدير CSV',
 ];

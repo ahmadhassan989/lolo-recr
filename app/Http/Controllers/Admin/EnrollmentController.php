@@ -19,18 +19,7 @@ class EnrollmentController extends Controller
 {
     public function index(Request $request): View
     {
-        $enrollments = Enrollment::query()
-            ->with(['candidate', 'course'])
-            ->when(! $request->user()->can('academy.manage'), fn ($q) => $q->whereHas('course', fn ($c) => $c->where('instructor_id', $request->user()->id)))
-            ->when($request->filled('course_id'), fn ($q) => $q->where('course_id', $request->course_id))
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
-            ->when($request->filled('q'), function ($q) use ($request) {
-                $term = '%'.$request->string('q')->trim().'%';
-                $q->whereHas('candidate', fn ($c) => $c->where('first_name', 'like', $term)
-                    ->orWhere('last_name', 'like', $term)
-                    ->orWhere('email', 'like', $term));
-            })
-            ->latest()
+        $enrollments = $this->filteredEnrollments($request)
             ->paginate(20)
             ->withQueryString();
 
@@ -41,6 +30,53 @@ class EnrollmentController extends Controller
                 ->orderBy('title_ar')->get(['id', 'title_ar', 'title_en']),
             'filters' => $request->only('course_id', 'status', 'q'),
         ]);
+    }
+
+    /**
+     * CSV export of the same filtered list — instructors get their own
+     * courses only, admins everything.
+     */
+    public function export(Request $request): \Symfony\Component\HttpFoundation\StreamedResponse
+    {
+        $enrollments = $this->filteredEnrollments($request)->get();
+
+        return response()->streamDownload(function () use ($enrollments) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF"); // BOM so Excel reads Arabic correctly
+            fputcsv($out, ['Student', 'Email', 'Course', 'Status', 'Progress %', 'Final grade', 'Sessions attended', 'Paid', 'Certified', 'Certificate no']);
+            foreach ($enrollments as $e) {
+                fputcsv($out, [
+                    $e->candidate->first_name.' '.$e->candidate->last_name,
+                    $e->candidate->email,
+                    $e->course->title_en ?: $e->course->title_ar,
+                    $e->status,
+                    $e->progress,
+                    $e->final_grade ?? '',
+                    $e->attended_count.'/'.$e->course->sessions_count,
+                    $e->paid_at ? 'yes' : 'no',
+                    $e->certified_at?->toDateString() ?? '',
+                    $e->certificate_no ?? '',
+                ]);
+            }
+            fclose($out);
+        }, 'enrollments-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv']);
+    }
+
+    protected function filteredEnrollments(Request $request)
+    {
+        return Enrollment::query()
+            ->with(['candidate', 'course' => fn ($q) => $q->withCount('sessions')])
+            ->withCount(['sessionAttendance as attended_count' => fn ($q) => $q->where('attended', true)])
+            ->when(! $request->user()->can('academy.manage'), fn ($q) => $q->whereHas('course', fn ($c) => $c->where('instructor_id', $request->user()->id)))
+            ->when($request->filled('course_id'), fn ($q) => $q->where('course_id', $request->course_id))
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $term = '%'.$request->string('q')->trim().'%';
+                $q->whereHas('candidate', fn ($c) => $c->where('first_name', 'like', $term)
+                    ->orWhere('last_name', 'like', $term)
+                    ->orWhere('email', 'like', $term));
+            })
+            ->latest();
     }
 
     public function show(Enrollment $enrollment): View

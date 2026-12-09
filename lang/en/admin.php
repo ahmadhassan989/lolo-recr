@@ -471,4 +471,5 @@ return [
     'attempt_detail' => 'attempt detail',
     'chosen' => 'chose',
     'correct_is' => 'correct',
+    'export_csv' => 'Export CSV',
 ];
