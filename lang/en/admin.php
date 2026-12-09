@@ -458,4 +458,14 @@ return [
     'confirm_drop_enrollment' => 'Drop this enrollment?',
     'pending_review' => 'Pending review',
     'publish_now' => 'Publish now',
+    // Graduates → recruitment bridge
+    'academy' => 'Academy',
+    'academy_graduates' => 'Academy graduates (certified)',
+    'academy_grad' => 'Grad',
+    'academy_courses_taken' => 'Academy courses',
+    'certificate_no' => 'Certificate no.',
+    'certified_on' => 'Certified on',
+    'final_grade' => 'Final grade',
+    'no_enrollments' => 'No academy enrollments.',
+    'placement_ready' => 'Placement ready',
 ];

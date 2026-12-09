@@ -456,4 +456,14 @@ return [
     'confirm_drop_enrollment' => 'إسقاط هذا التسجيل؟',
     'pending_review' => 'بانتظار المراجعة',
     'publish_now' => 'انشر الآن',
+    // Graduates → recruitment bridge
+    'academy' => 'الأكاديمية',
+    'academy_graduates' => 'خريجو الأكاديمية (معتمدون)',
+    'academy_grad' => 'خريج',
+    'academy_courses_taken' => 'كورسات الأكاديمية',
+    'certificate_no' => 'رقم الشهادة',
+    'certified_on' => 'تاريخ الاعتماد',
+    'final_grade' => 'الدرجة النهائية',
+    'no_enrollments' => 'لا تسجيلات في الأكاديمية.',
+    'placement_ready' => 'جاهز للتوظيف',
 ];

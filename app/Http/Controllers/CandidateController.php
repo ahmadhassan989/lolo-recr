@@ -24,6 +24,7 @@ class CandidateController extends Controller
 
         $candidates = Candidate::query()
             ->with(['tags:id,name'])
+            ->withExists(['enrollments as is_graduate' => fn ($q) => $q->where('status', 'certified')])
             ->withCount('applications')
             ->when(
                 $search = trim((string) $request->input('search', '')),
@@ -58,6 +59,10 @@ class CandidateController extends Controller
             ->when(
                 $request->filled('project_id'),
                 fn ($query) => $query->whereHas('applications', fn ($app) => $app->where('project_id', $request->integer('project_id')))
+            )
+            ->when(
+                $request->boolean('graduate'),
+                fn ($query) => $query->whereHas('enrollments', fn ($e) => $e->where('status', 'certified'))
             )
             ->orderByDesc('updated_at')
             ->paginate(10)
@@ -138,6 +143,7 @@ class CandidateController extends Controller
             'logs.user',
             'jobOffers.project',
             'jobOffers.creator',
+            'enrollments.course',
         ]);
 
         $projects = Project::orderBy('title_ar')->get(['id', 'title_ar', 'title_en']);

@@ -72,13 +72,20 @@
                             @endforeach
                         </select>
                     </div>
+                    <div class="space-y-1">
+                        <label class="block text-xs font-medium text-gray-600 uppercase">{{ __('admin.academy') }}</label>
+                        <select name="graduate" class="w-full rounded border-gray-300 focus:border-slate-500 focus:ring-slate-500">
+                            <option value="">{{ __('admin.any') }}</option>
+                            <option value="1" @selected(request()->boolean('graduate'))>{{ __('admin.academy_graduates') }}</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="mt-4 flex items-center gap-3">
                     <button type="submit" class="inline-flex items-center rounded bg-ark-navy px-4 py-2 text-sm font-semibold text-white hover:bg-ark-ink">
                         {{ __('admin.apply_filters') }}
                     </button>
-                    @if (request()->filled('search') || request()->filled('status') || request()->filled('min_exp'))
+                    @if (request()->filled('search') || request()->filled('status') || request()->filled('min_exp') || request()->filled('project_id') || request()->filled('graduate'))
                         <a href="{{ route('candidates.index') }}" class="text-sm text-gray-600 hover:text-gray-800">
                             {{ __('admin.reset') }}
                         </a>
@@ -107,6 +114,12 @@
                                     <a href="{{ route('candidates.show', $candidate) }}" class="hover:underline">
                                         {{ $candidate->first_name }} {{ $candidate->last_name }}
                                     </a>
+                                    @if ($candidate->is_graduate)
+                                        <span class="ms-1.5 inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                                            <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 0 0-.491 6.347A48.627 48.627 0 0 1 12 20.904a48.627 48.627 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.57 50.57 0 0 0-2.658-.813A59.905 59.905 0 0 1 12 3.493a59.902 59.902 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" /></svg>
+                                            {{ __('admin.academy_grad') }}
+                                        </span>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4 text-gray-600">{{ $candidate->email }}</td>
                                 <td class="px-6 py-4 text-gray-600">{{ $candidate->experience_years }} yrs</td>
