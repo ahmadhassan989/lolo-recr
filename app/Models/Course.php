@@ -18,11 +18,12 @@ class Course extends Model
         'title_ar', 'title_en', 'slug', 'track', 'level', 'summary_ar', 'summary_en',
         'description_ar', 'description_en', 'outcomes_ar', 'outcomes_en',
         'skills', 'cover_path', 'instructor_name', 'instructor_id', 'duration_weeks', 'price',
-        'status', 'created_by',
+        'status', 'submitted_at', 'created_by',
     ];
 
     protected $casts = [
         'price' => 'decimal:2',
+        'submitted_at' => 'datetime',
     ];
 
     public function getTitleAttribute(): ?string
@@ -103,6 +104,12 @@ class Course extends Model
     public function isPublished(): bool
     {
         return $this->status === 'published';
+    }
+
+    /** Draft that an instructor saved — waiting on admin to publish. */
+    public function needsReview(): bool
+    {
+        return $this->status === 'draft' && $this->submitted_at !== null;
     }
 
     public function skillsList(): array

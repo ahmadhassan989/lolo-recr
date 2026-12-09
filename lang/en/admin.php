@@ -371,7 +371,7 @@ return [
     'cover_image' => 'Cover image',
     'save_course' => 'Save course',
     'create_course' => 'Create course',
-    'draft_publish_notice' => 'Courses you create or edit stay as drafts — the academy admin reviews and publishes them.',
+    'draft_publish_notice' => 'Saving sends the course to the academy admin for review — courses stay as drafts until an admin publishes them.',
     'status_readonly' => 'Status (set by admin)',
     'all_tracks' => 'All tracks',
     'course_l' => 'Course',
@@ -456,4 +456,6 @@ return [
     'confirm_delete_cohort' => 'Delete this cohort? Enrollments keep their course link.',
     'confirm_delete_session' => 'Delete this session?',
     'confirm_drop_enrollment' => 'Drop this enrollment?',
+    'pending_review' => 'Pending review',
+    'publish_now' => 'Publish now',
 ];

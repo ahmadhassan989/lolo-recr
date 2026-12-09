@@ -5,6 +5,18 @@
 
     <div class="py-6">
         <div class="max-w-7xl mx-auto space-y-5 sm:px-6 lg:px-8">
+            @if ($pendingCount > 0 || $reviewing)
+                <div class="flex items-center gap-3">
+                    @if ($pendingCount > 0)
+                        <a href="{{ request()->fullUrlWithQuery(['review' => $reviewing ? null : 1]) }}" class="inline-flex items-center gap-2 rounded-full border {{ $reviewing ? 'border-amber-400 bg-amber-100' : 'border-amber-200 bg-amber-50 hover:bg-amber-100' }} px-3.5 py-1.5 text-xs font-semibold text-amber-800">
+                            <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                            {{ __('admin.pending_review') }} ({{ $pendingCount }})
+                            @if ($reviewing) <span aria-hidden="true">&times;</span> @endif
+                        </a>
+                    @endif
+                </div>
+            @endif
+
             <div class="flex items-center justify-between">
                 <form method="GET" class="flex items-center gap-3">
                     <select name="track" class="rounded border border-slate-300 px-3 py-2 text-sm">
@@ -48,7 +60,12 @@
                                 <td class="px-5 py-3">{{ \App\Support\EnumLabel::of($course->track) }}</td>
                                 <td class="px-5 py-3">{{ $course->lessons_count }}</td>
                                 <td class="px-5 py-3">{{ $course->enrollments_count }}</td>
-                                <td class="px-5 py-3"><x-status-badge :status="$course->status" /></td>
+                                <td class="px-5 py-3">
+                                    <x-status-badge :status="$course->status" />
+                                    @if ($course->needsReview())
+                                        <p class="mt-1 text-[11px] font-semibold text-amber-600">{{ __('admin.pending_review') }}</p>
+                                    @endif
+                                </td>
                                 <td class="px-5 py-3 text-right">
                                     <a href="{{ route('academy.show', $course) }}" target="_blank" class="text-xs font-semibold text-ark-navy hover:underline">{{ __('admin.public_page') }}</a>
                                 </td>

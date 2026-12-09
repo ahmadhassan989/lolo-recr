@@ -126,6 +126,7 @@ Route::middleware(['auth', 'locale'])->group(function () {
         Route::post('courses', [CourseController::class, 'store'])->name('courses.store');
         Route::put('courses/{course}', [CourseController::class, 'update'])->name('courses.update');
         Route::delete('courses/{course}', [CourseController::class, 'destroy'])->name('courses.destroy');
+        Route::post('courses/{course}/publish', [CourseController::class, 'publish'])->name('courses.publish');
         Route::post('courses/{course}/lessons', [CourseController::class, 'storeLesson'])->name('courses.lessons.store');
         Route::put('courses/{course}/lessons/{lesson}', [CourseController::class, 'updateLesson'])->name('courses.lessons.update');
         Route::delete('courses/{course}/lessons/{lesson}', [CourseController::class, 'destroyLesson'])->name('courses.lessons.destroy');

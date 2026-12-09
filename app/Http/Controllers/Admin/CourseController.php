@@ -21,11 +21,22 @@ class CourseController extends Controller
             ->withCount(['lessons', 'enrollments'])
             ->when($request->filled('track'), fn ($q) => $q->where('track', $request->track))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->when($request->boolean('review'), fn ($q) => $q->where('status', 'draft')->whereNotNull('submitted_at'))
             ->latest()
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.academy.courses.index', $this->ctx() + ['courses' => $courses, 'filters' => $request->only('track', 'status')]);
+        $pendingCount = Course::query()
+            ->when(! $request->user()->can('academy.manage'), fn ($q) => $q->where('instructor_id', $request->user()->id))
+            ->where('status', 'draft')->whereNotNull('submitted_at')
+            ->count();
+
+        return view('admin.academy.courses.index', $this->ctx() + [
+            'courses' => $courses,
+            'pendingCount' => $pendingCount,
+            'filters' => $request->only('track', 'status'),
+            'reviewing' => $request->boolean('review'),
+        ]);
     }
 
     public function create(Request $request): View
@@ -42,6 +53,7 @@ class CourseController extends Controller
         if (! $request->user()->can('academy.manage')) {
             $data['instructor_id'] = $request->user()->id;
             $data['status'] = 'draft';
+            $data['submitted_at'] = now();
             $data['instructor_name'] = $data['instructor_name'] ?? $request->user()->name;
         }
 
@@ -49,6 +61,7 @@ class CourseController extends Controller
         if ($request->hasFile('cover')) {
             $course->update(['cover_path' => $request->file('cover')->store('course-covers', 'public')]);
         }
+        $this->notifyAdminsOfReview($course, $request->user());
 
         return redirect()->route($this->ctxName().'.courses.edit', $course)->with('success', 'Course created — now add lessons.');
     }
@@ -70,14 +83,31 @@ class CourseController extends Controller
         if (! $request->user()->can('academy.manage')) {
             unset($data['status']);
             $data['instructor_id'] = $request->user()->id;
+            $data['submitted_at'] = now();
         }
 
         $course->update($data);
         if ($request->hasFile('cover')) {
             $course->update(['cover_path' => $request->file('cover')->store('course-covers', 'public')]);
         }
+        $this->notifyAdminsOfReview($course, $request->user());
 
         return back()->with('success', 'Course updated.');
+    }
+
+    public function publish(Course $course): RedirectResponse
+    {
+        $course->update(['status' => 'published', 'submitted_at' => null]);
+
+        if ($course->instructor) {
+            try {
+                $course->instructor->notify(new \App\Notifications\CoursePublished($course));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+
+        return back()->with('success', 'Course published.');
     }
 
     public function destroy(Course $course): RedirectResponse
@@ -394,6 +424,21 @@ class CourseController extends Controller
         return $request->user()->can('academy.manage')
             ? \App\Models\User::role('instructor')->orderBy('name')->get(['id', 'name'])
             : collect();
+    }
+
+    protected function notifyAdminsOfReview(Course $course, \App\Models\User $actor): void
+    {
+        if ($actor->can('academy.manage')) {
+            return;
+        }
+
+        try {
+            \App\Models\User::permission('academy.manage')
+                ->get()
+                ->each(fn ($admin) => $admin->notify(new \App\Notifications\CourseSubmittedForReview($course, $actor->name)));
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 
     protected function ctxName(): string

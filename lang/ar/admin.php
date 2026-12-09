@@ -369,7 +369,7 @@ return [
     'cover_image' => 'صورة الغلاف',
     'save_course' => 'حفظ الكورس',
     'create_course' => 'إنشاء الكورس',
-    'draft_publish_notice' => 'الكورسات التي تنشئها أو تعدّلها تبقى مسودات — إدارة الأكاديمية تراجعها وتنشرها.',
+    'draft_publish_notice' => 'الحفظ يرسل الكورس لإدارة الأكاديمية للمراجعة — يبقى مسودة حتى ينشره الأدمن.',
     'status_readonly' => 'الحالة (يحددها الأدمن)',
     'all_tracks' => 'كل المسارات',
     'course_l' => 'الكورس',
@@ -454,4 +454,6 @@ return [
     'confirm_delete_cohort' => 'حذف هذه الدفعة؟ التسجيلات تبقى مرتبطة بالكورس.',
     'confirm_delete_session' => 'حذف هذه الجلسة؟',
     'confirm_drop_enrollment' => 'إسقاط هذا التسجيل؟',
+    'pending_review' => 'بانتظار المراجعة',
+    'publish_now' => 'انشر الآن',
 ];

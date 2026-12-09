@@ -63,7 +63,12 @@
                             </select>
                         @else
                             <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">{{ __('admin.status_readonly') }}</label>
-                            <div class="w-full rounded border border-slate-200 bg-slate-50 px-3 py-2 text-sm"><x-status-badge :status="$course->status ?? 'draft'" /></div>
+                            <div class="flex w-full items-center gap-2 rounded border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
+                                <x-status-badge :status="$course->status ?? 'draft'" />
+                                @if ($course->needsReview())
+                                    <span class="text-[11px] font-semibold text-amber-600">{{ __('admin.pending_review') }}</span>
+                                @endif
+                            </div>
                         @endcan
                     </div>
                     <div>
@@ -122,8 +127,20 @@
                         <input type="file" name="cover" accept="image/*" class="w-full text-sm">
                     </div>
                 </div>
-                <x-primary-button>{{ $course->exists ? __('admin.save_course') : __('admin.create_course') }}</x-primary-button>
+                <div class="flex items-center gap-3">
+                    <x-primary-button>{{ $course->exists ? __('admin.save_course') : __('admin.create_course') }}</x-primary-button>
+                    @can('academy.manage')
+                        @if ($course->exists && $course->status === 'draft')
+                            <button type="submit" form="publish-course" class="rounded-md border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-100">{{ __('admin.publish_now') }}</button>
+                        @endif
+                    @endcan
+                </div>
             </form>
+            @can('academy.manage')
+                @if ($course->exists && $course->status === 'draft')
+                    <form id="publish-course" method="POST" action="{{ route('admin.courses.publish', $course) }}">@csrf</form>
+                @endif
+            @endcan
 
             @if ($course->exists)
                 {{-- Lessons --}}

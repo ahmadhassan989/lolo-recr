@@ -117,6 +117,41 @@ class InstructorPortalTest extends TestCase
         $this->actingAs($instructor)->post(route('instructor.enrollments.certify', $foreignEnrollment))->assertForbidden();
     }
 
+    public function test_instructor_save_marks_course_for_review_and_notifies_admin(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+        $instructor = $this->userWithRole('instructor');
+        $hr = $this->userWithRole('hr');
+
+        $this->actingAs($instructor)->post(route('instructor.courses.store'), [
+            'title_ar' => 'كورس المدرّب', 'track' => 'general', 'level' => 'beginner',
+        ]);
+
+        $course = Course::latest()->first();
+        $this->assertSame('draft', $course->status);
+        $this->assertNotNull($course->submitted_at);
+        \Illuminate\Support\Facades\Notification::assertSentTo(
+            $hr, \App\Notifications\CourseSubmittedForReview::class
+        );
+    }
+
+    public function test_admin_publishes_course_and_notifies_instructor(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+        $hr = $this->userWithRole('hr');
+        $instructor = $this->userWithRole('instructor');
+        $course = $this->courseFor($instructor, ['status' => 'draft', 'submitted_at' => now()]);
+
+        $this->actingAs($hr)->post(route('admin.courses.publish', $course))->assertRedirect();
+
+        $course->refresh();
+        $this->assertSame('published', $course->status);
+        $this->assertNull($course->submitted_at);
+        \Illuminate\Support\Facades\Notification::assertSentTo(
+            $instructor, \App\Notifications\CoursePublished::class
+        );
+    }
+
     public function test_instructor_cannot_reach_admin_academy_routes(): void
     {
         $instructor = $this->userWithRole('instructor');
